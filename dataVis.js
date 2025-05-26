@@ -63,12 +63,13 @@ function init() {
 
         let reader = new FileReader();
         reader.onloadend = function () {
+            const data = parseCSVData(reader.result);
+
             console.log("data loaded: ");
             console.log(reader.result);
 
-            // TODO: parse reader.result data and call the init functions with the parsed data!
-            initVis(null);
-            CreateDataTable(null);
+            initVis(data);
+            CreateDataTable(data);
             // TODO: possible place to call the dashboard file for Part 2
             initDashboard(null);
         };
@@ -77,6 +78,13 @@ function init() {
     fileInput.addEventListener('change', readFile);
 }
 
+function parseCSVData(csv) {
+    const data = [];
+    d3.csvParse(csv, function (d) {
+        data.push(d);
+    });
+    return data;
+}
 
 function initVis(_data){
 

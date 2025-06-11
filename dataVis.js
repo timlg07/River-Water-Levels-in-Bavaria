@@ -28,6 +28,9 @@ let scatter, radar, dataTable;
 
 // Add additional variables
 
+let dimensionDomains = {};
+let data;
+
 
 function init() {
     // define size of plots
@@ -87,14 +90,15 @@ function parseCSVData(csv) {
 }
 
 function initVis(_data){
-
+    data = _data;
     // TODO: parse dimensions (i.e., attributes) from input file
-
-
+    dimensions = Object.keys(_data[0])
+    dimensions.splice(0, 1);
+    readDomains(_data);
     // y scalings for scatterplot
     // TODO: set y domain for each dimension
     let y = d3.scaleLinear()
-        .range([height - margin.bottom - margin.top, margin.top]);
+        .range([height - margin.bottom - margin.top, margin.top])
 
     // x scalings for scatter plot
     // TODO: set x domain for each dimension
@@ -161,7 +165,7 @@ function initVis(_data){
         .attr("dy", "0.35em")
         .attr("x", function(d, i){ return radarX(axisRadius(textRadius), i); })
         .attr("y", function(d, i){ return radarY(axisRadius(textRadius), i); })
-        .text("dimension");
+        .text(function(d) { return d; })
 
     // init menu for the visual channels
     channels.forEach(function(c){
@@ -175,6 +179,16 @@ function initVis(_data){
 
     renderScatterplot();
     renderRadarChart();
+}
+
+function readDomains(_data) {
+    dimensions.forEach(function (dimension) {
+        let values = _data.map(d => parseFloat(d[dimension])).filter(v => !isNaN(v));
+        dimensionDomains[dimension] = {
+            min: d3.min(values),
+            max: d3.max(values)
+        };
+    });
 }
 
 // clear visualizations before loading a new file
@@ -197,16 +211,56 @@ function CreateDataTable(_data) {
 function renderScatterplot(){
 
     // TODO: get domain names from menu and label x- and y-axis
+    let xDomainName = d3.select("#scatterX").node().value;
+    let yDomainName = d3.select("#scatterY").node().value;
+
+    let xDomain = dimensionDomains[xDomainName];
+    let yDomain = dimensionDomains[yDomainName];
 
     // TODO: re-render axes
+    xAxisLabel.text(xDomainName);
+    yAxisLabel.text(yDomainName);
 
     // TODO: render dots
+    let x = d3.scaleLinear()
+        .domain([xDomain.min, xDomain.max])
+        .range([margin.left, width - margin.right - margin.left]);
+
+    let y = d3.scaleLinear()
+        .domain([yDomain.min, yDomain.max])
+        .range([height - margin.bottom - margin.top, margin.top]);
+
+    xAxis.call(d3.axisBottom(x));
+    yAxis.call(d3.axisLeft(y));
+
+            // Render scatterplot points
+    scatter.selectAll("circle")
+           .data(data)
+           .join("circle")
+           .attr("cx", d => x(parseFloat(d[xDomainName])))
+           .attr("cy", d => y(parseFloat(d[yDomainName])))
+           .attr("r", 5) // Example radius, adjust as needed
+           .style("fill", "steelblue")
+
+    scatter
 }
 
 function renderRadarChart(){
 
-    // TODO: show selected items in legend
+    let r = d3.scaleLinear()
+        .range([0, radius])
+        .domain([0, d3.max(data, d => Math.max(...dimensions.map(dim => parseFloat(d[dim]))))]);
 
+    // TODO: show selected items in legend
+    radar.selectAll(".axisLabel")
+        .data(data)
+        .enter()
+        .append("text")
+        .attr("text-anchor", "middle")
+        .attr("dy", "0.35em")
+        .attr("x", function(d, i){ return radarX(axisRadius(textRadius), i); })
+        .attr("y", function(d, i){ return radarY(axisRadius(textRadius), i); })
+        .text("dimension");
     // TODO: render polylines in a unique color
 }
 

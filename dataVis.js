@@ -207,12 +207,15 @@ function renderScatterplot() {
     // Get domain names from menu and label x- and y-axis
     let xDomain = readMenu("scatterX");
     let yDomain = readMenu("scatterY");
+    let sizeDomain = readMenu("size");
+
     xAxisLabel.text(xDomain);
     yAxisLabel.text(yDomain);
 
     // Calculate dynamic domains based on the data
     let xExtent = d3.extent(data, d => parseFloat(d[xDomain]));
     let yExtent = d3.extent(data, d => parseFloat(d[yDomain]));
+    let sizeExtent = d3.extent(data, d => parseFloat(d[sizeDomain]));
 
     // Update scales with dynamic domains
     let scatterX = d3.scaleLinear()
@@ -228,14 +231,34 @@ function renderScatterplot() {
 
     const colorScale = d3.scaleOrdinal(d3.schemeDark2);
     // Render scatterplot points
-    console.log("render")
     scatter.selectAll("circle")
            .data(data)
            .join("circle")
            .attr("cx", d => scatterX(parseFloat(d[xDomain])))
            .attr("cy", d => scatterY(parseFloat(d[yDomain])))
-           .attr("r", 5) // Example radius, adjust as needed
-           .style("fill", "steelblue")
+           .attr("r", d => {
+               let sizeValue = parseFloat(d[sizeDomain]);
+               if (isNaN(sizeValue)) {
+                   console.warn(`Size value for ${sizeDomain} is not a number: ${d[sizeDomain]}`);
+                   sizeValue = 5; // Standardwert, falls NaN
+               } else {
+                   // Skaliere Wert auf Bereich 5-15 relativ zur Domain
+                   sizeValue = 5 + 10 * ((sizeValue - sizeExtent[0]) / (sizeExtent[1] - sizeExtent[0]));
+               }
+               return Math.max(5, sizeValue); // Mindestradius 5
+           })
+           .style("fill", function(d) {
+               if (selectedItems.includes(d)) {
+                   return colorScale(data.indexOf(d));
+               }
+               return "steelblue";
+           })
+           .style("stroke", function(d) {
+                if (selectedItems.includes(d))     {
+                    return "black";
+                }
+                return "none";
+           })
            .on("click", function(event, d) {
                if (selectedItems.includes(d)) {
                    d3.select(this).style("fill", "steelblue")
@@ -245,7 +268,6 @@ function renderScatterplot() {
                }
                else if (selectedItems.length <= 8) {
                    d3.select(this).style("stroke", "black")
-                       .attr("r", 5 * 1.2)
                        .style("fill", colorScale(data.indexOf(d)))
                        .raise();
                    selectedItems.push(d);

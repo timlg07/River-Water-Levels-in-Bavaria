@@ -226,8 +226,8 @@ function renderScatterplot() {
     xAxis.call(d3.axisBottom(scatterX));
     yAxis.call(d3.axisLeft(scatterY));
 
+    const colorScale = d3.scaleOrdinal(d3.schemeDark2);
     // Render scatterplot points
-    const colorScale = d3.scaleOrdinal(d3.schemeSet3);
     console.log("render")
     scatter.selectAll("circle")
            .data(data)
@@ -243,13 +243,14 @@ function renderScatterplot() {
                           .attr("r", 5)
                    selectedItems.splice(selectedItems.indexOf(d), 1);
                }
-               else {
-                   d3.select(this)
-                       .style("stroke", "black")
+               else if (selectedItems.length <= 8) {
+                   d3.select(this).style("stroke", "black")
                        .attr("r", 5 * 1.2)
-                       .style("fill",   colorScale(data.indexOf(d)))
+                       .style("fill", colorScale(data.indexOf(d)))
                        .raise();
                    selectedItems.push(d);
+               } else {
+                   alert("You can only select up to 10 items for the radar chart.");
                }
                renderRadarChart();
            })
@@ -266,7 +267,7 @@ function renderRadarChart() {
     }
 
     // Define a color scale for the polygon
-    const colorScale = d3.scaleOrdinal(d3.schemeSet3);
+    const colorScale = d3.scaleOrdinal(d3.schemeDark2);
 
     selectedItems.forEach(function(currentItem) {
         // Calculate points for the radar polygon
@@ -287,7 +288,9 @@ function renderRadarChart() {
 
         // Close the polygon by repeating the first point
         points.push(points[0]);
-
+        console.log("current item:", currentItem);
+        console.log("index: " + data.indexOf(currentItem));
+        console.log("color scale: " + colorScale(data.indexOf(currentItem)));
         // Draw the polygon
         radar.append("polygon")
             .attr("class", "radarPolygon")

@@ -217,10 +217,10 @@ function renderScatterplot() {
     // Update scales with dynamic domains
     let scatterX = d3.scaleLinear()
                      .domain(xExtent)
-                     .range([margin.left, width - margin.right]);
+                     .range([margin.left, width - margin.right - margin.left]);
     let scatterY = d3.scaleLinear()
                      .domain(yExtent)
-                     .range([height - margin.bottom, margin.top]);
+                     .range([height - margin.bottom - margin.top, margin.top]);
 
     // Re-render axes
     xAxis.call(d3.axisBottom(scatterX));

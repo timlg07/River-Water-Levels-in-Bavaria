@@ -227,8 +227,8 @@ function renderScatterplot() {
     yAxis.call(d3.axisLeft(scatterY));
 
     // Render scatterplot points
-    const colorScale = d3.scaleOrdinal(d3.schemeDark2);
-
+    const colorScale = d3.scaleOrdinal(d3.schemeSet3);
+    console.log("render")
     scatter.selectAll("circle")
            .data(data)
            .join("circle")
@@ -238,13 +238,16 @@ function renderScatterplot() {
            .style("fill", "steelblue")
            .on("click", function(event, d) {
                if (selectedItems.includes(d)) {
-                   d3.select(this).style("fill", "steelblue");
+                   d3.select(this).style("fill", "steelblue")
+                          .style("stroke", "none")
+                          .attr("r", 5)
                    selectedItems.splice(selectedItems.indexOf(d), 1);
                }
                else {
-                   console.log(dimensions)
                    d3.select(this)
-                       .style("fill",   colorScale(d[dimensions[0]]))
+                       .style("stroke", "black")
+                       .attr("r", 5 * 1.2)
+                       .style("fill",   colorScale(data.indexOf(d)))
                        .raise();
                    selectedItems.push(d);
                }
@@ -263,7 +266,7 @@ function renderRadarChart() {
     }
 
     // Define a color scale for the polygon
-    const colorScale = d3.scaleOrdinal(d3.schemeDark2);
+    const colorScale = d3.scaleOrdinal(d3.schemeSet3);
 
     selectedItems.forEach(function(currentItem) {
         // Calculate points for the radar polygon
@@ -289,14 +292,14 @@ function renderRadarChart() {
         radar.append("polygon")
             .attr("class", "radarPolygon")
             .attr("points", points.map(p => p.join(",")).join(" "))
-            .style("fill", colorScale(currentItem[dimensions[0]])) // Use the first dimension for color
+            .style("fill", colorScale(data.indexOf(currentItem)))
             .style("fill-opacity", 0.5)
             .style("stroke", "black");
 
         // Add legend item for the current item
         d3.select("#legend").append("div")
             .attr("class", "legendItem")
-            .style("color", colorScale(currentItem[dimensions[0]]))
+            .style("color", colorScale(data.indexOf(currentItem)))
             .text(currentItem[dimensions[0]]); // Use the first dimension as the label
     })
 }

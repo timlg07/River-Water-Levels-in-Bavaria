@@ -66,9 +66,6 @@ function init() {
         reader.onloadend = function () {
             const data = parseCSVData(reader.result);
 
-            console.log("data loaded: ");
-            console.log(data);
-
             initVis(data);
             CreateDataTable(data);
             // TODO: possible place to call the dashboard file for Part 2
@@ -256,7 +253,6 @@ function renderScatterplot() {
     scatterplot
         .style("fill", function(d) {
             if (selectedItemColorMap.has(d)) {
-                console.log(`Using color for ${d[xDomain]}: ${selectedItemColorMap.get(d)}`);
                 return selectedItemColorMap.get(d);
             }
             return "#000";

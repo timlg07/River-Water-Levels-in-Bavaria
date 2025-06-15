@@ -350,6 +350,13 @@ function renderRadarChart() {
             return [radarX(scaledValue, i), radarY(scaledValue, i)];
         }).filter(p => p !== null); // Filter out the null point for the first dimension
 
+        points.forEach((point, i) => {
+            radar.append("circle")
+                .attr("cx", point[0])
+                .attr("cy", point[1])
+                .attr("r", 3)
+                .style("fill", colorScale(data.indexOf(currentItem)))
+        });
         // Close the polygon by repeating the first point
         points.push(points[0]);
         // Draw the polygon

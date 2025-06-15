@@ -88,8 +88,8 @@ function parseCSVData(csv) {
 }
 
 function initVis(_data){
-    clear()
-    // parse dimensions (i.e., attributes) from input file
+    // pars
+    // e dimensions (i.e., attributes) from input file
     dimensions = Object.keys(_data[0]);
     const valueDimensions = dimensions.slice(1);
 
@@ -363,7 +363,6 @@ function renderRadarChart() {
         points.push(points[0]);
         // Draw the polygon
         radar.append("polygon")
-            .transition()
             .attr("class", "radarPolygon")
             .attr("points", points.map(p => p.join(",")).join(" "))
             .style("stroke", colorScale(data.indexOf(currentItem)))

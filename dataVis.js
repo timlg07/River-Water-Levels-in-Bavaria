@@ -252,34 +252,6 @@ function renderScatterplot() {
         .join("circle")
 
     scatterplot
-        .on("click", function(event, d) {
-            if (selectedItems.includes(d)) {
-                d3.select(this).style("fill", "rgba(0, 0, 0, 0.3)")
-                selectedItems.splice(selectedItems.indexOf(d), 1);
-            }
-            else if (selectedItems.length <= 8) {
-                d3.select(this)
-                    .style("fill", colorScale(data.indexOf(d)))
-                selectedItems.push(d);
-            } else {
-                alert("You can only select up to 10 items for the radar chart.");
-            }
-            renderRadarChart(); // TODO dont rerender just remove/ add the polygon manually, otherwise there is no color persistance.
-        })
-        .transition()
-        .attr("cx", d => scatterX(parseFloat(d[xDomain])))
-        .attr("cy", d => scatterY(parseFloat(d[yDomain])))
-        .attr("r", d => {
-            let sizeValue = parseFloat(d[sizeDomain]);
-            if (isNaN(sizeValue)) {
-                console.warn(`Size value for ${sizeDomain} is not a number: ${d[sizeDomain]}`);
-                sizeValue = 5; // Standardwert, falls NaN
-            } else {
-                // Skaliere Wert auf Bereich 5-15 relativ zur Domain
-                sizeValue = 5 + 10 * ((sizeValue - sizeExtent[0]) / (sizeExtent[1] - sizeExtent[0]));
-            }
-            return Math.max(5, sizeValue); // Mindestradius 5
-        })
         .style("fill", function(d) {
             if (selectedItems.includes(d)) {
                 return colorScale(data.indexOf(d));
@@ -295,6 +267,20 @@ function renderScatterplot() {
         })
         .style("stroke", function(d) {
             return "black";
+        })
+        .transition()
+        .attr("cx", d => scatterX(parseFloat(d[xDomain])))
+        .attr("cy", d => scatterY(parseFloat(d[yDomain])))
+        .attr("r", d => {
+            let sizeValue = parseFloat(d[sizeDomain]);
+            if (isNaN(sizeValue)) {
+                console.warn(`Size value for ${sizeDomain} is not a number: ${d[sizeDomain]}`);
+                sizeValue = 5; // Standardwert, falls NaN
+            } else {
+                // Skaliere Wert auf Bereich 5-15 relativ zur Domain
+                sizeValue = 5 + 10 * ((sizeValue - sizeExtent[0]) / (sizeExtent[1] - sizeExtent[0]));
+            }
+            return Math.max(5, sizeValue); // Mindestradius 5
         })
     scatterplot
         .on("click", function(event, d) {
@@ -313,7 +299,7 @@ function renderScatterplot() {
                 addInfoMessage("You can only select up to 8 items for the radar chart.");
             }
             renderRadarChart(); // TODO dont rerender just remove/ add the polygon manually, otherwise there is no color persistance.
-    })
+        })
 }
 
 function renderRadarChart() {

@@ -144,3 +144,9 @@ div.tooltip {
     pointer-events: none;
     font-size: .7rem;
 }
+
+.legendItem {
+    align-items: center;
+    display: flex;
+    gap: .4rem;
+}

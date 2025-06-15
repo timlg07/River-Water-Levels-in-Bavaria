@@ -28,7 +28,7 @@ let scatter, radar, dataTable;
 
 // Add additional variables
 let data;
-let currentItem = null; // currently selected item in the radar chart
+let selectedItems = [];
 
 function init() {
     // define size of plots
@@ -197,8 +197,25 @@ function clear(){
 function CreateDataTable(_data) {
 
     // TODO: create table and add class
+    dataTable.selectAll("*").remove(); // Clear existing table content
+    let table = dataTable.append("table")
+        .attr("class", "dataTableClass");
+
+    let thead = table.append("thead").attr("class", "tabletableHeaderClass");
+    let tbody = table.append("tbody").attr("class", "tableBodyClass");
+    let headerRow = thead.append("tr");
 
     // TODO: add headers, row & columns
+    dimensions.forEach(function(dimension) {
+        headerRow.append("th").text(dimension).style("border-right", "1px solid black").style("background-color", "#bdbdbd");
+    });
+
+    _data.forEach(function(row) {
+        let tableRow = tbody.append("tr").style("border-bottom", "1px solid black");
+        dimensions.forEach(function(dimension) {
+            tableRow.append("td").text(row[dimension]).style("border-right", "1px solid black");
+        });
+    })
 
     // TODO: add mouseover event
 
@@ -207,12 +224,15 @@ function renderScatterplot() {
     // Get domain names from menu and label x- and y-axis
     let xDomain = readMenu("scatterX");
     let yDomain = readMenu("scatterY");
+    let sizeDomain = readMenu("size");
+
     xAxisLabel.text(xDomain);
     yAxisLabel.text(yDomain);
 
     // Calculate dynamic domains based on the data
     let xExtent = d3.extent(data, d => parseFloat(d[xDomain]));
     let yExtent = d3.extent(data, d => parseFloat(d[yDomain]));
+    let sizeExtent = d3.extent(data, d => parseFloat(d[sizeDomain]));
 
     // Update scales with dynamic domains
     let scatterX = d3.scaleLinear()
@@ -226,24 +246,52 @@ function renderScatterplot() {
     xAxis.call(d3.axisBottom(scatterX));
     yAxis.call(d3.axisLeft(scatterY));
 
+    const colorScale = d3.scaleOrdinal(d3.schemeDark2);
     // Render scatterplot points
     scatter.selectAll("circle")
            .data(data)
            .join("circle")
            .attr("cx", d => scatterX(parseFloat(d[xDomain])))
            .attr("cy", d => scatterY(parseFloat(d[yDomain])))
-           .attr("r", 5) // Example radius, adjust as needed
-           .style("fill", "steelblue")
-           .on("mouseover", function(event, d) {
-               d3.select(this).style("fill", "orange");
-               currentItem = d; // Store the currently hovered item
-                renderRadarChart();
+           .attr("r", d => {
+               let sizeValue = parseFloat(d[sizeDomain]);
+               if (isNaN(sizeValue)) {
+                   console.warn(`Size value for ${sizeDomain} is not a number: ${d[sizeDomain]}`);
+                   sizeValue = 5; // Standardwert, falls NaN
+               } else {
+                   // Skaliere Wert auf Bereich 5-15 relativ zur Domain
+                   sizeValue = 5 + 10 * ((sizeValue - sizeExtent[0]) / (sizeExtent[1] - sizeExtent[0]));
+               }
+               return Math.max(5, sizeValue); // Mindestradius 5
            })
-           .on("mouseout", function(event, d) {
-               d3.select(this).style("fill", "steelblue");
-                currentItem = null; // Clear the currently hovered item
-               renderRadarChart();
-           });
+           .style("fill", function(d) {
+               if (selectedItems.includes(d)) {
+                   return colorScale(data.indexOf(d));
+               }
+               return "steelblue";
+           })
+           .style("stroke", function(d) {
+                if (selectedItems.includes(d))     {
+                    return "black";
+                }
+                return "none";
+           })
+           .on("click", function(event, d) {
+               if (selectedItems.includes(d)) {
+                   d3.select(this).style("fill", "steelblue")
+                          .style("stroke", "none")
+                   selectedItems.splice(selectedItems.indexOf(d), 1);
+               }
+               else if (selectedItems.length <= 8) {
+                   d3.select(this).style("stroke", "black")
+                       .style("fill", colorScale(data.indexOf(d)))
+                       .raise();
+                   selectedItems.push(d);
+               } else {
+                   alert("You can only select up to 10 items for the radar chart.");
+               }
+               renderRadarChart(); // TODO dont rerender just remove/ add the polygon manually, otherwise there is no color persistance.
+           })
 }
 
 function renderRadarChart() {
@@ -251,48 +299,67 @@ function renderRadarChart() {
     radar.selectAll(".radarPolygon").remove();
     d3.select("#legend").selectAll(".legendItem").remove();
 
-    if (!currentItem) {
+    if (selectedItems.length === 0) {
         // If no item is selected, clear the radar chart
         return;
     }
 
     // Define a color scale for the polygon
-    const colorScale = d3.scaleOrdinal(d3.schemeCategory10);
+    const colorScale = d3.scaleOrdinal(d3.schemeDark2);
 
-    // Calculate points for the radar polygon
-    const points = dimensions.map((dim, i) => {
-        const value = parseFloat(currentItem[dim]);
-        if (i == 0) { // Skip the first dimension (label)
-            console.log(`\n-------\nRendering radar chart for item: ${currentItem[dim]}`);
-            return null;
-        }
-        if (isNaN(value)) {
-            console.warn(`Value for dimension ${dim} is not a number: ${currentItem[dim]}`);
-            return [radarX(0, i), radarY(0, i)]; // Return a point at the origin if value is NaN
-        }
-        const extent = d3.extent(data, d => parseFloat(d[dim]));
-        const scaledValue = .85 /*avoid plotting over the label*/ * radius *
-            (value - extent[0]) / (extent[1] - extent[0]); // scale to [0;1]
-        console.log(`Scaled value for ${dim}: ${scaledValue / radius}, original value: ${value}, extent: ${extent}`);
-        return [radarX(scaledValue, i), radarY(scaledValue, i)];
-    }).filter(p => p !== null); // Filter out the null point for the first dimension
+    selectedItems.forEach(function(currentItem) {
+        // Calculate points for the radar polygon
+        const points = dimensions.map((dim, i) => {
+            const value = parseFloat(currentItem[dim]);
+            if (i === 0) { // Skip the first dimension (label)
+                return null;
+            }
+            if (isNaN(value)) {
+                console.warn(`Value for dimension ${dim} is not a number: ${currentItem[dim]}`);
+                return [radarX(0, i), radarY(0, i)]; // Return a point at the origin if value is NaN
+            }
+            const extent = d3.extent(data, d => parseFloat(d[dim]));
+            const scaledValue = .85 /*avoid plotting over the label*/ * radius *
+                (value - extent[0]) / (extent[1] - extent[0]); // scale to [0;1]
+            return [radarX(scaledValue, i), radarY(scaledValue, i)];
+        }).filter(p => p !== null); // Filter out the null point for the first dimension
 
-    // Close the polygon by repeating the first point
-    points.push(points[0]);
+        // Close the polygon by repeating the first point
+        points.push(points[0]);
+        console.log("current item:", currentItem);
+        console.log("index: " + data.indexOf(currentItem));
+        console.log("color scale: " + colorScale(data.indexOf(currentItem)));
+        // Draw the polygon
+        radar.append("polygon")
+            .attr("class", "radarPolygon")
+            .attr("points", points.map(p => p.join(",")).join(" "))
+            .style("fill", colorScale(data.indexOf(currentItem)))
+            .style("fill-opacity", 0.5)
+            .style("stroke", "black");
 
-    // Draw the polygon
-    radar.append("polygon")
-         .attr("class", "radarPolygon")
-         .attr("points", points.map(p => p.join(",")).join(" "))
-         .style("fill", colorScale(currentItem[dimensions[0]])) // Use the first dimension for color
-         .style("fill-opacity", 0.5)
-         .style("stroke", "black");
-
-    // Add legend item for the current item
-    d3.select("#legend").append("div")
-      .attr("class", "legendItem")
-      .style("color", colorScale(currentItem[dimensions[0]]))
-      .text(currentItem[dimensions[0]]); // Use the first dimension as the label
+        // Add legend item for the current item
+        const legendItem = d3.select("#legend").append("div").attr("class", "legendItem")
+        legendItem.append("span")
+            .style("display", "inline-block")
+            .style("width", "16px")
+            .style("height", "16px")
+            .style("border-radius", "50%")
+            .style("background-color", colorScale(data.indexOf(currentItem)))
+            .style("margin-right", "8px");
+        legendItem.append("span")
+            .text(currentItem[dimensions[0]]);
+        legendItem.append("button")
+            .text("X")
+            .attr("class", "close")
+            .on("click", function() {
+                const idx = selectedItems.indexOf(currentItem);
+                if (idx > -1) {
+                    selectedItems.splice(idx, 1);
+                    renderRadarChart();
+                    renderScatterplot();
+                }
+            });
+    })
 }
 
 

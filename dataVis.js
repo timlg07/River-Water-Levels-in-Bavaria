@@ -300,6 +300,25 @@ function renderRadarChart() {
     radar.selectAll(".radarPolygon").remove();
     d3.select("#legend").selectAll(".legendItem").remove();
 
+    // draw grid lines
+    radar.selectAll(".grid")
+        .data(d3.range(1, 8)) // Draw 7 grid lines
+        .enter()
+        .append("polygon")
+        .attr("class", "grid")
+        .attr("points", function(d) {
+            const points = dimensions.map((_, i) => {
+                const scaledValue = .85 * radius * (d - 1) / 7; // Scale to [0;1]
+                return [radarX(scaledValue, i), radarY(scaledValue, i)];
+            });
+            // Close the polygon by repeating the first point
+            points.push(points[0]);
+            return points.map(p => p.join(",")).join(" ");
+        })
+        .style("fill", "none")
+        .style("stroke", "lightgray")
+        .style("stroke-width", 1);
+
     if (selectedItems.length === 0) {
         // If no item is selected, clear the radar chart
         return;

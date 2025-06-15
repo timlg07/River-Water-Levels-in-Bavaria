@@ -145,6 +145,8 @@ div.tooltip {
     font-size: .7rem;
 }
 
-.legendItem > button {
-    margin-left: 1rem;
+.legendItem {
+    align-items: center;
+    display: flex;
+    gap: .4rem;
 }

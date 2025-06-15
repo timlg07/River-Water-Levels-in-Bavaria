@@ -280,7 +280,6 @@ function renderScatterplot() {
                if (selectedItems.includes(d)) {
                    d3.select(this).style("fill", "steelblue")
                           .style("stroke", "none")
-                          .attr("r", 5)
                    selectedItems.splice(selectedItems.indexOf(d), 1);
                }
                else if (selectedItems.length <= 8) {
@@ -339,13 +338,19 @@ function renderRadarChart() {
             .style("stroke", "black");
 
         // Add legend item for the current item
-        const legendItem = d3.select("#legend").append("div")
-        legendItem
-            .attr("class", "legendItem")
-            .style("color", colorScale(data.indexOf(currentItem)))
-            .text(currentItem[dimensions[0]]); // Use the first dimension as the label
-       legendItem.append("button")
+        const legendItem = d3.select("#legend").append("div").attr("class", "legendItem")
+        legendItem.append("span")
+            .style("display", "inline-block")
+            .style("width", "16px")
+            .style("height", "16px")
+            .style("border-radius", "50%")
+            .style("background-color", colorScale(data.indexOf(currentItem)))
+            .style("margin-right", "8px");
+        legendItem.append("span")
+            .text(currentItem[dimensions[0]]);
+        legendItem.append("button")
             .text("X")
+            .attr("class", "close")
             .on("click", function() {
                 const idx = selectedItems.indexOf(currentItem);
                 if (idx > -1) {

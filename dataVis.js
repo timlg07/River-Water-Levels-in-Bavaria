@@ -28,7 +28,7 @@ let scatter, radar, dataTable;
 
 // Add additional variables
 let data;
-let selectedItems = [];
+let selectedItemColorMap = new Map();
 
 function init() {
     // define size of plots
@@ -192,7 +192,7 @@ function clear(){
     scatter.selectAll("*").remove();
     radar.selectAll("*").remove();
     dataTable.selectAll("*").remove();
-    selectedItems = [];
+    selectedItemColorMap = new Map();
 }
 
 //Create Table
@@ -255,13 +255,14 @@ function renderScatterplot() {
 
     scatterplot
         .style("fill", function(d) {
-            if (selectedItems.includes(d)) {
-                return colorScale(data.indexOf(d));
+            if (selectedItemColorMap.has(d)) {
+                console.log(`Using color for ${d[xDomain]}: ${selectedItemColorMap.get(d)}`);
+                return selectedItemColorMap.get(d);
             }
             return "#000";
         })
         .style("fill-opacity", function(d) {
-            if (selectedItems.includes(d)) {
+            if (selectedItemColorMap.has(d)) {
                 return selectedOpacity;
             } else {
                 return normalOpacity;
@@ -285,22 +286,34 @@ function renderScatterplot() {
         .style("cursor", "pointer");
     scatterplot
         .on("click", function(event, d) {
-            if (selectedItems.includes(d)) {
+            if (selectedItemColorMap.has(d)) {
                 d3.select(this).style("fill", "#000").style("stroke", "transparent").style("fill-opacity", normalOpacity);
-                selectedItems.splice(selectedItems.indexOf(d), 1);
+                selectedItemColorMap.delete(d);
                 d3.select("#tooltip").style("border-color", "");
+                renderRadarChart();
             }
-            else if (selectedItems.length < 8) {
+            else if (selectedItemColorMap.size < 8) {
+                let usedColors = new Set(Array.from(selectedItemColorMap.values()));
+                let color;
+                for (let i = 0; i < data.length; i++) {
+                    let candidate = colorScale(i);
+                    if (!usedColors.has(candidate)) {
+                        color = candidate;
+                        break;
+                    }
+                }
+                if (!color) color = colorScale(data.indexOf(d));
+
                 d3.select(this)
-                    .style("fill", colorScale(data.indexOf(d)))
+                    .style("fill", color)
                     .style("fill-opacity", selectedOpacity)
-                    .style("stroke", colorScale(data.indexOf(d)))
-                selectedItems.push(d);
+                    .style("stroke", color);
                 d3.select("#tooltip").style("border-color", colorScale(data.indexOf(d)));
+                selectedItemColorMap.set(d, color);
+                renderRadarChart();
             } else {
                 addInfoMessage("You can only select up to 8 items for the radar chart.");
             }
-            renderRadarChart(); // TODO dont rerender just remove/ add the polygon manually, otherwise there is no color persistance.
         })
         .on("mouseover", function(event, d) {
             const tooltip = d3.select("#tooltip");
@@ -343,15 +356,12 @@ function renderRadarChart() {
         .style("stroke", "lightgray")
         .style("stroke-width", 1);
 
-    if (selectedItems.length === 0) {
+    if (selectedItemColorMap.size === 0) {
         // If no item is selected, clear the radar chart
         return;
     }
 
-    // Define a color scale for the polygon
-    const colorScale = d3.scaleOrdinal(d3.schemeDark2);
-
-    selectedItems.forEach(function(currentItem) {
+    selectedItemColorMap.forEach(function(color, currentItem, map) {
         // Calculate points for the radar polygon
         const points = dimensions.map((dim, i) => {
             const value = parseFloat(currentItem[dim]);
@@ -374,7 +384,7 @@ function renderRadarChart() {
                 .attr("cx", point[0])
                 .attr("cy", point[1])
                 .attr("r", 3)
-                .style("fill", colorScale(data.indexOf(currentItem)))
+                .style("fill", color)
         });
         // Close the polygon by repeating the first point
         points.push(points[0]);
@@ -382,8 +392,8 @@ function renderRadarChart() {
         radar.append("polygon")
             .attr("class", "radarPolygon")
             .attr("points", points.map(p => p.join(",")).join(" "))
-            .style("stroke", colorScale(data.indexOf(currentItem)))
-            .style("fill", colorScale(data.indexOf(currentItem)))
+            .style("stroke", color)
+            .style("fill", color)
             .style("fill-opacity", 0.05)
 
         // Add legend item for the current item
@@ -393,7 +403,7 @@ function renderRadarChart() {
             .style("width", "16px")
             .style("height", "16px")
             .style("border-radius", "50%")
-            .style("background-color", colorScale(data.indexOf(currentItem)))
+            .style("background-color", color)
 
 
         legendItem.append("span")
@@ -403,9 +413,8 @@ function renderRadarChart() {
             .attr("title", "Remove from radar chart")
             .attr("class", "close")
             .on("click", function() {
-                const idx = selectedItems.indexOf(currentItem);
-                if (idx > -1) {
-                    selectedItems.splice(idx, 1);
+                if (selectedItemColorMap.has(currentItem)) {
+                    selectedItemColorMap.delete(currentItem)
                     renderRadarChart();
                     renderScatterplot();
                 }

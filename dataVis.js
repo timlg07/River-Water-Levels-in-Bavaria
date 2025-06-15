@@ -305,7 +305,8 @@ function renderScatterplot() {
 
 function renderRadarChart() {
     // Clear existing radar chart elements
-    radar.selectAll(".radarPolygon").remove();
+    radar.selectAll(".radarPolygon, .radarPoint").remove();
+
     d3.select("#legend").selectAll(".legendItem").remove();
 
     // draw grid lines
@@ -354,6 +355,7 @@ function renderRadarChart() {
 
         points.forEach((point, i) => {
             radar.append("circle")
+                .attr("class", "radarPoint")
                 .attr("cx", point[0])
                 .attr("cy", point[1])
                 .attr("r", 3)
@@ -376,7 +378,9 @@ function renderRadarChart() {
             .style("width", "16px")
             .style("height", "16px")
             .style("border-radius", "50%")
-            .style("background-color", colorScale(data.indexOf(currentItem)));
+            .style("background-color", colorScale(data.indexOf(currentItem)))
+
+
         legendItem.append("span")
             .text(currentItem[dimensions[0]]);
         legendItem.append("button")

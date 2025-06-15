@@ -247,13 +247,23 @@ function renderScatterplot() {
     const scatterplot = scatter.selectAll("circle")
         .data(data)
         .join("circle")
-          .each(function(d) {
-              if (selectedItems.includes(d)) {
-                  d3.select(this).raise();
-              }
-          })
 
-    scatterplot.transition()
+    scatterplot
+        .on("click", function(event, d) {
+            if (selectedItems.includes(d)) {
+                d3.select(this).style("fill", "rgba(0, 0, 0, 0.3)")
+                selectedItems.splice(selectedItems.indexOf(d), 1);
+            }
+            else if (selectedItems.length <= 8) {
+                d3.select(this)
+                    .style("fill", colorScale(data.indexOf(d)))
+                selectedItems.push(d);
+            } else {
+                alert("You can only select up to 10 items for the radar chart.");
+            }
+            renderRadarChart(); // TODO dont rerender just remove/ add the polygon manually, otherwise there is no color persistance.
+        })
+        .transition()
         .attr("cx", d => scatterX(parseFloat(d[xDomain])))
         .attr("cy", d => scatterY(parseFloat(d[yDomain])))
         .attr("r", d => {

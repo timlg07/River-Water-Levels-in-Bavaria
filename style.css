@@ -1,6 +1,5 @@
 body {
     height: 100%;
-    margin: 0;
     font: 14px sans-serif;
     padding-bottom: 20vh;
 }
@@ -114,6 +113,14 @@ svg {
 
 fieldset {
     border-width: 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: .5rem;
+}
+
+#menu {
+    margin-block-end: 1rem;
 }
 
 #legend {

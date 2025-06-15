@@ -404,6 +404,7 @@ function renderRadarChart() {
             .style("fill", color)
             .style("fill-opacity", 0.05)
             .style("pointer-events", "none")
+            .style("stroke-width", 3);
 
         // Add legend item for the current item
         const legendItem = d3.select("#legend").append("div").attr("class", "legendItem")

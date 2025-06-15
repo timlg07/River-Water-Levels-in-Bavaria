@@ -293,16 +293,7 @@ function renderScatterplot() {
                 renderRadarChart();
             }
             else if (selectedItemColorMap.size < 8) {
-                let usedColors = new Set(Array.from(selectedItemColorMap.values()));
-                let color;
-                for (let i = 0; i < data.length; i++) {
-                    let candidate = colorScale(i);
-                    if (!usedColors.has(candidate)) {
-                        color = candidate;
-                        break;
-                    }
-                }
-                if (!color) color = colorScale(data.indexOf(d));
+                let color = getNextAvailableColor(selectedItemColorMap, colorScale, data, d);
 
                 d3.select(this)
                     .style("fill", color)
@@ -420,6 +411,20 @@ function renderRadarChart() {
                 }
             });
     })
+}
+
+function getNextAvailableColor(selectedItemColorMap, colorScale, data, d) {
+    let usedColors = new Set(Array.from(selectedItemColorMap.values()));
+    let color;
+    for (let i = 0; i < data.length; i++) {
+        let candidate = colorScale(i);
+        if (!usedColors.has(candidate)) {
+            color = candidate;
+            break;
+        }
+    }
+    if (!color) color = colorScale(data.indexOf(d));
+    return color;
 }
 
 

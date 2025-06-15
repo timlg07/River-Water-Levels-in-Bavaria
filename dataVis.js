@@ -264,22 +264,24 @@ function renderScatterplot() {
                if (selectedItems.includes(d)) {
                    return colorScale(data.indexOf(d));
                }
-               return "steelblue";
+               return "rgba(0, 0, 0, 0.3)";
            })
            .style("stroke", function(d) {
-                if (selectedItems.includes(d))     {
-                    return "black";
-                }
-                return "none";
+                return "black";
            })
+          .each(function(d) {
+              if (selectedItems.includes(d)) {
+                  d3.select(this).raise();
+              }
+          })
            .on("click", function(event, d) {
                if (selectedItems.includes(d)) {
-                   d3.select(this).style("fill", "steelblue")
+                   d3.select(this).style("fill", "rgba(0, 0, 0, 0.3)")
                           .style("stroke", "none")
                    selectedItems.splice(selectedItems.indexOf(d), 1);
                }
                else if (selectedItems.length <= 8) {
-                   d3.select(this).style("stroke", "black")
+                   d3.select(this)
                        .style("fill", colorScale(data.indexOf(d)))
                        .raise();
                    selectedItems.push(d);

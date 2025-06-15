@@ -308,7 +308,7 @@ function renderScatterplot() {
                     .style("fill", color)
                     .style("fill-opacity", selectedOpacity)
                     .style("stroke", color);
-                d3.select("#tooltip").style("border-color", colorScale(data.indexOf(d)));
+                d3.select("#tooltip").style("border-color", color);
                 selectedItemColorMap.set(d, color);
                 renderRadarChart();
             } else {
@@ -321,8 +321,8 @@ function renderScatterplot() {
                 .html(dimensions.map(dim => `<strong>${dim}:</strong> ${d[dim]}`).join("<br>"))
                 .style("left", (event.pageX + 5) + "px")
                 .style("top", (event.pageY - 28) + "px");
-            if (selectedItems.includes(d)) {
-                tooltip.style("border-color", colorScale(data.indexOf(d)));
+            if (selectedItemColorMap.has(d)) {
+                tooltip.style("border-color", selectedItemColorMap.get(d));
             }
         })
         .on("mouseout", function(event, d) {

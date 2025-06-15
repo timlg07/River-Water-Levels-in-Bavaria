@@ -195,9 +195,8 @@ function clear(){
 
 //Create Table
 function CreateDataTable(_data) {
-
-    // TODO: create table and add class
-    dataTable.selectAll("*").remove(); // Clear existing table content
+    // Clear existing table content
+    dataTable.selectAll("*").remove(); 
     let table = dataTable.append("table")
         .attr("class", "dataTableClass");
 
@@ -205,20 +204,17 @@ function CreateDataTable(_data) {
     let tbody = table.append("tbody").attr("class", "tableBodyClass");
     let headerRow = thead.append("tr");
 
-    // TODO: add headers, row & columns
+    // add headers, row & columns
     dimensions.forEach(function(dimension) {
-        headerRow.append("th").text(dimension).style("border-right", "1px solid black").style("background-color", "#bdbdbd");
+        headerRow.append("th").text(dimension);
     });
 
     _data.forEach(function(row) {
-        let tableRow = tbody.append("tr").style("border-bottom", "1px solid black");
+        let tableRow = tbody.append("tr");
         dimensions.forEach(function(dimension) {
-            tableRow.append("td").text(row[dimension]).style("border-right", "1px solid black");
+            tableRow.append("td").text(row[dimension]);
         });
-    })
-
-    // TODO: add mouseover event
-
+    });
 }
 function renderScatterplot() {
     // Get domain names from menu and label x- and y-axis

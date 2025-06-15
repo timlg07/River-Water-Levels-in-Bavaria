@@ -280,7 +280,6 @@ function renderScatterplot() {
         .on("click", function(event, d) {
             if (selectedItems.includes(d)) {
                 d3.select(this).style("fill", "rgba(0, 0, 0, 0.3)")
-                    .style("stroke", "none")
                 selectedItems.splice(selectedItems.indexOf(d), 1);
             }
             else if (selectedItems.length <= 8) {

@@ -197,8 +197,25 @@ function clear(){
 function CreateDataTable(_data) {
 
     // TODO: create table and add class
+    dataTable.selectAll("*").remove(); // Clear existing table content
+    let table = dataTable.append("table")
+        .attr("class", "dataTableClass");
+
+    let thead = table.append("thead").attr("class", "tabletableHeaderClass");
+    let tbody = table.append("tbody").attr("class", "tableBodyClass");
+    let headerRow = thead.append("tr");
 
     // TODO: add headers, row & columns
+    dimensions.forEach(function(dimension) {
+        headerRow.append("th").text(dimension).style("border-right", "1px solid black").style("background-color", "#bdbdbd");
+    });
+
+    _data.forEach(function(row) {
+        let tableRow = tbody.append("tr").style("border-bottom", "1px solid black");
+        dimensions.forEach(function(dimension) {
+            tableRow.append("td").text(row[dimension]).style("border-right", "1px solid black");
+        });
+    })
 
     // TODO: add mouseover event
 

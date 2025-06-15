@@ -293,7 +293,6 @@ function renderScatterplot() {
                     .style("fill", colorScale(data.indexOf(d)))
                     .style("fill-opacity", selectedOpacity)
                     .style("stroke", colorScale(data.indexOf(d)))
-                    .raise();
                 selectedItems.push(d);
             } else {
                 addInfoMessage("You can only select up to 8 items for the radar chart.");

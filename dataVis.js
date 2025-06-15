@@ -322,10 +322,21 @@ function renderRadarChart() {
             .style("stroke", "black");
 
         // Add legend item for the current item
-        d3.select("#legend").append("div")
+        const legendItem = d3.select("#legend").append("div")
+        legendItem
             .attr("class", "legendItem")
             .style("color", colorScale(data.indexOf(currentItem)))
             .text(currentItem[dimensions[0]]); // Use the first dimension as the label
+       legendItem.append("button")
+            .text("X")
+            .on("click", function() {
+                const idx = selectedItems.indexOf(currentItem);
+                if (idx > -1) {
+                    selectedItems.splice(idx, 1);
+                    renderRadarChart();
+                    renderScatterplot();
+                }
+            });
     })
 }
 

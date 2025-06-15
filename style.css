@@ -144,3 +144,7 @@ div.tooltip {
     pointer-events: none;
     font-size: .7rem;
 }
+
+.legendItem > button {
+    margin-left: 1rem;
+}

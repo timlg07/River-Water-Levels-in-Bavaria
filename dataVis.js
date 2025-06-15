@@ -243,6 +243,9 @@ function renderScatterplot() {
     yAxis.call(d3.axisLeft(scatterY));
 
     const colorScale = d3.scaleOrdinal(d3.schemeDark2);
+    const normalOpacity = 0.05;
+    const selectedOpacity = 0.75;
+
     // Render scatterplot points
     const scatterplot = scatter.selectAll("circle")
         .data(data)
@@ -285,9 +288,9 @@ function renderScatterplot() {
         })
         .style("fill-opacity", function(d) {
             if (selectedItems.includes(d)) {
-                return 0.5;
+                return selectedOpacity;
             } else {
-                return 0.15;
+                return normalOpacity;
             }
         })
         .style("stroke", function(d) {
@@ -296,13 +299,13 @@ function renderScatterplot() {
     scatterplot
         .on("click", function(event, d) {
             if (selectedItems.includes(d)) {
-                d3.select(this).style("fill", "#000").style("stroke", "black").style("fill-opacity", 0.15);
+                d3.select(this).style("fill", "#000").style("stroke", "black").style("fill-opacity", normalOpacity);
                 selectedItems.splice(selectedItems.indexOf(d), 1);
             }
             else if (selectedItems.length < 8) {
                 d3.select(this)
                     .style("fill", colorScale(data.indexOf(d)))
-                    .style("fill-opacity", 0.5)
+                    .style("fill-opacity", selectedOpacity)
                     .style("stroke", colorScale(data.indexOf(d)))
                     .raise();
                 selectedItems.push(d);
@@ -369,9 +372,9 @@ function renderRadarChart() {
             .transition()
             .attr("class", "radarPolygon")
             .attr("points", points.map(p => p.join(",")).join(" "))
+            .style("stroke", colorScale(data.indexOf(currentItem)))
             .style("fill", colorScale(data.indexOf(currentItem)))
-            .style("fill-opacity", 0.5)
-            .style("stroke", "black");
+            .style("fill-opacity", 0.05)
 
         // Add legend item for the current item
         const legendItem = d3.select("#legend").append("div").attr("class", "legendItem")

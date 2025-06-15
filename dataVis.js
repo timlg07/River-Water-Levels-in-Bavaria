@@ -200,7 +200,7 @@ function CreateDataTable(_data) {
     let table = dataTable.append("table")
         .attr("class", "dataTableClass");
 
-    let thead = table.append("thead").attr("class", "tabletableHeaderClass");
+    let thead = table.append("thead").attr("class", "tableHeaderClass");
     let tbody = table.append("tbody").attr("class", "tableBodyClass");
     let headerRow = thead.append("tr");
 

@@ -245,7 +245,7 @@ function renderScatterplot() {
     yAxis.call(d3.axisLeft(scatterY));
 
     const colorScale = d3.scaleOrdinal(d3.schemeDark2);
-    const normalOpacity = 0.05;
+    const normalOpacity = 0.1;
     const selectedOpacity = 0.75;
 
     // Render scatterplot points
@@ -267,9 +267,7 @@ function renderScatterplot() {
                 return normalOpacity;
             }
         })
-        .style("stroke", function(d) {
-            return "black";
-        })
+        .style("stroke", "transparent")
         .transition()
         .attr("cx", d => scatterX(parseFloat(d[xDomain])))
         .attr("cy", d => scatterY(parseFloat(d[yDomain])))
@@ -284,11 +282,13 @@ function renderScatterplot() {
             }
             return Math.max(5, sizeValue); // Mindestradius 5
         })
+        .style("cursor", "pointer");
     scatterplot
         .on("click", function(event, d) {
             if (selectedItems.includes(d)) {
-                d3.select(this).style("fill", "#000").style("stroke", "black").style("fill-opacity", normalOpacity);
+                d3.select(this).style("fill", "#000").style("stroke", "transparent").style("fill-opacity", normalOpacity);
                 selectedItems.splice(selectedItems.indexOf(d), 1);
+                d3.select("#tooltip").style("border-color", "");
             }
             else if (selectedItems.length < 8) {
                 d3.select(this)
@@ -296,11 +296,26 @@ function renderScatterplot() {
                     .style("fill-opacity", selectedOpacity)
                     .style("stroke", colorScale(data.indexOf(d)))
                 selectedItems.push(d);
+                d3.select("#tooltip").style("border-color", colorScale(data.indexOf(d)));
             } else {
                 addInfoMessage("You can only select up to 8 items for the radar chart.");
             }
             renderRadarChart(); // TODO dont rerender just remove/ add the polygon manually, otherwise there is no color persistance.
         })
+        .on("mouseover", function(event, d) {
+            const tooltip = d3.select("#tooltip");
+            tooltip.style("display", "block")
+                .html(dimensions.map(dim => `<strong>${dim}:</strong> ${d[dim]}`).join("<br>"))
+                .style("left", (event.pageX + 5) + "px")
+                .style("top", (event.pageY - 28) + "px");
+            if (selectedItems.includes(d)) {
+                tooltip.style("border-color", colorScale(data.indexOf(d)));
+            }
+        })
+        .on("mouseout", function(event, d) {
+            const tooltip = d3.select("#tooltip");
+            tooltip.style("display", "none").style("border-color", "");
+        });
 }
 
 function renderRadarChart() {

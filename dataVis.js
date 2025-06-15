@@ -290,7 +290,7 @@ function renderScatterplot() {
                } else {
                    alert("You can only select up to 10 items for the radar chart.");
                }
-               renderRadarChart();
+               renderRadarChart(); // TODO dont rerender just remove/ add the polygon manually, otherwise there is no color persistance.
            })
 }
 

@@ -88,6 +88,7 @@ function parseCSVData(csv) {
 }
 
 function initVis(_data){
+    clear()
     // parse dimensions (i.e., attributes) from input file
     dimensions = Object.keys(_data[0]);
     const valueDimensions = dimensions.slice(1);
@@ -191,6 +192,7 @@ function clear(){
     scatter.selectAll("*").remove();
     radar.selectAll("*").remove();
     dataTable.selectAll("*").remove();
+    selectedItems = [];
 }
 
 //Create Table

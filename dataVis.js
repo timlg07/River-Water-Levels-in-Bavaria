@@ -273,6 +273,11 @@ function renderScatterplot() {
            .style("stroke", function(d) {
                 return "black";
            })
+          .each(function(d) {
+              if (selectedItems.includes(d)) {
+                  d3.select(this).raise();
+              }
+          })
            .on("click", function(event, d) {
                if (selectedItems.includes(d)) {
                    d3.select(this).style("fill", "rgba(0, 0, 0, 0.3)")

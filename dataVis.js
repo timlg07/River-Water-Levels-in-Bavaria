@@ -307,7 +307,7 @@ function renderScatterplot() {
             tooltip.style("display", "block")
                 .html(dimensions.map(dim => `<strong>${dim}:</strong> ${d[dim]}`).join("<br>"))
                 .style("left", (event.pageX + 5) + "px")
-                .style("top", (event.pageY - 28) + "px");
+                .style("top", (event.pageY + 5) + "px");
             if (selectedItems.includes(d)) {
                 tooltip.style("border-color", colorScale(data.indexOf(d)));
             }
@@ -331,8 +331,8 @@ function renderRadarChart() {
         .append("polygon")
         .attr("class", "grid")
         .attr("points", function(d) {
-            const points = dimensions.map((_, i) => {
-                const scaledValue = .85 * radius * (d - 1) / 7; // Scale to [0;1]
+            const points = dimensions.slice(1).map((_, i) => {
+                const scaledValue = .7 * radius * d / 7;
                 return [radarX(scaledValue, i), radarY(scaledValue, i)];
             });
             // Close the polygon by repeating the first point
@@ -352,39 +352,53 @@ function renderRadarChart() {
     const colorScale = d3.scaleOrdinal(d3.schemeDark2);
 
     selectedItems.forEach(function(currentItem) {
-        // Calculate points for the radar polygon
-        const points = dimensions.map((dim, i) => {
+        // Calculate points for the radar polygon (skip first dimension because it's a label)
+        const points = dimensions.slice(1).map((dim, i) => {
             const value = parseFloat(currentItem[dim]);
-            if (i === 0) { // Skip the first dimension (label)
-                return null;
-            }
             if (isNaN(value)) {
                 console.warn(`Value for dimension ${dim} is not a number: ${currentItem[dim]}`);
                 return [radarX(0, i), radarY(0, i)]; // Return a point at the origin if value is NaN
             }
             const extent = d3.extent(data, d => parseFloat(d[dim]));
-            const scaledValue = .85 /*avoid plotting over the label*/ * radius *
+            const scaledValue = .7 /*avoid plotting over the label*/ * radius *
                 (value - extent[0]) / (extent[1] - extent[0]); // scale to [0;1]
-            return [radarX(scaledValue, i), radarY(scaledValue, i)];
-        }).filter(p => p !== null); // Filter out the null point for the first dimension
-
-        points.forEach((point, i) => {
+            const p = [radarX(scaledValue, i), radarY(scaledValue, i)];
+            
             radar.append("circle")
                 .attr("class", "radarPoint")
-                .attr("cx", point[0])
-                .attr("cy", point[1])
-                .attr("r", 3)
+                .attr("cx", p[0])
+                .attr("cy", p[1])
+                .attr("r", 6)
                 .style("fill", colorScale(data.indexOf(currentItem)))
+                .on("mouseover", function(event) {
+                    const tooltip = d3.select("#tooltip");
+                    const mousePos = d3.pointer(event);
+                    const radarRect = radar.node().getBoundingClientRect();
+                    const radarCenter = [radarRect.left + radarRect.width / 2, radarRect.top + radarRect.height / 2];
+                    tooltip.style("display", "block")
+                        .html(`<strong>${dim}:</strong> ${currentItem[dim]}`)
+                        .style("border-color", colorScale(data.indexOf(currentItem)))
+                        .style("left", (radarCenter[0] + mousePos[0] + 5) + "px")
+                        .style("top", (radarCenter[1] + mousePos[1] + 5) + "px");
+                })
+                .on("mouseout", function() {
+                    const tooltip = d3.select("#tooltip");
+                    tooltip.style("display", "none").style("border-color", "");
+                });
+
+            return p;
         });
+
         // Close the polygon by repeating the first point
-        points.push(points[0]);
+        const closedPoints = [...points, points[0]];
         // Draw the polygon
         radar.append("polygon")
             .attr("class", "radarPolygon")
-            .attr("points", points.map(p => p.join(",")).join(" "))
+            .attr("points", closedPoints.map(p => p.join(",")).join(" "))
             .style("stroke", colorScale(data.indexOf(currentItem)))
             .style("fill", colorScale(data.indexOf(currentItem)))
             .style("fill-opacity", 0.05)
+            .style("pointer-events", "none")
 
         // Add legend item for the current item
         const legendItem = d3.select("#legend").append("div").attr("class", "legendItem")

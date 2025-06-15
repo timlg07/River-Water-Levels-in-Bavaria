@@ -368,12 +368,12 @@ function renderRadarChart() {
             .style("width", "16px")
             .style("height", "16px")
             .style("border-radius", "50%")
-            .style("background-color", colorScale(data.indexOf(currentItem)))
-            .style("margin-right", "8px");
+            .style("background-color", colorScale(data.indexOf(currentItem)));
         legendItem.append("span")
             .text(currentItem[dimensions[0]]);
         legendItem.append("button")
-            .text("X")
+            .html("&#10006;")
+            .attr("title", "Remove from radar chart")
             .attr("class", "close")
             .on("click", function() {
                 const idx = selectedItems.indexOf(currentItem);

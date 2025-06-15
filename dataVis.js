@@ -247,11 +247,6 @@ function renderScatterplot() {
     const scatterplot = scatter.selectAll("circle")
         .data(data)
         .join("circle")
-          .each(function(d) {
-              if (selectedItems.includes(d)) {
-                  d3.select(this).raise();
-              }
-          })
 
     scatterplot
         .on("click", function(event, d) {
@@ -262,7 +257,6 @@ function renderScatterplot() {
             else if (selectedItems.length <= 8) {
                 d3.select(this)
                     .style("fill", colorScale(data.indexOf(d)))
-                    .raise();
                 selectedItems.push(d);
             } else {
                 alert("You can only select up to 10 items for the radar chart.");

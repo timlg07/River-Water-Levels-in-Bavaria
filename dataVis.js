@@ -244,52 +244,55 @@ function renderScatterplot() {
 
     const colorScale = d3.scaleOrdinal(d3.schemeDark2);
     // Render scatterplot points
-    scatter.selectAll("circle")
-           .data(data)
-           .join("circle")
-           .attr("cx", d => scatterX(parseFloat(d[xDomain])))
-           .attr("cy", d => scatterY(parseFloat(d[yDomain])))
-           .attr("r", d => {
-               let sizeValue = parseFloat(d[sizeDomain]);
-               if (isNaN(sizeValue)) {
-                   console.warn(`Size value for ${sizeDomain} is not a number: ${d[sizeDomain]}`);
-                   sizeValue = 5; // Standardwert, falls NaN
-               } else {
-                   // Skaliere Wert auf Bereich 5-15 relativ zur Domain
-                   sizeValue = 5 + 10 * ((sizeValue - sizeExtent[0]) / (sizeExtent[1] - sizeExtent[0]));
-               }
-               return Math.max(5, sizeValue); // Mindestradius 5
-           })
-           .style("fill", function(d) {
-               if (selectedItems.includes(d)) {
-                   return colorScale(data.indexOf(d));
-               }
-               return "rgba(0, 0, 0, 0.3)";
-           })
-           .style("stroke", function(d) {
-                return "black";
-           })
+    const scatterplot = scatter.selectAll("circle")
+        .data(data)
+        .join("circle")
           .each(function(d) {
               if (selectedItems.includes(d)) {
                   d3.select(this).raise();
               }
           })
-           .on("click", function(event, d) {
-               if (selectedItems.includes(d)) {
-                   d3.select(this).style("fill", "rgba(0, 0, 0, 0.3)")
-                          .style("stroke", "none")
-                   selectedItems.splice(selectedItems.indexOf(d), 1);
-               }
-               else if (selectedItems.length <= 8) {
-                   d3.select(this)
-                       .style("fill", colorScale(data.indexOf(d)))
-                       .raise();
-                   selectedItems.push(d);
-               } else {
-                   alert("You can only select up to 10 items for the radar chart.");
-               }
-               renderRadarChart(); // TODO dont rerender just remove/ add the polygon manually, otherwise there is no color persistance.
-           })
+
+    scatterplot.transition()
+        .attr("cx", d => scatterX(parseFloat(d[xDomain])))
+        .attr("cy", d => scatterY(parseFloat(d[yDomain])))
+        .attr("r", d => {
+            let sizeValue = parseFloat(d[sizeDomain]);
+            if (isNaN(sizeValue)) {
+                console.warn(`Size value for ${sizeDomain} is not a number: ${d[sizeDomain]}`);
+                sizeValue = 5; // Standardwert, falls NaN
+            } else {
+                // Skaliere Wert auf Bereich 5-15 relativ zur Domain
+                sizeValue = 5 + 10 * ((sizeValue - sizeExtent[0]) / (sizeExtent[1] - sizeExtent[0]));
+            }
+            return Math.max(5, sizeValue); // Mindestradius 5
+        })
+        .style("fill", function(d) {
+            if (selectedItems.includes(d)) {
+                return colorScale(data.indexOf(d));
+            }
+            return "rgba(0, 0, 0, 0.3)";
+        })
+        .style("stroke", function(d) {
+            return "black";
+        })
+    scatterplot
+        .on("click", function(event, d) {
+            if (selectedItems.includes(d)) {
+                d3.select(this).style("fill", "rgba(0, 0, 0, 0.3)")
+                    .style("stroke", "none")
+                selectedItems.splice(selectedItems.indexOf(d), 1);
+            }
+            else if (selectedItems.length <= 8) {
+                d3.select(this)
+                    .style("fill", colorScale(data.indexOf(d)))
+                    .raise();
+                selectedItems.push(d);
+            } else {
+                alert("You can only select up to 10 items for the radar chart.");
+            }
+            renderRadarChart(); // TODO dont rerender just remove/ add the polygon manually, otherwise there is no color persistance.
+    })
 }
 
 function renderRadarChart() {
@@ -324,11 +327,9 @@ function renderRadarChart() {
 
         // Close the polygon by repeating the first point
         points.push(points[0]);
-        console.log("current item:", currentItem);
-        console.log("index: " + data.indexOf(currentItem));
-        console.log("color scale: " + colorScale(data.indexOf(currentItem)));
         // Draw the polygon
         radar.append("polygon")
+            .transition()
             .attr("class", "radarPolygon")
             .attr("points", points.map(p => p.join(",")).join(" "))
             .style("fill", colorScale(data.indexOf(currentItem)))

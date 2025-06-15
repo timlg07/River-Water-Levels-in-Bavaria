@@ -244,6 +244,8 @@ function renderScatterplot() {
     const colorScale = d3.scaleOrdinal(d3.schemeDark2);
     const normalOpacity = 0.1;
     const selectedOpacity = 0.75;
+    const hoverOpacity = 0.5;
+    const selectedHoverOpacity = 1;
 
     // Render scatterplot points
     const scatterplot = scatter.selectAll("circle")
@@ -303,6 +305,9 @@ function renderScatterplot() {
             }
         })
         .on("mouseover", function(event, d) {
+            d3.select(this).style("fill-opacity", function() {
+                return selectedItemColorMap.has(d) ? selectedHoverOpacity : hoverOpacity;
+            });
             const tooltip = d3.select("#tooltip");
             tooltip.style("display", "block")
                 .html(dimensions.map(dim => `<strong>${dim}:</strong> ${d[dim]}`).join("<br>"))
@@ -313,6 +318,9 @@ function renderScatterplot() {
             }
         })
         .on("mouseout", function(event, d) {
+            d3.select(this).style("fill-opacity", function() {
+                return selectedItemColorMap.has(d) ? selectedOpacity : normalOpacity;
+            });
             const tooltip = d3.select("#tooltip");
             tooltip.style("display", "none").style("border-color", "");
         });

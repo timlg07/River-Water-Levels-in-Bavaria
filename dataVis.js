@@ -271,7 +271,14 @@ function renderScatterplot() {
             if (selectedItems.includes(d)) {
                 return colorScale(data.indexOf(d));
             }
-            return "rgba(0, 0, 0, 0.3)";
+            return "#000";
+        })
+        .style("fill-opacity", function(d) {
+            if (selectedItems.includes(d)) {
+                return 0.5;
+            } else {
+                return 0.15;
+            }
         })
         .style("stroke", function(d) {
             return "black";
@@ -279,16 +286,18 @@ function renderScatterplot() {
     scatterplot
         .on("click", function(event, d) {
             if (selectedItems.includes(d)) {
-                d3.select(this).style("fill", "rgba(0, 0, 0, 0.3)")
+                d3.select(this).style("fill", "#000").style("stroke", "black").style("fill-opacity", 0.15);
                 selectedItems.splice(selectedItems.indexOf(d), 1);
             }
-            else if (selectedItems.length <= 8) {
+            else if (selectedItems.length < 8) {
                 d3.select(this)
                     .style("fill", colorScale(data.indexOf(d)))
+                    .style("fill-opacity", 0.5)
+                    .style("stroke", colorScale(data.indexOf(d)))
                     .raise();
                 selectedItems.push(d);
             } else {
-                alert("You can only select up to 10 items for the radar chart.");
+                addInfoMessage("You can only select up to 8 items for the radar chart.");
             }
             renderRadarChart(); // TODO dont rerender just remove/ add the polygon manually, otherwise there is no color persistance.
     })
@@ -430,4 +439,16 @@ function openPage(pageName,elmnt,color) {
     }
     document.getElementById(pageName).style.display = "block";
     elmnt.style.backgroundColor = color;
+}
+
+function addInfoMessage(message) {
+    const infoBox = document.getElementById("infoBox");
+    infoBox.innerHTML = message;
+    infoBox.style.display = "block";
+    if (window.infoMsgTimeout) {
+        clearTimeout(window.infoMsgTimeout);
+    }
+    window.infoMsgTimeout = setTimeout(() => {
+        infoBox.style.display = "none";
+    }, 3e3);
 }

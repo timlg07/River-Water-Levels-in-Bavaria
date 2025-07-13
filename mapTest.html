@@ -250,20 +250,11 @@
             try {
                 // River data from: https://www.naturalearthdata.com/downloads/10m-physical-vectors/
                 // converted to GeoJSON format using https://mygeodata.cloud/
-                const responseRivers = await fetch('./rivers.geo.json');
-                const riversData = await responseRivers.json();
-                const responseRiversEurope = await fetch('./rivers_europe.geo.json');
-                riversData.features = riversData.features.concat((await responseRiversEurope.json()).features);
-
-                console.log("Rivers data loaded, filtering for Bavaria...");
                 
-                // Filter rivers that intersect with Bavaria's boundaries
-                const bavariaRivers = riversData.features.filter(river => {
-                    return isRiverInBavaria(river, bavariaFeatures);
-                });
+                const response = await fetch('./rivers_bavaria.geo.json');
+                const bavariaRivers = await response.json();
                 
                 console.log(`Found ${bavariaRivers.length} rivers in Bavaria`);
-                console.log("Rivers data:", bavariaRivers);
                 
                 // Add river paths to the map group (before cities so they appear under)
                 mapGroup.selectAll(".river")

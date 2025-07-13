@@ -149,8 +149,6 @@
             const response = await fetch('./cities_bavaria.geo.json');
             const bavariaCities = await response.json();
             
-            const bavariaCities = citiesData.features.filter(city => {
-                return isCityInBavaria(city, bavariaFeatures);
             console.log(`Found ${bavariaCities.length} cities in Bavaria`);
 
             // Add city polygons
@@ -181,21 +179,13 @@
         }
         
         async function loadMap() {
-            // Try OpenStreetMap-based data
-            const response = await fetch('https://raw.githubusercontent.com/isellsoap/deutschlandGeoJSON/main/2_bundeslaender/1_sehr_hoch.geo.json');
-            const data = await response.json();
-
-            console.log("Data:", data);
+            // filtered data from https://raw.githubusercontent.com/isellsoap/deutschlandGeoJSON/main/2_bundeslaender/1_sehr_hoch.geo.json
+            const response = await fetch('./bavaria.geo.json');
+            const bavaria = await response.json();
             
-            if (data && data.features) {
-                // Look for Bavaria (Bayern in German)
-                const bavaria = data.features.filter(d => 
-                    d.properties.name && d.properties.name.toLowerCase().includes('bayern')
-                );
-                
-                if (bavaria.length > 0) {
-                    return bavaria;
-                }
+            if (bavaria.length > 0) {
+                console.log(bavaria);
+                return bavaria;
             }
             return false;
         }

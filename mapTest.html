@@ -88,12 +88,47 @@
             border-radius: 4px;
             margin: 20px 0;
         }
+        
+        .controls {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .control-button {
+            background: #4a90e2;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            margin: 0 5px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .control-button:hover {
+            background: #357abd;
+        }
+        
+        .instructions {
+            text-align: center;
+            color: #666;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
     </style>
 </head>
 <body>
     <div class="container">
         <h1>Map of Bavaria, Germany</h1>
         <div id="loading" class="loading">Loading map data...</div>
+        <div class="instructions">
+            🔍 Use mouse wheel to zoom • Drag to pan • Click cities to zoom in
+        </div>
+        <div class="controls">
+            <button class="control-button" onclick="resetView()">Reset View</button>
+            <button class="control-button" onclick="zoomIn()">Zoom In</button>
+            <button class="control-button" onclick="zoomOut()">Zoom Out</button>
+        </div>
         <div class="map-container">
             <svg id="map"></svg>
         </div>
@@ -110,6 +145,10 @@
             .attr("width", width)
             .attr("height", height);
         
+        // Create main group for map content that will be transformed
+        const mapGroup = svg.append("g")
+            .attr("id", "mapGroup");
+        
         // Create tooltip
         const tooltip = d3.select("#tooltip");
         
@@ -120,6 +159,23 @@
             .translate([width / 2, height / 2]);
         
         const path = d3.geoPath().projection(projection);
+        
+        // ===========================================
+        // ZOOM AND PAN FUNCTIONALITY
+        // ===========================================
+        
+        const zoom = d3.zoom()
+            .scaleExtent([0.5, 8]) // Allow zooming from 50% to 800%
+            .on("zoom", zoomed);
+        
+        function zoomed(event) {
+            const { transform } = event;
+            // Apply transform to the map group
+            mapGroup.attr("transform", transform.toString());
+        }
+        
+        // Apply zoom behavior to SVG
+        svg.call(zoom);
         
         // Function to show error message
         function showError(message) {
@@ -133,8 +189,8 @@
         function drawMap(features) {
             d3.select("#loading").remove();
             
-            // Draw states/regions
-            svg.selectAll(".state")
+            // Draw states/regions in the map group
+            mapGroup.selectAll(".state")
                 .data(features)
                 .enter()
                 .append("path")
@@ -144,37 +200,57 @@
         
         // Function to add cities from GeoJSON
         async function addCitiesFromGeoJSON(bavariaFeatures) {
-            // pre filtered data from https://raw.githubusercontent.com/drei01/geojson-world-cities/master/cities.geojson
-            const response = await fetch('./cities_bavaria.geo.json');
-            const bavariaCities = await response.json();
-            
-            console.log(`Found ${bavariaCities.length} cities in Bavaria`);
+            try {
+                // pre filtered data from https://raw.githubusercontent.com/drei01/geojson-world-cities/master/cities.geojson
+                const response = await fetch('./cities_bavaria.geo.json');
+                const bavariaCities = await response.json();
+                
+                console.log(`Found ${bavariaCities.length} cities in Bavaria`);
 
-            // Add city polygons
-            svg.selectAll(".city")
-                .data(bavariaCities)
-                .enter()
-                .append("path")
-                .attr("class", "city")
-                .attr("d", path)
-                .on("mouseover", function(event, d) {
-                    tooltip.transition()
-                        .duration(200)
-                        .style("opacity", .9);
-                    
-                    const cityName = d.properties.NAME || d.properties.name || "Unknown";
-                    
-                    tooltip.html(`<strong>${cityName}</strong>`)
-                        .style("left", (event.pageX + 10) + "px")
-                        .style("top", (event.pageY - 28) + "px");
-                })
-                .on("mouseout", function(d) {
-                    tooltip.transition()
-                        .duration(500)
-                        .style("opacity", 0);
-                });
-            
-            console.log("Cities added to map");
+                // Add city polygons to the map group
+                mapGroup.selectAll(".city")
+                    .data(bavariaCities)
+                    .enter()
+                    .append("path")
+                    .attr("class", "city")
+                    .attr("d", path)
+                    .on("mouseover", function(event, d) {
+                        tooltip.transition()
+                            .duration(200)
+                            .style("opacity", .9);
+                        
+                        const cityName = d.properties.NAME || d.properties.name || "Unknown";
+                        
+                        tooltip.html(`<strong>${cityName}</strong>`)
+                            .style("left", (event.pageX + 10) + "px")
+                            .style("top", (event.pageY - 28) + "px");
+                    })
+                    .on("mouseout", function(d) {
+                        tooltip.transition()
+                            .duration(500)
+                            .style("opacity", 0);
+                    })
+                    .on("click", function(event, d) {
+                        // Interactive feature: zoom to city on click
+                        const bounds = path.bounds(d);
+                        const dx = bounds[1][0] - bounds[0][0];
+                        const dy = bounds[1][1] - bounds[0][1];
+                        const x = (bounds[0][0] + bounds[1][0]) / 2;
+                        const y = (bounds[0][1] + bounds[1][1]) / 2;
+                        const scale = Math.min(8, 0.9 / Math.max(dx / width, dy / height));
+                        const translate = [width / 2 - scale * x, height / 2 - scale * y];
+
+                        svg.transition()
+                            .duration(750)
+                            .call(zoom.transform, d3.zoomIdentity.translate(translate[0], translate[1]).scale(scale));
+                    });
+                
+                console.log("Cities added to map");
+                
+            } catch (error) {
+                console.error("Error loading cities data:", error);
+                showError("Failed to load cities data. Please check that cities_bavaria.geo.json exists.");
+            }
         }
         
         async function loadMap() {
@@ -199,6 +275,33 @@
                 showError("Failed to load Bavaria map data. Please check your internet connection or try again later.");
             }
         }
+        
+        // ===========================================
+        // INTERACTIVE CONTROL FUNCTIONS
+        // ===========================================
+        
+        function resetView() {
+            svg.transition()
+                .duration(750)
+                .call(zoom.transform, d3.zoomIdentity);
+        }
+        
+        function zoomIn() {
+            svg.transition()
+                .duration(300)
+                .call(zoom.scaleBy, 1.5);
+        }
+        
+        function zoomOut() {
+            svg.transition()
+                .duration(300)
+                .call(zoom.scaleBy, 1 / 1.5);
+        }
+        
+        // Make functions globally available
+        window.resetView = resetView;
+        window.zoomIn = zoomIn;
+        window.zoomOut = zoomOut;
         
         // Initialize the map
         initMap();

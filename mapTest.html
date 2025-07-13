@@ -21,10 +21,9 @@
         .container {
             max-width: 1000px;
             margin: 0 auto;
-            background: white;
             padding: 20px;
+            background-color: #fff;
             border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
         }
         
         h1 {
@@ -41,45 +40,13 @@
             fill: #4a90e2;
             stroke: #fff;
             stroke-width: 1;
-            cursor: pointer;
             transition: fill 0.3s ease;
-        }
-        
-        .state:hover {
-            fill: #357abd;
         }
         
         .boundary {
             fill: none;
             stroke: #666;
             stroke-width: 0.5;
-        }
-        
-        .tooltip {
-            position: absolute;
-            padding: 8px;
-            background: rgba(0, 0, 0, 0.8);
-            color: white;
-            border-radius: 4px;
-            font-size: 12px;
-            pointer-events: none;
-            opacity: 0;
-            transition: opacity 0.3s;
-        }
-        
-        .loading {
-            text-align: center;
-            color: #666;
-            font-style: italic;
-        }
-        
-        .error {
-            text-align: center;
-            color: #d32f2f;
-            background: #ffebee;
-            padding: 10px;
-            border-radius: 4px;
-            margin: 20px 0;
         }
     </style>
 </head>
@@ -132,15 +99,7 @@
                 .enter()
                 .append("path")
                 .attr("class", "state")
-                .attr("d", path)
-                .on("mouseover", function(event, d) {
-                    tooltip.transition()
-                        .duration(200)
-                        .style("opacity", .9);
-                    tooltip.html(d.properties.name || "Bavaria")
-                        .style("left", (event.pageX + 10) + "px")
-                        .style("top", (event.pageY - 28) + "px");
-                });
+                .attr("d", path);
         }
         
         async function loadMap() {

@@ -204,15 +204,15 @@
             try {
                 console.log("Loading pre-filtered rivers data...");
                 
-                let response, filteredRiversData, fileName;
+                let filteredRiversData;
                 
                 // data from https://web.archive.org/web/20180423190124/http://www.vdstech.com/world-data.aspx
                 //  (using dataset: https://web.archive.org/web/20160408043602/http://vdstech.com/mapdata/vmap/Rivers.zip)
                 // converted to GeoJSON format using https://mygeodata.cloud/
-                response = await fetch('./more_rivers_bavaria.geo.json');
+                const fileName = 'rivers_bavaria.geo.json';
+                const response = await fetch('./' + fileName);
                 if (response.ok) {
                     filteredRiversData = await response.json();
-                    fileName = 'more_rivers_bavaria.geo.json';
                 } else {
                     throw new Error('Full file not available');
                 }
@@ -272,12 +272,12 @@
                 // pre filtered data from https://raw.githubusercontent.com/drei01/geojson-world-cities/master/cities.geojson
                 const response = await fetch('./cities_bavaria.geo.json');
                 const bavariaCities = await response.json();
-                
-                console.log(`Found ${bavariaCities.length} cities in Bavaria`);
+
+                console.log(`Found ${bavariaCities.features.length} cities in Bavaria`);
 
                 // Add city polygons to the map group
                 mapGroup.selectAll(".city")
-                    .data(bavariaCities)
+                    .data(bavariaCities.features)
                     .enter()
                     .append("path")
                     .attr("class", "city")

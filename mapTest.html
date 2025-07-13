@@ -62,6 +62,20 @@
             stroke-width: 1;
         }
         
+        .river {
+            fill: none;
+            stroke: #1976d2;
+            stroke-width: 2;
+            opacity: 0.7;
+            cursor: pointer;
+        }
+        
+        .river:hover {
+            stroke-width: 3;
+            opacity: 1;
+            stroke: #0d47a1;
+        }
+        
         .tooltip {
             position: absolute;
             padding: 8px;
@@ -122,7 +136,7 @@
         <h1>Map of Bavaria, Germany</h1>
         <div id="loading" class="loading">Loading map data...</div>
         <div class="instructions">
-            🔍 Use mouse wheel to zoom • Drag to pan • Click cities to zoom in
+            🔍 Use mouse wheel to zoom • Drag to pan • Click cities to zoom in • Hover over rivers and cities for info
         </div>
         <div class="controls">
             <button class="control-button" onclick="resetView()">Reset View</button>
@@ -185,6 +199,109 @@
                 .text(message);
         }
 
+        // Function to check if a river intersects with Bavaria
+        function isRiverInBavaria(riverFeature, bavariaFeatures) {
+            console.log("Checking river:", riverFeature.properties.name || riverFeature.properties.NAME || riverFeature.properties.waterway);
+            // Check if the river feature has valid geometry
+            if (!riverFeature || !riverFeature.geometry || !riverFeature.geometry.type || !riverFeature.geometry.coordinates) {
+                return false;
+            }
+            
+            for (let bavariaFeature of bavariaFeatures) {
+                try {
+                    // Check if any part of the river line intersects with Bavaria
+                    if (riverFeature.geometry.type === "LineString") {
+                        // Check if any point of the line is within Bavaria
+                        if (riverFeature.geometry.coordinates.some(coord => {
+                            // Ensure coord is an array with at least 2 elements
+                            if (Array.isArray(coord) && coord.length >= 2) {
+                                return d3.geoContains(bavariaFeature, coord);
+                            }
+                            return false;
+                        })) {
+                            return true;
+                        }
+                    } else if (riverFeature.geometry.type === "MultiLineString") {
+                        // Check if any line segment intersects Bavaria
+                        if (riverFeature.geometry.coordinates.some(lineString => {
+                            if (Array.isArray(lineString)) {
+                                return lineString.some(coord => {
+                                    if (Array.isArray(coord) && coord.length >= 2) {
+                                        return d3.geoContains(bavariaFeature, coord);
+                                    }
+                                    return false;
+                                });
+                            }
+                            return false;
+                        })) {
+                            return true;
+                        }
+                    }
+                } catch (error) {
+                    console.warn("Error checking river intersection:", error);
+                    return false;
+                }
+            }
+            return false;
+        }
+        
+        // Function to add rivers from GeoJSON
+        async function addRiversFromGeoJSON(bavariaFeatures) {
+            try {
+                // River data from: https://www.naturalearthdata.com/downloads/10m-physical-vectors/
+                // converted to GeoJSON format using https://mygeodata.cloud/
+                const responseRivers = await fetch('./rivers.geo.json');
+                const riversData = await responseRivers.json();
+                const responseRiversEurope = await fetch('./rivers_europe.geo.json');
+                riversData.features = riversData.features.concat((await responseRiversEurope.json()).features);
+
+                console.log("Rivers data loaded, filtering for Bavaria...");
+                
+                // Filter rivers that intersect with Bavaria's boundaries
+                const bavariaRivers = riversData.features.filter(river => {
+                    return isRiverInBavaria(river, bavariaFeatures);
+                });
+                
+                console.log(`Found ${bavariaRivers.length} rivers in Bavaria`);
+                console.log("Rivers data:", bavariaRivers);
+                
+                // Add river paths to the map group (before cities so they appear under)
+                mapGroup.selectAll(".river")
+                    .data(bavariaRivers)
+                    .enter()
+                    .append("path")
+                    .attr("class", "river")
+                    .attr("d", path)
+                    .on("mouseover", function(event, d) {
+                        tooltip.transition()
+                            .duration(200)
+                            .style("opacity", .9);
+                        
+                        const riverName = d.properties.name || d.properties.NAME || d.properties.waterway || "Unknown River";
+                        const riverType = d.properties.waterway || "River";
+                        
+                        tooltip.html(`
+                            <strong>${riverName}</strong><br/>
+                            Type: ${riverType}<br/>
+                            Water feature
+                        `)
+                            .style("left", (event.pageX + 10) + "px")
+                            .style("top", (event.pageY - 28) + "px");
+                    })
+                    .on("mouseout", function(d) {
+                        tooltip.transition()
+                            .duration(500)
+                            .style("opacity", 0);
+                    });
+                
+                console.log("Rivers added to map");
+                
+            } catch (error) {
+                console.error("Error loading rivers data:", error);
+                console.log("Continuing without rivers - check that rivers.geo.json exists.");
+            }
+        }
+        
         // Function to draw the map
         function drawMap(features) {
             d3.select("#loading").remove();
@@ -197,8 +314,6 @@
                 .attr("class", "state")
                 .attr("d", path);
         }
-        
-        // Function to add cities from GeoJSON
         async function addCitiesFromGeoJSON(bavariaFeatures) {
             try {
                 // pre filtered data from https://raw.githubusercontent.com/drei01/geojson-world-cities/master/cities.geojson
@@ -270,6 +385,8 @@
             const bavaria = await loadMap();
             if (bavaria) {
                 drawMap(bavaria);
+                // Add rivers first so they appear under cities
+                await addRiversFromGeoJSON(bavaria);
                 await addCitiesFromGeoJSON(bavaria);
             } else {
                 showError("Failed to load Bavaria map data. Please check your internet connection or try again later.");

@@ -143,34 +143,16 @@
                 .attr("d", path);
         }
         
-        // Function to check if a city polygon intersects with Bavaria
-        function isCityInBavaria(cityFeature, bavariaFeatures) {
-            for (let bavariaFeature of bavariaFeatures) {
-                // Check if the city polygon intersects with Bavaria
-                if (d3.geoContains(bavariaFeature, d3.geoCentroid(cityFeature)) || 
-                    cityFeature.geometry.coordinates[0].some(coord => d3.geoContains(bavariaFeature, coord))) {
-                    return true;
-                }
-            }
-            return false;
-        }
-        
         // Function to add cities from GeoJSON
         async function addCitiesFromGeoJSON(bavariaFeatures) {
-            console.log("Loading cities data...");
-            const response = await fetch('https://raw.githubusercontent.com/drei01/geojson-world-cities/master/cities.geojson');
-            const citiesData = await response.json();
+            // pre filtered data from https://raw.githubusercontent.com/drei01/geojson-world-cities/master/cities.geojson
+            const response = await fetch('./cities_bavaria.geo.json');
+            const bavariaCities = await response.json();
             
-            console.log("Cities data loaded, filtering for Bavaria...");
-            
-            // Filter cities that are within or intersect Bavaria's boundaries
             const bavariaCities = citiesData.features.filter(city => {
                 return isCityInBavaria(city, bavariaFeatures);
-            });
-
             console.log(`Found ${bavariaCities.length} cities in Bavaria`);
-            console.log(bavariaCities);
-            
+
             // Add city polygons
             svg.selectAll(".city")
                 .data(bavariaCities)

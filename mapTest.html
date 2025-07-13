@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bavaria Map - D3.js Visualization</title>
+    
+    <!-- D3.js library -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <!-- TopoJSON library for handling geographic data -->
+    <script src="https://unpkg.com/topojson@3"></script>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        
+        .map-container {
+            text-align: center;
+        }
+        
+        .state {
+            fill: #4a90e2;
+            stroke: #fff;
+            stroke-width: 1;
+            cursor: pointer;
+            transition: fill 0.3s ease;
+        }
+        
+        .state:hover {
+            fill: #357abd;
+        }
+        
+        .boundary {
+            fill: none;
+            stroke: #666;
+            stroke-width: 0.5;
+        }
+        
+        .tooltip {
+            position: absolute;
+            padding: 8px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            border-radius: 4px;
+            font-size: 12px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .loading {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+        }
+        
+        .error {
+            text-align: center;
+            color: #d32f2f;
+            background: #ffebee;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Map of Bavaria, Germany</h1>
+        <div id="loading" class="loading">Loading map data...</div>
+        <div class="map-container">
+            <svg id="map"></svg>
+        </div>
+        <div class="tooltip" id="tooltip"></div>
+    </div>
+
+    <script>
+        // Map dimensions
+        const width = 800;
+        const height = 600;
+        
+        // Create SVG
+        const svg = d3.select("#map")
+            .attr("width", width)
+            .attr("height", height);
+        
+        // Create tooltip
+        const tooltip = d3.select("#tooltip");
+        
+        // Projection for Germany/Bavaria
+        const projection = d3.geoMercator()
+            .center([11.5, 49]) // Approximate center of Bavaria
+            .scale(6000)
+            .translate([width / 2, height / 2]);
+        
+        const path = d3.geoPath().projection(projection);
+        
+        // Function to show error message
+        function showError(message) {
+            d3.select("#loading").remove();
+            d3.select(".map-container").insert("div", "svg")
+                .attr("class", "error")
+                .text(message);
+        }
+
+        // Function to draw the map
+        function drawMap(features) {
+            d3.select("#loading").remove();
+            
+            // Draw states/regions
+            svg.selectAll(".state")
+                .data(features)
+                .enter()
+                .append("path")
+                .attr("class", "state")
+                .attr("d", path)
+                .on("mouseover", function(event, d) {
+                    tooltip.transition()
+                        .duration(200)
+                        .style("opacity", .9);
+                    tooltip.html(d.properties.name || "Bavaria")
+                        .style("left", (event.pageX + 10) + "px")
+                        .style("top", (event.pageY - 28) + "px");
+                });
+        }
+        
+        async function loadMap() {
+            // Try OpenStreetMap-based data
+            const response = await fetch('https://raw.githubusercontent.com/isellsoap/deutschlandGeoJSON/main/2_bundeslaender/1_sehr_hoch.geo.json');
+            const data = await response.json();
+
+            console.log("Data:", data);
+            
+            if (data && data.features) {
+                // Look for Bavaria (Bayern in German)
+                const bavaria = data.features.filter(d => 
+                    d.properties.name && d.properties.name.toLowerCase().includes('bayern')
+                );
+                
+                if (bavaria.length > 0) {
+                    return bavaria;
+                }
+            }
+            return false;
+        }
+        
+        // Main loading function
+        async function initMap() {
+            const bavaria = await loadMap();
+            if (bavaria) {
+                drawMap(bavaria);
+            } else {
+                showError("Failed to load Bavaria map data. Please check your internet connection or try again later.");
+            }
+        }
+        
+        // Initialize the map
+        initMap();
+    </script>
+</body>
+</html>

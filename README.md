@@ -35,19 +35,30 @@ node filter_rivers.js
 npm run filter
 ```
 
-### Step 3: Filter Rivers by Name (Recommended)
-Filter out unnamed water features (drainage, etc.) to show only named rivers:
+### Step 3: Process Rivers Data (Recommended)
+Process river data with multiple resolution levels and optional grouping:
 ```bash
-# Filter to include only named rivers (keeps segments separate)
+# Default: Generate all 4 resolution levels with grouping enabled
+npm run preprocess
+# or
 node preprocess_river_data.js
-# or
-npm run filter-named
 
-# Filter and group/combine river segments by name (recommended for performance)
-node preprocess_river_data.js --group
+# Enable grouping (combine river segments by name) - default behavior
+npm run preprocess-grouped  
 # or
-npm run filter-grouped
+node preprocess_river_data.js --group
+
+# Disable grouping (keep individual segments separate)
+npm run preprocess-separate
+# or 
+node preprocess_river_data.js --no-group
 ```
+
+**Output files generated:**
+- `eu_hydro_low.geo.json` - Low resolution (fastest loading)
+- `eu_hydro_medium.geo.json` - Medium resolution (balanced)  
+- `eu_hydro_high.geo.json` - High resolution (detailed)
+- `eu_hydro_ultra.geo.json` - Ultra resolution (maximum detail, no simplification)
 
 ### Step 4: Open Your Map
 After filtering completes, open `mapTest.html` in your browser. It will load the optimized river data.

@@ -120,6 +120,56 @@
             background: #357abd;
         }
         
+        .lod-selector {
+            display: inline-block;
+            margin: 0 10px;
+            vertical-align: middle;
+        }
+        
+        .lod-selector label {
+            display: block;
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 4px;
+            font-weight: bold;
+        }
+        
+        .lod-select {
+            background: #f8f9fa;
+            border: 2px solid #4a90e2;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-size: 14px;
+            color: #333;
+            cursor: pointer;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        
+        .lod-select:hover {
+            background: #e9ecef;
+            border-color: #357abd;
+        }
+        
+        .lod-select:focus {
+            background: #e3f2fd;
+            border-color: #1976d2;
+            box-shadow: 0 0 0 3px rgba(26, 118, 210, 0.1);
+        }
+        
+        .lod-info {
+            display: inline-block;
+            font-size: 11px;
+            color: #888;
+            margin-left: 8px;
+            font-style: italic;
+        }
+        
+        .loading-rivers {
+            color: #4a90e2;
+            font-weight: bold;
+        }
+        
         .instructions {
             text-align: center;
             color: #666;
@@ -144,6 +194,19 @@
             <svg id="map"></svg>
         </div>
         <div class="tooltip" id="tooltip"></div>
+        <div class="controls">
+            <div class="lod-selector">
+                <label for="lodSelect">Level of Detail:</label>
+                <select id="lodSelect" class="lod-select" onchange="changeLevelOfDetail()">
+                    <option value="low">Low (Fastest)</option>
+                    <option value="medium" selected>Medium (Balanced)</option>
+                    <option value="high">High (Detailed)</option>
+                    <option value="ultra">Ultra (Maximum)</option>
+                </select>
+                <br>
+                <span id="lodInfo" class="lod-info"></span>
+            </div>
+        </div>
     </div>
 
     <script>
@@ -196,22 +259,39 @@
                 .text(message);
         }
         
+        // Current level of detail
+        let currentLOD = 'medium';
+        let currentRiversData = null;
+        
         // Function to add rivers from GeoJSON
-        async function addRiversFromGeoJSON(bavariaFeatures) {
+        async function addRiversFromGeoJSON(bavariaFeatures, lod = currentLOD) {
             try {
-                console.log("Loading pre-filtered rivers data...");
+                console.log(`Loading rivers data (${lod} resolution)...`);
+                
+                // Update LOD info
+                updateLODInfo('Loading...');
                 
                 let filteredRiversData;
                 
-                // data from https://land.copernicus.eu/en/map-viewer?dataset=99585ce3333d49d8adf24b13b1337704
-                const fileName = 'eu_hydro.preprocessed.geo.json';
-                const response = await fetch('./' + fileName);
-                if (response.ok) {
+                // Load the rivers file for the selected LOD
+                const fileName = `eu_hydro_${lod}.geo.json`;
+                
+                try {
+                    const response = await fetch('./' + fileName);
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
                     filteredRiversData = await response.json();
-                } else {
-                    throw new Error('Named rivers file not available');
+                    currentRiversData = filteredRiversData;
+                    currentLOD = lod;
+                } catch (error) {
+                    throw new Error(`Failed to load ${fileName}: ${error.message}`);
                 }
+
                 console.log(`Found ${filteredRiversData.features.length} pre-filtered named rivers from ${fileName}`);
+                
+                // Remove existing rivers
+                mapGroup.selectAll(".river").remove();
                 
                 // Add river paths to the map group (before cities so they appear under)
                 mapGroup.selectAll(".river")
@@ -269,9 +349,49 @@
                 
                 console.log("Pre-filtered rivers added to map");
                 
+                // Update LOD info with metadata
+                if (filteredRiversData.metadata) {
+                    const meta = filteredRiversData.metadata;
+                    updateLODInfo(`${meta.filtered_feature_count} features, ${meta.total_points} points`);
+                } else {
+                    updateLODInfo(`${filteredRiversData.features.length} features loaded`);
+                }
+                
             } catch (error) {
                 console.error("Error loading filtered rivers data:", error);
                 console.log("Run 'node preprocess_river_data.js' to generate named rivers file first.");
+                updateLODInfo('Error loading data');
+            }
+        }
+        
+        // Function to update level of detail info
+        function updateLODInfo(text) {
+            const lodInfo = document.getElementById('lodInfo');
+            if (lodInfo) {
+                lodInfo.textContent = text;
+            }
+        }
+        
+        // Function to change level of detail
+        async function changeLevelOfDetail() {
+            const select = document.getElementById('lodSelect');
+            const newLOD = select.value;
+            
+            if (newLOD !== currentLOD) {
+                console.log(`Changing level of detail from ${currentLOD} to ${newLOD}`);
+                
+                // Show loading state
+                updateLODInfo('Switching...');
+                
+                try {
+                    // Reload rivers with new LOD
+                    await addRiversFromGeoJSON(null, newLOD);
+                } catch (error) {
+                    console.error('Error changing LOD:', error);
+                    updateLODInfo('Error');
+                    // Revert selection
+                    select.value = currentLOD;
+                }
             }
         }
         
@@ -392,6 +512,12 @@
         window.resetView = resetView;
         window.zoomIn = zoomIn;
         window.zoomOut = zoomOut;
+        window.changeLevelOfDetail = changeLevelOfDetail;
+        
+        // Initialize LOD info on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateLODInfo('Loading map...');
+        });
         
         // Initialize the map
         initMap();

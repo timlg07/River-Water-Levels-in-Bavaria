@@ -1,0 +1,17 @@
+{
+  "name": "bavaria-rivers-filter",
+  "version": "1.0.0",
+  "description": "Pre-filter rivers data for Bavaria map visualization",
+  "main": "filter_rivers.js",
+  "scripts": {
+    "filter": "node filter_rivers.js",
+    "filter-named": "node filter_named_rivers.js",
+    "start": "node filter_rivers.js"
+  },
+  "keywords": ["geojson", "bavaria", "rivers", "filtering", "d3", "maps"],
+  "author": "Generated for Bavaria Map Project",
+  "license": "MIT",
+  "engines": {
+    "node": ">=12.0.0"
+  }
+}

@@ -209,14 +209,15 @@
                 // data from https://web.archive.org/web/20180423190124/http://www.vdstech.com/world-data.aspx
                 //  (using dataset: https://web.archive.org/web/20160408043602/http://vdstech.com/mapdata/vmap/Rivers.zip)
                 // converted to GeoJSON format using https://mygeodata.cloud/
-                const fileName = 'more_rivers_bavaria.geo.json';
+                // Pre-filtered to include only named rivers using filter_named_rivers.js
+                const fileName = 'eu_hydro_named.geo.json';
                 const response = await fetch('./' + fileName);
                 if (response.ok) {
                     filteredRiversData = await response.json();
                 } else {
-                    throw new Error('Full file not available');
+                    throw new Error('Named rivers file not available');
                 }
-                console.log(`Found ${filteredRiversData.features.length} pre-filtered rivers from ${fileName}`);
+                console.log(`Found ${filteredRiversData.features.length} pre-filtered named rivers from ${fileName}`);
                 
                 // Add river paths to the map group (before cities so they appear under)
                 mapGroup.selectAll(".river")
@@ -230,7 +231,7 @@
                             .duration(200)
                             .style("opacity", .9);
                         
-                        const riverName = d.properties.name || d.properties.NAME || d.properties.waterway || "Unknown River";
+                        const riverName = d.properties.name || d.properties.NAME || d.properties.waterway || d.properties.nameText || "Unknown River";
                         const riverType = d.properties.waterway || "River";
                         
                         tooltip.html(`<strong>${riverName}</strong>`)
@@ -247,7 +248,7 @@
                 
             } catch (error) {
                 console.error("Error loading filtered rivers data:", error);
-                console.log("Run 'node filter_rivers_streaming.js' to generate filtered rivers file first.");
+                console.log("Run 'node filter_named_rivers.js' to generate named rivers file first.");
             }
         }
         

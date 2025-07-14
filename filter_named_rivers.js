@@ -23,12 +23,13 @@ const path = require('path');
 const INPUT_FILE = './eu_hydro.geo.json';
 const OUTPUT_FILE = './eu_hydro_named.geo.json';
 
-const MIN_POINTS = 4; // Minimum points to keep in simplified geometry
-const POINTS_PER_10K = 10; // Points per 10,000 units of Shape_Length
+// default parameters for geometry simplification
+let SIMPLIFY = true; // Enable geometry simplification
+let MIN_POINTS = 4; // Minimum points to keep in simplified geometry
+let POINTS_PER_10K = 10; // Points per 10,000 units of Shape_Length
 
-// Parse command line arguments
-const args = process.argv.slice(2);
-const ENABLE_GROUPING = args.includes('--group') || args.includes('-g');
+// Enable grouping of features by name and type
+let ENABLE_GROUPING = true; 
 
 function filterNamedRivers() {
     console.log('🌊 Named Rivers Filter Starting...\n');
@@ -92,8 +93,8 @@ function filterNamedRivers() {
         
         // Helper function to simplify geometry based on type and Shape_Length
         function simplifyGeometry(geometry, shapeLength) {
-            if (!geometry || !geometry.coordinates) return geometry;
-            
+            if (!SIMPLIFY || !geometry || !geometry.coordinates) return geometry;
+
             const targetPointCount = calculateTargetPointCount(shapeLength);
             const originalPointCount = getPointCount(geometry);
             
@@ -477,6 +478,24 @@ function showUsage() {
 // Main execution
 function main() {
     console.log('🗺️  Named Rivers Filter for Bavaria Map\n');
+
+    // Parse command line arguments
+    const args = process.argv.slice(2);
+    ENABLE_GROUPING = args.includes('--group') || args.includes('-g');
+    if (args.includes('--no-simplify') || args.includes('-ns')) {
+        SIMPLIFY = false;
+        console.log('🔧 Geometry simplification DISABLED');
+    }
+    if (args.includes('--low-resolution') || args.includes('-lr')) {
+        MIN_POINTS = 2; // Minimum points for low resolution
+        POINTS_PER_10K = .5; // Points per 10,000 units of Shape_Length for low resolution
+        console.log(`🔧 Low resolution simplification enabled: ${MIN_POINTS} points minimum, ${POINTS_PER_10K} points per 10k units`);
+    }
+    if (args.includes('--high-resolution') || args.includes('-hr')) {
+        MIN_POINTS = 6; // Minimum points for high resolution
+        POINTS_PER_10K = 15; // Points per 10,000 units of Shape_Length for high resolution
+        console.log(`🔧 High resolution simplification enabled: ${MIN_POINTS} points minimum, ${POINTS_PER_10K} points per 10k units`);
+    }
     
     // Check for help flag
     if (process.argv.includes('--help') || process.argv.includes('-h')) {

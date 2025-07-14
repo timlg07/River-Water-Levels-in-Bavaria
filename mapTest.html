@@ -235,11 +235,15 @@
                             .replace(/^\w/, c => c.toUpperCase()); // Capitalize first letter
                         const riverNameMain = riverName.replace(/ von .*|\(.*|;.*| bis .*/, "").trim();
                         const riverType = d.properties.nameText ? "River" : "Lake";
+                        const coordinateAmount = d.geometry.coordinates.length;
+                        const riverLength = d.properties.Shape_Length || "Unknown length";
                         
                         tooltip.html(`
                                 <strong>${riverNameMain}</strong>
                                 ${riverName !== riverNameMain ? `<br>${riverName}` : ""}
                                 <br><em>${riverType}</em>
+                                <br>Coordinates: ${coordinateAmount}
+                                <br>Length: ${riverLength}
                                 `)
                             .style("left", (event.pageX + 10) + "px")
                             .style("top", (event.pageY - 28) + "px");

@@ -49,6 +49,54 @@ function filterNamedRivers() {
         
         console.log('🔍 Filtering rivers with nameText property...');
         
+        // Helper function to simplify geometry coordinates
+        function simplifyCoordinates(coordinates, keepEveryNthPoint = 3) {
+            if (!Array.isArray(coordinates) || coordinates.length < 12) {
+                return coordinates; // Don't simplify short segments
+            }
+            
+            const simplified = [];
+            // Always keep the first point
+            simplified.push(coordinates[0]);
+            
+            // Keep every nth point, but always keep the last point
+            for (let i = keepEveryNthPoint; i < coordinates.length - 1; i += keepEveryNthPoint) {
+                simplified.push(coordinates[i]);
+            }
+            
+            // Always keep the last point
+            if (coordinates.length > 1) {
+                simplified.push(coordinates[coordinates.length - 1]);
+            }
+            
+            return simplified;
+        }
+        
+        // Helper function to simplify geometry based on type
+        function simplifyGeometry(geometry) {
+            if (!geometry || !geometry.coordinates) return geometry;
+            
+            const simplified = { ...geometry };
+            
+            if (geometry.type === 'LineString') {
+                simplified.coordinates = simplifyCoordinates(geometry.coordinates);
+            } else if (geometry.type === 'MultiLineString') {
+                simplified.coordinates = geometry.coordinates.map(lineString => 
+                    simplifyCoordinates(lineString)
+                );
+            } else if (geometry.type === 'Polygon') {
+                simplified.coordinates = geometry.coordinates.map(ring => 
+                    simplifyCoordinates(ring)
+                );
+            } else if (geometry.type === 'MultiPolygon') {
+                simplified.coordinates = geometry.coordinates.map(polygon =>
+                    polygon.map(ring => simplifyCoordinates(ring))
+                );
+            }
+            
+            return simplified;
+        }
+        
         // Filter out rivers without nameText (removes drainage, etc.)
         const filteredFeatures = geoJsonData.features.filter(riverFeature => {
             return riverFeature && 
@@ -65,7 +113,26 @@ function filterNamedRivers() {
                    riverFeature.properties.NAM !== "UNK" && // filter out small lakes with no name
                    riverFeature.properties.LAKID
                    ); 
+        }).map(feature => {
+            // Simplify geometry and clean up properties for better performance
+            const simplifiedFeature = {
+                type: feature.type,
+                geometry: simplifyGeometry(feature.geometry),
+                properties: {}
+            };
+            
+            // Keep only essential properties to reduce file size
+            const essentialProps = ['nameText', 'NAM', 'LAKID', 'waterway', 'name', 'NAME', "Shape_Length"];
+            essentialProps.forEach(prop => {
+                if (feature.properties[prop] !== undefined) {
+                    simplifiedFeature.properties[prop] = feature.properties[prop];
+                }
+            });
+            
+            return simplifiedFeature;
         });
+        
+        console.log('🔧 Applied geometry simplification and property cleanup');
         
         const filteredCount = filteredFeatures.length;
         const removedCount = originalCount - filteredCount;
@@ -96,7 +163,10 @@ function filterNamedRivers() {
             original_file: INPUT_FILE,
             original_feature_count: originalCount,
             filtered_feature_count: filteredCount,
-            filter_criteria: 'Features with nameText property only',
+            filter_criteria: 'Features with nameText/NAM property only',
+            geometry_simplified: true,
+            simplification_method: 'Keep every 3rd point for segments ≥12 points',
+            properties_cleaned: true,
             processing_script: 'filter_named_rivers.js'
         };
         

@@ -54,9 +54,17 @@ function filterNamedRivers() {
             return riverFeature && 
                    riverFeature.geometry && 
                    riverFeature.geometry.type &&
-                   riverFeature.properties &&
+                   riverFeature.properties && 
+                   ( 
+                   // rivers have the nameText property
                    riverFeature.properties.nameText &&
-                   riverFeature.properties.nameText.trim().length > 0;
+                   riverFeature.properties.nameText.trim().length > 0 ||
+                   // lakes have the NAM and LAKID property
+                   riverFeature.properties.NAM &&
+                   riverFeature.properties.NAM.length > 0 &&
+                   riverFeature.properties.NAM !== "UNK" && // filter out small lakes with no name
+                   riverFeature.properties.LAKID
+                   ); 
         });
         
         const filteredCount = filteredFeatures.length;

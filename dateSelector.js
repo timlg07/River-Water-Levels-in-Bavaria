@@ -3,7 +3,7 @@ class DateSelector {
     constructor(containerId) {
         this.container = document.getElementById(containerId);
         this.tooltip = null;
-        this.selectedDate = new Date();
+        this.selectedDate = new Date('2020-01-01'); // Use a year with available data
         this.animationInterval = null;
         this.isAnimating = false;
         this.measuringPoints = [
@@ -17,13 +17,16 @@ class DateSelector {
             "Naab - Schwandorf"
         ];
         
-        this.waterLevels = this.generateSampleData();
+        this.availableSensors = [];
+        this.selectedSensor = null;
+        this.waterLevels = {};
+        this.rawWaterData = {};
         this.init();
     }
     
     init() {
         this.createHTML();
-        this.createCalendar();
+        this.loadWaterDataForYear(this.selectedDate.getFullYear());
         this.createTooltip();
         this.bindEvents();
     }
@@ -34,7 +37,7 @@ class DateSelector {
                 <div class="controls-row">
                     <div class="control-group">
                         <label for="date-input">Date:</label>
-                        <input type="date" id="date-input" value="${this.formatDate(new Date())}" />
+                        <input type="date" id="date-input" value="${this.formatDate(this.selectedDate)}" />
                     </div>
                     <div class="control-group">
                         <button type="button" id="animate-btn" class="animate-button">
@@ -43,16 +46,18 @@ class DateSelector {
                     </div>
                     <div class="control-group">
                         <label for="measuring-points">Measuring Points:</label>
-                        <select id="measuring-points">
-                            ${this.measuringPoints.map(point => 
-                                `<option value="${point}">${point}</option>`
-                            ).join('')}
-                        </select>
+                        <div class="sensor-selection">
+                            <input type="text" id="sensor-search" placeholder="Search sensors..." />
+                            <select id="measuring-points" size="5">
+                                <option value="">Loading sensors...</option>
+                            </select>
+                        </div>
                     </div>
                 </div>
                 
                 <div class="calendar-container">
                     <div class="calendar-title" id="calendar-title">Water Level History (${this.selectedDate.getFullYear()})</div>
+                    <div class="data-indicator" id="data-indicator">Loading sensors...</div>
                     <div class="calendar-wrapper">
                         <div class="weekday-labels">
                             <div>Mon</div>
@@ -97,16 +102,302 @@ class DateSelector {
         `;
     }
     
-    generateSampleData() {
-        const data = {};
-        const currentYear = this.selectedDate.getFullYear();
+    async loadWaterDataForYear(year) {
+        console.log(`Loading water data for year: ${year}`);
+        const dataIndicator = document.getElementById('data-indicator');
+        this.availableSensors = [];
+        this.rawWaterData = {};
+        this.waterLevels = {};
+        
+        if (dataIndicator) {
+            dataIndicator.textContent = 'Loading sensors...';
+            dataIndicator.className = 'data-indicator loading';
+        }
+        
+        try {
+            const fileName = `water_levels_${year}.json`;
+            const filePath = `./aggregated-water-data/${fileName}`;
+            console.log(`Attempting to fetch: ${filePath}`);
+            
+            const response = await fetch(filePath);
+            console.log(`Fetch response status: ${response.status}`);
+            
+            if (response.ok) {
+                const data = await response.json();
+                console.log(`Successfully loaded data for ${year}`, data);
+                this.rawWaterData[year] = data;
+                this.extractSensorInformation(year);
+                this.populateSensorDropdown();
+                
+                if (dataIndicator) {
+                    const sensorCount = this.availableSensors.length;
+                    const totalSensors = data.totalSensors || sensorCount;
+                    if (totalSensors > sensorCount) {
+                        dataIndicator.textContent = `Found ${sensorCount} sensors with data out of ${totalSensors} total sensors for year ${year}`;
+                    } else {
+                        dataIndicator.textContent = `Found ${sensorCount} sensor${sensorCount !== 1 ? 's' : ''} for year ${year}`;
+                    }
+                    dataIndicator.className = 'data-indicator success';
+                }
+            } else {
+                console.warn(`Failed to load water data for year ${year}, status: ${response.status}`);
+                this.generateSampleData(year);
+                
+                if (dataIndicator) {
+                    dataIndicator.textContent = `No data file found for year ${year} - using sample data`;
+                    dataIndicator.className = 'data-indicator warning';
+                }
+            }
+        } catch (error) {
+            console.error(`Error loading water data for year ${year}:`, error);
+            this.generateSampleData(year);
+            
+            if (dataIndicator) {
+                dataIndicator.textContent = `Error loading data for year ${year} - using sample data`;
+                dataIndicator.className = 'data-indicator error';
+            }
+        }
+        
+        this.createCalendar();
+    }
+    
+    extractSensorInformation(year) {
+        const yearData = this.rawWaterData[year];
+        this.availableSensors = [];
+        
+        if (!yearData || typeof yearData !== 'object') {
+            console.log('No year data found');
+            return;
+        }
+        
+        // Check if data has the new structure with "sensors" property
+        const sensorsData = yearData.sensors || yearData;
+        
+        // Extract sensor information from each station
+        Object.keys(sensorsData).forEach(stationId => {
+            const stationData = sensorsData[stationId];
+            
+            if (stationData && stationData.metadata) {
+                // New structure: metadata is nested
+                const metadata = stationData.metadata;
+                if (metadata.messstellenName) {
+                    const sensorInfo = {
+                        id: stationId,
+                        name: metadata.messstellenName,
+                        river: metadata.gewaesser || 'Unknown River',
+                        displayName: `${metadata.messstellenName} (${metadata.gewaesser || 'Unknown'})`
+                    };
+                    this.availableSensors.push(sensorInfo);
+                }
+            } else if (stationData && stationData.messstellenName) {
+                // Old structure: metadata is at the top level
+                const sensorInfo = {
+                    id: stationId,
+                    name: stationData.messstellenName,
+                    river: stationData.gewaesser || 'Unknown River',
+                    displayName: `${stationData.messstellenName} (${stationData.gewaesser || 'Unknown'})`
+                };
+                this.availableSensors.push(sensorInfo);
+            }
+        });
+        
+        // Sort sensors by name for better UX
+        this.availableSensors.sort((a, b) => a.name.localeCompare(b.name));
+        
+        // Select the first sensor by default if none selected
+        if (this.availableSensors.length > 0 && !this.selectedSensor) {
+            this.selectedSensor = this.availableSensors[0].id;
+        }
+        
+        console.log(`Extracted ${this.availableSensors.length} sensors:`, this.availableSensors);
+    }
+    
+    populateSensorDropdown() {
+        const select = document.getElementById('measuring-points');
+        const searchInput = document.getElementById('sensor-search');
+        
+        if (!select) return;
+        
+        // Clear existing options
+        select.innerHTML = '';
+        
+        if (this.availableSensors.length === 0) {
+            select.innerHTML = '<option value="">No sensors available</option>';
+            return;
+        }
+        
+        // Add all sensors to dropdown
+        this.availableSensors.forEach(sensor => {
+            const option = document.createElement('option');
+            option.value = sensor.id;
+            option.textContent = sensor.displayName;
+            option.title = sensor.displayName; // Tooltip for long names
+            
+            if (sensor.id === this.selectedSensor) {
+                option.selected = true;
+            }
+            
+            select.appendChild(option);
+        });
+        
+        // Process data for the selected sensor
+        this.processWaterDataForSensor(this.selectedSensor);
+    }
+    
+    filterSensors(searchTerm) {
+        const select = document.getElementById('measuring-points');
+        if (!select) return;
+        
+        const filteredSensors = this.availableSensors.filter(sensor => 
+            sensor.displayName.toLowerCase().includes(searchTerm.toLowerCase())
+        );
+        
+        select.innerHTML = '';
+        
+        if (filteredSensors.length === 0) {
+            select.innerHTML = '<option value="">No matching sensors</option>';
+            return;
+        }
+        
+        filteredSensors.forEach(sensor => {
+            const option = document.createElement('option');
+            option.value = sensor.id;
+            option.textContent = sensor.displayName;
+            option.title = sensor.displayName;
+            
+            if (sensor.id === this.selectedSensor) {
+                option.selected = true;
+            }
+            
+            select.appendChild(option);
+        });
+    }
+    
+    processWaterDataForSensor(sensorId) {
+        if (!sensorId) return;
+        
+        const year = this.selectedDate.getFullYear();
+        const yearData = this.rawWaterData[year];
+        this.waterLevels = {};
+        
+        // Find sensor info for logging
+        const sensorInfo = this.availableSensors.find(s => s.id === sensorId);
+        const sensorName = sensorInfo ? sensorInfo.displayName : sensorId;
+        
+        console.log(`Processing data for sensor: ${sensorName} (ID: ${sensorId})`);
+        
+        if (!yearData || typeof yearData !== 'object') {
+            console.log(`No year data available for ${year}, generating sample data`);
+            this.generateSampleData(year);
+            return;
+        }
+        
+        // Check if data has the new structure with "sensors" property
+        const sensorsData = yearData.sensors || yearData;
+        const stationData = sensorsData[sensorId];
+        
+        if (!stationData) {
+            console.log(`No station data found for sensor ${sensorName}`);
+            this.generateSampleData(year);
+            return;
+        }
+        
+        console.log(`Station data structure for ${sensorName}:`, {
+            hasMetadata: !!stationData.metadata,
+            hasMeasurements: !!stationData.measurements,
+            measurementCount: stationData.measurements ? stationData.measurements.length : 0,
+            measurementType: stationData.measurements ? typeof stationData.measurements : 'undefined'
+        });
+        
+        if (stationData && stationData.measurements && Array.isArray(stationData.measurements)) {
+            let validMeasurements = 0;
+            let invalidMeasurements = 0;
+            let sampleMeasurement = null;
+            let waterLevelStats = {
+                min: Infinity,
+                max: -Infinity,
+                values: []
+            };
+            
+            stationData.measurements.forEach((measurement, index) => {
+                if (measurement.datum && measurement.mittelwert) {
+                    if (index === 0) sampleMeasurement = measurement; // Save first measurement as sample
+                    
+                    const dateKey = measurement.datum;
+                    const waterLevel = parseFloat(measurement.mittelwert);
+                    
+                    // Track water level statistics
+                    waterLevelStats.values.push(waterLevel);
+                    waterLevelStats.min = Math.min(waterLevelStats.min, waterLevel);
+                    waterLevelStats.max = Math.max(waterLevelStats.max, waterLevel);
+                    
+                    // For now, set everything to normal to see all data points
+                    let level = 'normal';
+                    let value = Math.round(waterLevel);
+                    
+                    this.waterLevels[dateKey] = { level, value };
+                    validMeasurements++;
+                } else {
+                    invalidMeasurements++;
+                }
+            });
+            
+            // Calculate additional statistics
+            const avgWaterLevel = waterLevelStats.values.length > 0 ? 
+                waterLevelStats.values.reduce((a, b) => a + b, 0) / waterLevelStats.values.length : 0;
+            
+            console.log(`Measurement processing for ${sensorName}:`, {
+                totalMeasurements: stationData.measurements.length,
+                validMeasurements,
+                invalidMeasurements,
+                processedDataPoints: Object.keys(this.waterLevels).length,
+                waterLevelStats: {
+                    min: waterLevelStats.min,
+                    max: waterLevelStats.max,
+                    average: Math.round(avgWaterLevel * 100) / 100,
+                    range: waterLevelStats.max - waterLevelStats.min
+                },
+                sampleMeasurement
+            });
+        } else {
+            console.log(`Invalid measurements data for ${sensorName}:`, {
+                hasMeasurements: !!stationData.measurements,
+                isArray: Array.isArray(stationData.measurements),
+                measurementType: typeof stationData.measurements
+            });
+        }
+        
+        // If no data was processed, generate sample data
+        if (Object.keys(this.waterLevels).length === 0) {
+            console.log(`No valid measurements found for sensor ${sensorName}, generating sample data`);
+            this.generateSampleData(year);
+        }
+        
+        console.log(`Final result for ${sensorName}:`, Object.keys(this.waterLevels).length, 'data points processed');
+    }
+    
+    processWaterData(year) {
+        // This method is now replaced by processWaterDataForSensor
+        // Keep it for backward compatibility but redirect to sensor-specific processing
+        if (this.selectedSensor) {
+            this.processWaterDataForSensor(this.selectedSensor);
+        } else {
+            this.generateSampleData(year);
+        }
+    }
+    
+    generateSampleData(year = null) {
+        const targetYear = year || this.selectedDate.getFullYear();
         
         // Generate data for the entire year
         for (let month = 0; month < 12; month++) {
-            const daysInMonth = new Date(currentYear, month + 1, 0).getDate();
+            const daysInMonth = new Date(targetYear, month + 1, 0).getDate();
             for (let day = 1; day <= daysInMonth; day++) {
-                const date = new Date(currentYear, month, day);
+                const date = new Date(targetYear, month, day);
                 const dateKey = this.formatDate(date);
+                
+                // Skip if we already have real data for this date
+                if (this.waterLevels[dateKey]) continue;
                 
                 // Generate random water level data
                 const rand = Math.random();
@@ -129,11 +420,9 @@ class DateSelector {
                     value = null;
                 }
                 
-                data[dateKey] = { level, value };
+                this.waterLevels[dateKey] = { level, value };
             }
         }
-        
-        return data;
     }
     
     createCalendar() {
@@ -240,6 +529,7 @@ class DateSelector {
         const grid = document.getElementById('calendar-grid');
         const dateInput = document.getElementById('date-input');
         const measuringSelect = document.getElementById('measuring-points');
+        const sensorSearch = document.getElementById('sensor-search');
         const animateBtn = document.getElementById('animate-btn');
         
         // Calendar hover events
@@ -277,19 +567,38 @@ class DateSelector {
             this.selectedDate = new Date(e.target.value);
             this.onDateSelected(e.target.value);
             
-            // Check if year changed - if so, regenerate data and calendar
+            // Check if year changed - if so, load new data and regenerate calendar
             const newYear = this.selectedDate.getFullYear();
-            const currentYear = new Date(dateInput.dataset.currentYear || new Date().getFullYear()).getFullYear();
+            const currentYear = parseInt(dateInput.dataset.currentYear || new Date().getFullYear());
             
             if (newYear !== currentYear) {
-                this.waterLevels = this.generateSampleData();
-                this.createCalendar();
+                this.loadWaterDataForYear(newYear);
             } else {
                 this.updateSelectedDateHighlight();
             }
             
             dateInput.dataset.currentYear = newYear;
         });
+        
+        // Sensor search functionality
+        if (sensorSearch) {
+            sensorSearch.addEventListener('input', (e) => {
+                const searchTerm = e.target.value;
+                this.filterSensors(searchTerm);
+            });
+            
+            sensorSearch.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const select = document.getElementById('measuring-points');
+                    if (select && select.options.length > 0) {
+                        select.selectedIndex = 0;
+                        const event = new Event('change');
+                        select.dispatchEvent(event);
+                    }
+                }
+            });
+        }
         
         // Animate button click
         animateBtn.addEventListener('click', (e) => {
@@ -446,10 +755,11 @@ class DateSelector {
         // Add your custom date selection logic here
     }
     
-    onMeasuringPointChanged(point) {
-        console.log('Measuring point changed:', point);
-        // Regenerate data for new measuring point
-        this.waterLevels = this.generateSampleData();
+    onMeasuringPointChanged(sensorId) {
+        console.log('Measuring point changed:', sensorId);
+        this.selectedSensor = sensorId;
+        // Process data for the new sensor
+        this.processWaterDataForSensor(sensorId);
         this.createCalendar();
         // Add your custom measuring point change logic here
     }
@@ -461,6 +771,6 @@ document.addEventListener('DOMContentLoaded', function() {
     // Set initial current year for date input
     const dateInput = document.getElementById('date-input');
     if (dateInput) {
-        dateInput.dataset.currentYear = new Date().getFullYear();
+        dateInput.dataset.currentYear = dateSelector.selectedDate.getFullYear();
     }
 });

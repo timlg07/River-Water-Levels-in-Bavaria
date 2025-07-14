@@ -39,6 +39,7 @@
 
 .control-group select,
 .control-group input[type="date"],
+.control-group input[type="text"],
 .control-group .animate-button {
     padding: 10px 14px;
     border: 2px solid #e1e4e8;
@@ -53,6 +54,7 @@
 
 .control-group select:focus,
 .control-group input[type="date"]:focus,
+.control-group input[type="text"]:focus,
 .control-group .animate-button:focus {
     outline: none;
     border-color: #007acc;
@@ -62,9 +64,35 @@
 
 .control-group select:hover,
 .control-group input[type="date"]:hover,
+.control-group input[type="text"]:hover,
 .control-group .animate-button:hover {
     border-color: #b3d9ff;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+/* Sensor selection specific styles */
+.sensor-selection {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 300px;
+}
+
+.sensor-selection input[type="text"] {
+    min-width: unset;
+}
+
+.sensor-selection select {
+    min-width: unset;
+    min-height: 120px;
+    cursor: pointer;
+}
+
+.sensor-selection select option {
+    padding: 4px 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 /* Animate button specific styles */
@@ -111,9 +139,43 @@
 .calendar-title {
     font-size: 18px;
     font-weight: 600;
-    margin-bottom: 20px;
+    margin-bottom: 10px;
     color: #24292e;
     text-align: center;
+}
+
+.data-indicator {
+    font-size: 12px;
+    text-align: center;
+    margin-bottom: 20px;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.data-indicator.loading {
+    background-color: #f8f9fa;
+    color: #6c757d;
+    border: 1px solid #dee2e6;
+}
+
+.data-indicator.success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.data-indicator.warning {
+    background-color: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeaa7;
+}
+
+.data-indicator.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
 }
 
 .calendar-grid {

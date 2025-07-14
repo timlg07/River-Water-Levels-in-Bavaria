@@ -4,6 +4,8 @@ class DateSelector {
         this.container = document.getElementById(containerId);
         this.tooltip = null;
         this.selectedDate = new Date();
+        this.animationInterval = null;
+        this.isAnimating = false;
         this.measuringPoints = [
             "Danube - Passau",
             "Danube - Regensburg", 
@@ -33,6 +35,11 @@ class DateSelector {
                     <div class="control-group">
                         <label for="date-input">Date:</label>
                         <input type="date" id="date-input" value="${this.formatDate(new Date())}" />
+                    </div>
+                    <div class="control-group">
+                        <button type="button" id="animate-btn" class="animate-button">
+                            <span class="animate-text">▶ Animate</span>
+                        </button>
                     </div>
                     <div class="control-group">
                         <label for="measuring-points">Measuring Points:</label>
@@ -233,6 +240,7 @@ class DateSelector {
         const grid = document.getElementById('calendar-grid');
         const dateInput = document.getElementById('date-input');
         const measuringSelect = document.getElementById('measuring-points');
+        const animateBtn = document.getElementById('animate-btn');
         
         // Calendar hover events
         grid.addEventListener('mouseover', (e) => {
@@ -281,6 +289,11 @@ class DateSelector {
             }
             
             dateInput.dataset.currentYear = newYear;
+        });
+        
+        // Animate button click
+        animateBtn.addEventListener('click', (e) => {
+            this.toggleAnimation();
         });
         
         // Measuring point change
@@ -354,6 +367,69 @@ class DateSelector {
                 day.classList.add('selected-date');
             }
         });
+    }
+    
+    toggleAnimation() {
+        const animateBtn = document.getElementById('animate-btn');
+        const animateText = animateBtn.querySelector('.animate-text');
+        
+        if (this.isAnimating) {
+            this.stopAnimation();
+            animateText.textContent = '▶';
+            animateBtn.classList.remove('animating');
+        } else {
+            this.startAnimation();
+            animateText.textContent = '⏸';
+            animateBtn.classList.add('animating');
+        }
+    }
+    
+    startAnimation() {
+        if (this.isAnimating) return;
+        
+        this.isAnimating = true;
+        const currentYear = this.selectedDate.getFullYear();
+        const endOfYear = new Date(currentYear, 11, 31); // December 31st
+        
+        // Start from current selected date
+        let animationDate = new Date(this.selectedDate);
+        
+        this.animationInterval = setInterval(() => {
+            // Move to next day
+            animationDate.setDate(animationDate.getDate() + 1);
+            
+            // Check if we've reached the end of the year
+            if (animationDate > endOfYear) {
+                this.stopAnimation();
+                const animateBtn = document.getElementById('animate-btn');
+                const animateText = animateBtn.querySelector('.animate-text');
+                animateText.textContent = '▶';
+                animateBtn.classList.remove('animating');
+                return;
+            }
+            
+            // Update selected date
+            this.selectedDate = new Date(animationDate);
+            
+            // Update date input
+            const dateInput = document.getElementById('date-input');
+            dateInput.value = this.formatDate(this.selectedDate);
+            
+            // Update calendar highlighting
+            this.updateSelectedDateHighlight();
+            
+            // Trigger date selected event
+            this.onDateSelected(this.formatDate(this.selectedDate));
+            
+        }, 800);
+    }
+    
+    stopAnimation() {
+        if (this.animationInterval) {
+            clearInterval(this.animationInterval);
+            this.animationInterval = null;
+        }
+        this.isAnimating = false;
     }
     
     hideTooltip() {

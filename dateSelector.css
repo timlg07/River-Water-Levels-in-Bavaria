@@ -38,7 +38,8 @@
 }
 
 .control-group select,
-.control-group input[type="date"] {
+.control-group input[type="date"],
+.control-group .animate-button {
     padding: 10px 14px;
     border: 2px solid #e1e4e8;
     border-radius: 6px;
@@ -47,10 +48,12 @@
     min-width: 150px;
     transition: all 0.2s ease;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
 }
 
 .control-group select:focus,
-.control-group input[type="date"]:focus {
+.control-group input[type="date"]:focus,
+.control-group .animate-button:focus {
     outline: none;
     border-color: #007acc;
     box-shadow: 0 0 0 3px rgba(0, 122, 204, 0.15), 0 2px 8px rgba(0, 0, 0, 0.15);
@@ -58,9 +61,41 @@
 }
 
 .control-group select:hover,
-.control-group input[type="date"]:hover {
+.control-group input[type="date"]:hover,
+.control-group .animate-button:hover {
     border-color: #b3d9ff;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+/* Animate button specific styles */
+.animate-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    color: #24292e;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    min-width: 50px;
+    width: 50px;
+    height: 42px;
+    font-size: 16px;
+}
+
+.animate-button .animate-text {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.animate-button.animating {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    color: white;
+    border-color: #28a745;
+}
+
+.animate-button.animating:hover {
+    border-color: #1e7e34;
+    background: linear-gradient(135deg, #1e7e34 0%, #17a2b8 100%);
 }
 
 /* Calendar Grid Styles */

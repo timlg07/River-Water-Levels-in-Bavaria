@@ -50,29 +50,29 @@
         }
         
         .city {
-            fill: #0060d6;
-            stroke: #000;
+            fill: #000;
+            stroke: transparent;
             stroke-width: 0.5;
             cursor: pointer;
-            opacity: 0.7;
+            opacity: 0.2;
         }
         
         .city:hover {
-            opacity: 1;
+            opacity: 0.6;
             stroke-width: 1;
         }
         
         .river {
             fill: none;
             stroke: #1976d2;
-            stroke-width: 2;
+            stroke-width: 1;
             opacity: 0.7;
             cursor: pointer;
         }
         
         .river:hover {
-            stroke-width: 3;
-            opacity: 1;
+            stroke-width: 1;
+            opacity: 0.8;
             stroke: #0d47a1;
         }
         
@@ -209,7 +209,7 @@
                 // data from https://web.archive.org/web/20180423190124/http://www.vdstech.com/world-data.aspx
                 //  (using dataset: https://web.archive.org/web/20160408043602/http://vdstech.com/mapdata/vmap/Rivers.zip)
                 // converted to GeoJSON format using https://mygeodata.cloud/
-                const fileName = 'rivers_bavaria.geo.json';
+                const fileName = 'more_rivers_bavaria.geo.json';
                 const response = await fetch('./' + fileName);
                 if (response.ok) {
                     filteredRiversData = await response.json();
@@ -233,11 +233,7 @@
                         const riverName = d.properties.name || d.properties.NAME || d.properties.waterway || "Unknown River";
                         const riverType = d.properties.waterway || "River";
                         
-                        tooltip.html(`
-                            <strong>${riverName}</strong><br/>
-                            Type: ${riverType}<br/>
-                            Water feature
-                        `)
+                        tooltip.html(`<strong>${riverName}</strong>`)
                             .style("left", (event.pageX + 10) + "px")
                             .style("top", (event.pageY - 28) + "px");
                     })

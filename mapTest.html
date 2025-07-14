@@ -231,19 +231,20 @@
                             .duration(200)
                             .style("opacity", .9);
                             
-                        const riverName = (d.properties.name || d.properties.NAME || d.properties.waterway || d.properties.nameText || d.properties.NAM || "Unknown River").toLowerCase()
-                            .replace(/^\w/, c => c.toUpperCase()); // Capitalize first letter
-                        const riverNameMain = riverName.replace(/ von .*|\(.*|;.*| bis .*/, "").trim();
-                        const riverType = d.properties.nameText ? "River" : "Lake";
-                        const coordinateAmount = d.geometry.coordinates.length;
+                        // Use the pre-processed name and type from the filter
+                        const riverNameMain = d.properties.riverNameMain || "Unknown";
+                        const featureType = d.properties.featureType || "unknown";
+                        const coordinateAmount = d.geometry.coordinates ? 
+                            (Array.isArray(d.geometry.coordinates[0]) ? d.geometry.coordinates.length : 1) : 0;
                         const riverLength = d.properties.Shape_Length || "Unknown length";
+                        const segmentCount = d.properties.segmentCount || 1;
                         
                         tooltip.html(`
                                 <strong>${riverNameMain}</strong>
-                                ${riverName !== riverNameMain ? `<br>${riverName}` : ""}
-                                <br><em>${riverType}</em>
+                                <br><em>${featureType.charAt(0).toUpperCase() + featureType.slice(1)}</em>
                                 <br>Coordinates: ${coordinateAmount}
-                                <br>Length: ${riverLength}
+                                <br>Length: ${typeof riverLength === 'number' ? riverLength.toFixed(0) : riverLength}
+                                ${segmentCount > 1 ? `<br>Combined from ${segmentCount} segments` : ''}
                                 `)
                             .style("left", (event.pageX + 10) + "px")
                             .style("top", (event.pageY - 28) + "px");

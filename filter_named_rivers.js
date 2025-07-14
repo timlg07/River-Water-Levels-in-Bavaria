@@ -95,23 +95,22 @@ function filterNamedRivers() {
             if (!geometry || !geometry.coordinates) return geometry;
             
             const targetPointCount = calculateTargetPointCount(shapeLength);
+            const originalPointCount = getPointCount(geometry);
+            
+            if (originalPointCount <= targetPointCount) return geometry;
+
             const simplified = { ...geometry };
             
             if (geometry.type === 'LineString') {
-                if (geometry.coordinates.length <= targetPointCount) return geometry;
-                const step = Math.max(1, Math.floor((geometry.coordinates.length - 2) / (targetPointCount - 2)));
+                const step = Math.max(1, Math.floor((originalPointCount - 2) / (targetPointCount - 2)));
                 simplified.coordinates = simplifyCoordinateCountByStepSize(geometry.coordinates, step);
             } else if (geometry.type === 'MultiLineString' || geometry.type === 'Polygon') {
-                const totalPoints = geometry.coordinates.reduce((sum, line) => sum + line.length, 0);
-                if (totalPoints <= targetPointCount) return geometry;
-                const step = Math.max(1, Math.floor((totalPoints - 2) / (targetPointCount - 2)));
+                const step = Math.max(1, Math.floor((originalPointCount - 2) / (targetPointCount - 2)));
                 simplified.coordinates = geometry.coordinates.map(lineString => 
                     simplifyCoordinateCountByStepSize(lineString, step)
                 );
             } else if (geometry.type === 'MultiPolygon') {
-                const totalPoints = geometry.coordinates.reduce((sum, polygon) => sum + polygon.reduce((s, ring) => s + ring.length, 0), 0);
-                if (totalPoints <= targetPointCount) return geometry;
-                const step = Math.max(1, Math.floor((totalPoints - 2) / (targetPointCount - 2)));
+                const step = Math.max(1, Math.floor((originalPointCount - 2) / (targetPointCount - 2)));
                 simplified.coordinates = geometry.coordinates.map(polygon =>
                     polygon.map(ring => simplifyCoordinateCountByStepSize(ring, step))
                 );

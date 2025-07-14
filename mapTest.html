@@ -232,7 +232,7 @@
                             .style("opacity", .9);
                             
                         // Use the pre-processed name and type from the filter
-                        const riverNameMain = d.properties.riverNameMain || "Unknown";
+                        const name = d.properties.name || "Unknown";
                         const featureType = d.properties.featureType || "unknown";
                         const coordinateAmount = d.geometry.coordinates ? 
                             (Array.isArray(d.geometry.coordinates[0]) ? d.geometry.coordinates.length : 1) : 0;
@@ -240,11 +240,14 @@
                         const segmentCount = d.properties.segmentCount || 1;
                         
                         tooltip.html(`
-                                <strong>${riverNameMain}</strong>
-                                <br><em>${featureType.charAt(0).toUpperCase() + featureType.slice(1)}</em>
+                                <strong>${name}</strong>
+                                <br><em>${featureType}</em>
                                 <br>Coordinates: ${coordinateAmount}
                                 <br>Length: ${typeof riverLength === 'number' ? riverLength.toFixed(0) : riverLength}
                                 ${segmentCount > 1 ? `<br>Combined from ${segmentCount} segments` : ''}
+                                <br>Original Points: ${d.properties.originalPointNumber || 0}
+                                <br>Target Points: ${d.properties.targetPointCount || 0}
+                                <br>Simplified Points: ${d.properties.simplifiedPointNumber || 0}
                                 `)
                             .style("left", (event.pageX + 10) + "px")
                             .style("top", (event.pageY - 28) + "px");

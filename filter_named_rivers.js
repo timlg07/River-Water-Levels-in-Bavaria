@@ -23,6 +23,9 @@ const path = require('path');
 const INPUT_FILE = './eu_hydro.geo.json';
 const OUTPUT_FILE = './eu_hydro_named.geo.json';
 
+const MIN_POINTS = 4; // Minimum points to keep in simplified geometry
+const POINTS_PER_10K = 10; // Points per 10,000 units of Shape_Length
+
 // Parse command line arguments
 const args = process.argv.slice(2);
 const ENABLE_GROUPING = args.includes('--group') || args.includes('-g');
@@ -55,17 +58,14 @@ function filterNamedRivers() {
         console.log('🔍 Filtering rivers with nameText property...');
         
         // Helper function to simplify geometry coordinates based on target point count
-        function simplifyCoordinatesByCount(coordinates, targetPointCount) {
-            if (!Array.isArray(coordinates) || coordinates.length <= targetPointCount || coordinates.length <= 2) {
+        function simplifyCoordinateCountByStepSize(coordinates, step) {
+            if (!Array.isArray(coordinates) || coordinates.length <= 2) {
                 return coordinates; // Don't simplify if already small or target is larger
             }
             
             const simplified = [];
             // Always keep the first point
             simplified.push(coordinates[0]);
-            
-            // Calculate step size to get approximately targetPointCount points
-            const step = Math.max(1, Math.floor((coordinates.length - 2) / (targetPointCount - 2)));
             
             // Keep points at calculated intervals
             for (let i = step; i < coordinates.length - 1; i += step) {
@@ -86,8 +86,7 @@ function filterNamedRivers() {
                 return 10; // Default fallback
             }
 
-            // 1 point per 1000 units of length, minimum 4 points, maximum 50 points
-            const targetPoints = Math.max(4, Math.min(50, Math.round((shapeLength / 1000) * 1)));
+            const targetPoints = Math.max(MIN_POINTS, Math.round((shapeLength / 1e4) * POINTS_PER_10K));
             return targetPoints;
         }
         
@@ -99,18 +98,22 @@ function filterNamedRivers() {
             const simplified = { ...geometry };
             
             if (geometry.type === 'LineString') {
-                simplified.coordinates = simplifyCoordinatesByCount(geometry.coordinates, targetPointCount);
-            } else if (geometry.type === 'MultiLineString') {
+                if (geometry.coordinates.length <= targetPointCount) return geometry;
+                const step = Math.max(1, Math.floor((geometry.coordinates.length - 2) / (targetPointCount - 2)));
+                simplified.coordinates = simplifyCoordinateCountByStepSize(geometry.coordinates, step);
+            } else if (geometry.type === 'MultiLineString' || geometry.type === 'Polygon') {
+                const totalPoints = geometry.coordinates.reduce((sum, line) => sum + line.length, 0);
+                if (totalPoints <= targetPointCount) return geometry;
+                const step = Math.max(1, Math.floor((totalPoints - 2) / (targetPointCount - 2)));
                 simplified.coordinates = geometry.coordinates.map(lineString => 
-                    simplifyCoordinatesByCount(lineString, targetPointCount)
-                );
-            } else if (geometry.type === 'Polygon') {
-                simplified.coordinates = geometry.coordinates.map(ring => 
-                    simplifyCoordinatesByCount(ring, targetPointCount)
+                    simplifyCoordinateCountByStepSize(lineString, step)
                 );
             } else if (geometry.type === 'MultiPolygon') {
+                const totalPoints = geometry.coordinates.reduce((sum, polygon) => sum + polygon.reduce((s, ring) => s + ring.length, 0), 0);
+                if (totalPoints <= targetPointCount) return geometry;
+                const step = Math.max(1, Math.floor((totalPoints - 2) / (targetPointCount - 2)));
                 simplified.coordinates = geometry.coordinates.map(polygon =>
-                    polygon.map(ring => simplifyCoordinatesByCount(ring, targetPointCount))
+                    polygon.map(ring => simplifyCoordinateCountByStepSize(ring, step))
                 );
             }
             
@@ -127,15 +130,14 @@ function filterNamedRivers() {
             riverName = riverName.toLowerCase().replace(/^\w/, c => c.toUpperCase());
             
             // Apply the same simplification logic as in the HTML
-            const riverNameMain = riverName.replace(/ von .*|\(.*|;.*| bis .*/, "").trim();
-            
-            return riverNameMain;
+            const name = riverName.replace(/ von .*|\(.*|;.*| bis .*/, "").trim();
+            return name;
         }
         
         // Helper function to determine feature type
         function getFeatureType(properties) {
             // If it has nameText, it's a river; if it has NAM and LAKID, it's a lake
-            return properties.nameText ? "river" : "lake";
+            return properties.nameText ? "River" : "Lake";
         }
         
         // Helper function to combine geometries of the same type
@@ -165,6 +167,25 @@ function filterNamedRivers() {
             // Fallback to first geometry
             return geometries[0];
         }
+
+        function getPointCount(geometry) {
+            if (!geometry || !geometry.coordinates) return 0;
+            if (geometry.coordinates.length === 0) return 0;
+            
+            if (geometry.type === 'LineString') {
+                return geometry.coordinates.length;
+            }
+            if (geometry.type === 'MultiLineString') {
+                return geometry.coordinates.reduce((count, line) => count + line.length, 0);
+            }
+            if (geometry.type === 'Polygon') {
+                return geometry.coordinates.reduce((count, ring) => count + ring.length, 0);
+            }
+            if (geometry.type === 'MultiPolygon') {
+                return geometry.coordinates.reduce((count, polygon) => 
+                    count + polygon.reduce((ringCount, ring) => ringCount + ring.length, 0), 0);
+            }
+        }
         
         // Filter out rivers without nameText (removes drainage, etc.)
         const filteredFeatures = geoJsonData.features.filter(riverFeature => {
@@ -184,26 +205,26 @@ function filterNamedRivers() {
                    ); 
         }).map(feature => {
             // Extract simplified name and feature type
-            const riverNameMain = extractMainName(feature.properties);
+            const name = extractMainName(feature.properties);
             const featureType = getFeatureType(feature.properties);
-            const shapeLength = feature.properties.Shape_Length;
-            
+            const shapeLength = feature.properties.Shape_Length || 0;
+
+            const originalPointNumber = getPointCount(feature.geometry);
+            const targetPointCount = calculateTargetPointCount(shapeLength);
+
+            const simplifiedGeometry = simplifyGeometry(feature.geometry, shapeLength);
+
             // Create simplified feature with geometry optimization
             const simplifiedFeature = {
                 type: feature.type,
-                geometry: simplifyGeometry(feature.geometry, shapeLength),
-                properties: ENABLE_GROUPING ? {
-                    riverNameMain: riverNameMain,
-                    featureType: featureType,
-                    Shape_Length: shapeLength || 0
-                } : {
-                    // Keep more properties when not grouping for backward compatibility
-                    riverNameMain: riverNameMain,
-                    featureType: featureType,
-                    Shape_Length: shapeLength || 0,
-                    nameText: feature.properties.nameText,
-                    NAM: feature.properties.NAM,
-                    LAKID: feature.properties.LAKID
+                geometry: simplifiedGeometry,
+                properties: {
+                    name, 
+                    featureType, 
+                    Shape_Length: shapeLength,
+                    originalPointNumber,
+                    targetPointCount,
+                    simplifiedPointNumber: getPointCount(simplifiedGeometry),
                 }
             };
             
@@ -219,15 +240,18 @@ function filterNamedRivers() {
             const featureGroups = new Map();
             
             filteredFeatures.forEach(feature => {
-                const key = `${feature.properties.riverNameMain}_${feature.properties.featureType}`;
+                const key = `${feature.properties.name}_${feature.properties.featureType}`;
                 
                 if (!featureGroups.has(key)) {
                     featureGroups.set(key, {
-                        riverNameMain: feature.properties.riverNameMain,
+                        name: feature.properties.name,
                         featureType: feature.properties.featureType,
                         geometries: [],
                         totalLength: 0,
-                        segmentCount: 0
+                        segmentCount: 0,
+                        originalPointNumber: 0,
+                        targetPointCount: 0,
+                        simplifiedPointNumber: 0
                     });
                 }
                 
@@ -235,6 +259,9 @@ function filterNamedRivers() {
                 group.geometries.push(feature.geometry);
                 group.totalLength += feature.properties.Shape_Length || 0;
                 group.segmentCount += 1;
+                group.originalPointNumber += feature.properties.originalPointNumber || 0;
+                group.targetPointCount += feature.properties.targetPointCount || 0;
+                group.simplifiedPointNumber += feature.properties.simplifiedPointNumber || 0;
             });
             
             // Convert groups back to combined features
@@ -243,10 +270,13 @@ function filterNamedRivers() {
                     type: "Feature",
                     geometry: combineGeometries(group.geometries),
                     properties: {
-                        riverNameMain: group.riverNameMain,
+                        name: group.name,
                         featureType: group.featureType,
                         Shape_Length: group.totalLength,
-                        segmentCount: group.segmentCount
+                        segmentCount: group.segmentCount,
+                        originalPointNumber: group.originalPointNumber,
+                        targetPointCount: group.targetPointCount,
+                        simplifiedPointNumber: group.simplifiedPointNumber
                     }
                 };
             });
@@ -324,7 +354,7 @@ function filterNamedRivers() {
             simplification_method: 'Dynamic: 10 points per 1000 Shape_Length units (min 3, max 50)',
             coordinate_reduction_percent: pointReduction,
             features_combined: ENABLE_GROUPING,
-            combination_method: ENABLE_GROUPING ? 'Group by riverNameMain and featureType' : 'none',
+            combination_method: ENABLE_GROUPING ? 'Group by name and featureType' : 'none',
             properties_cleaned: true,
             processing_script: 'filter_named_rivers.js'
         };

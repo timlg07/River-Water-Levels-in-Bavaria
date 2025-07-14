@@ -6,6 +6,7 @@
   "scripts": {
     "filter": "node filter_rivers.js",
     "filter-named": "node filter_named_rivers.js",
+    "reaggregate": "node reaggregate_water_data.js",
     "start": "node filter_rivers.js"
   },
   "keywords": ["geojson", "bavaria", "rivers", "filtering", "d3", "maps"],

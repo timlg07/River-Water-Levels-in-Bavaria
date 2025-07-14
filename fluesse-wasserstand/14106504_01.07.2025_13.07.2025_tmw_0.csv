@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Weiden
+Messstellen-Nr.:;14106504
+Gewässer:;Waldnaab
+Ostwert:;728458;Nordwert:;5506719;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"388,80 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;204,00;211,00;198,00;Rohdaten
+2025-07-02;204,00;213,00;196,00;Rohdaten
+2025-07-03;204,00;213,00;198,00;Rohdaten
+2025-07-04;207,00;223,00;193,00;Rohdaten
+2025-07-05;205,00;220,00;192,00;Rohdaten
+2025-07-06;212,00;219,00;205,00;Rohdaten
+2025-07-07;208,00;224,00;196,00;Rohdaten
+2025-07-08;206,00;220,00;192,00;Rohdaten
+2025-07-09;207,00;216,00;194,00;Rohdaten
+2025-07-10;216,00;223,00;202,00;Rohdaten
+2025-07-11;213,00;218,00;210,00;Rohdaten
+2025-07-12;210,00;213,00;204,00;Rohdaten
+2025-07-13;217,00;221,00;213,00;Rohdaten

@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Mittenwald
+Messstellen-Nr.:;16000708
+Gewässer:;Isar
+Ostwert:;671208;Nordwert:;5256930;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"902,92 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;89,00;90,00;89,00;Rohdaten

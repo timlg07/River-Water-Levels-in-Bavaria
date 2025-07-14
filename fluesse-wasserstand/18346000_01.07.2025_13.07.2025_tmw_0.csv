@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Anger
+Messstellen-Nr.:;18346000
+Gewässer:;Attel
+Ostwert:;734702;Nordwert:;5323747;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"434,50 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;88,00;92,00;80,00;Rohdaten
+2025-07-02;88,00;92,00;80,00;Rohdaten
+2025-07-03;88,00;89,00;87,00;Rohdaten
+2025-07-04;90,00;93,00;88,00;Rohdaten
+2025-07-05;90,00;91,00;88,00;Rohdaten
+2025-07-06;89,00;91,00;87,00;Rohdaten
+2025-07-07;90,00;95,00;88,00;Rohdaten
+2025-07-08;95,00;102,00;91,00;Rohdaten
+2025-07-09;96,00;106,00;91,00;Rohdaten
+2025-07-10;92,00;94,00;89,00;Rohdaten
+2025-07-11;91,00;93,00;89,00;Rohdaten
+2025-07-12;91,00;92,00;89,00;Rohdaten
+2025-07-13;90,00;91,00;84,00;Rohdaten

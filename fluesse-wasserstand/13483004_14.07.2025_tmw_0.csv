@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Holnstein
+Messstellen-Nr.:;13483004
+Gewässer:;"Unterbürger Laber"
+Ostwert:;683602;Nordwert:;5444030;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"417,07 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;24,00;27,00;22,00;Rohdaten

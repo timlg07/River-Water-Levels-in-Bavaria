@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Valley
+Messstellen-Nr.:;18203003
+Gewässer:;Mangfall
+Ostwert:;708050;Nordwert:;5308408;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"578,41 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;50,00;51,00;50,00;Rohdaten
+2025-07-02;50,00;54,00;49,00;Rohdaten
+2025-07-03;50,00;53,00;49,00;Rohdaten
+2025-07-04;50,00;52,00;49,00;Rohdaten
+2025-07-05;50,00;50,00;49,00;Rohdaten
+2025-07-06;50,00;51,00;49,00;Rohdaten
+2025-07-07;51,00;52,00;51,00;Rohdaten
+2025-07-08;54,00;56,00;51,00;Rohdaten
+2025-07-09;54,00;54,00;54,00;Rohdaten
+2025-07-10;53,00;54,00;53,00;Rohdaten
+2025-07-11;53,00;55,00;53,00;Rohdaten
+2025-07-12;52,00;53,00;52,00;Rohdaten
+2025-07-13;52,00;52,00;51,00;Rohdaten

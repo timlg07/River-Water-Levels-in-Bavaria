@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Großrehmühle
+Messstellen-Nr.:;24118355
+Gewässer:;Rehbach
+Ostwert:;686699;Nordwert:;5563988;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"0,00 m ü. NN"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;109,00;109,00;108,00;Rohdaten

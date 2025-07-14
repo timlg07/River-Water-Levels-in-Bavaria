@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Güntersthal
+Messstellen-Nr.:;24222002
+Gewässer:;Pegnitz
+Ostwert:;680981;Nordwert:;5497792;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"369,88 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;133,00;139,00;128,00;Rohdaten
+2025-07-02;133,00;136,00;130,00;Rohdaten
+2025-07-03;133,00;134,00;132,00;Rohdaten
+2025-07-04;133,00;133,00;132,00;Rohdaten
+2025-07-05;133,00;134,00;132,00;Rohdaten
+2025-07-06;133,00;134,00;132,00;Rohdaten
+2025-07-07;133,00;134,00;133,00;Rohdaten
+2025-07-08;134,00;135,00;133,00;Rohdaten
+2025-07-09;135,00;136,00;134,00;Rohdaten
+2025-07-10;134,00;135,00;133,00;Rohdaten
+2025-07-11;135,00;137,00;135,00;Rohdaten
+2025-07-12;135,00;138,00;128,00;Rohdaten
+2025-07-13;135,00;136,00;134,00;Rohdaten

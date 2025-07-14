@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Tiefenbach
+Messstellen-Nr.:;16899009
+Gewässer:;Tiefenbach
+Ostwert:;729033;Nordwert:;5376966;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"410,90 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;7,00;7,00;6,00;Rohdaten
+2025-07-02;6,00;7,00;6,00;Rohdaten
+2025-07-03;6,00;7,00;6,00;Rohdaten
+2025-07-04;8,00;18,00;6,00;Rohdaten
+2025-07-05;7,00;7,00;6,00;Rohdaten
+2025-07-06;7,00;7,00;6,00;Rohdaten
+2025-07-07;8,00;16,00;6,00;Rohdaten
+2025-07-08;9,00;16,00;7,00;Rohdaten
+2025-07-09;7,00;7,00;7,00;Rohdaten
+2025-07-10;7,00;7,00;6,00;Rohdaten
+2025-07-11;7,00;7,00;6,00;Rohdaten
+2025-07-12;7,00;7,00;6,00;Rohdaten
+2025-07-13;6,00;7,00;6,00;Rohdaten

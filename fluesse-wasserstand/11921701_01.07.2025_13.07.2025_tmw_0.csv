@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Fleinhausen
+Messstellen-Nr.:;11921701
+Gewässer:;Zusam
+Ostwert:;616302;Nordwert:;5357394;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"453,20 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;22,00;22,00;21,00;Rohdaten
+2025-07-02;21,00;23,00;21,00;Rohdaten
+2025-07-03;21,00;23,00;21,00;Rohdaten
+2025-07-04;23,00;29,00;21,00;Rohdaten
+2025-07-05;22,00;23,00;21,00;Rohdaten
+2025-07-06;22,00;23,00;21,00;Rohdaten
+2025-07-07;22,00;27,00;21,00;Rohdaten
+2025-07-08;26,00;28,00;24,00;Rohdaten
+2025-07-09;23,00;24,00;23,00;Rohdaten
+2025-07-10;23,00;23,00;22,00;Rohdaten
+2025-07-11;22,00;23,00;22,00;Rohdaten
+2025-07-12;22,00;23,00;21,00;Rohdaten
+2025-07-13;21,00;23,00;20,00;Rohdaten

@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;"Bad Kissingen Golfplatz"
+Messstellen-Nr.:;24406005
+Gewässer:;"Fränkische Saale"
+Ostwert:;576616;Nordwert:;5559263;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"192,18 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;103,00;104,00;103,00;Geprueft
+2025-07-02;103,00;103,00;102,00;Geprueft
+2025-07-03;103,00;104,00;102,00;Geprueft
+2025-07-04;102,00;103,00;101,00;Geprueft
+2025-07-05;101,00;102,00;98,00;Geprueft
+2025-07-06;101,00;103,00;100,00;Geprueft
+2025-07-07;104,00;106,00;100,00;Rohdaten
+2025-07-08;106,00;108,00;103,00;Rohdaten
+2025-07-09;107,00;112,00;102,00;Rohdaten
+2025-07-10;105,00;112,00;102,00;Rohdaten
+2025-07-11;106,00;106,00;106,00;Rohdaten
+2025-07-12;104,00;105,00;104,00;Rohdaten
+2025-07-13;105,00;106,00;104,00;Rohdaten

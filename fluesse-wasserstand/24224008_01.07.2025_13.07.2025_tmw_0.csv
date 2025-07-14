@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Lauf
+Messstellen-Nr.:;24224008
+Gewässer:;Pegnitz
+Ostwert:;664549;Nordwert:;5486218;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"310,94 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;174,00;178,00;172,00;Rohdaten
+2025-07-02;174,00;176,00;173,00;Rohdaten
+2025-07-03;173,00;175,00;171,00;Rohdaten
+2025-07-04;173,00;174,00;172,00;Rohdaten
+2025-07-05;173,00;174,00;171,00;Rohdaten
+2025-07-06;173,00;174,00;171,00;Rohdaten
+2025-07-07;174,00;177,00;172,00;Rohdaten
+2025-07-08;178,00;179,00;176,00;Rohdaten
+2025-07-09;176,00;178,00;174,00;Rohdaten
+2025-07-10;178,00;181,00;176,00;Rohdaten
+2025-07-11;182,00;187,00;179,00;Rohdaten
+2025-07-12;181,00;183,00;179,00;Rohdaten
+2025-07-13;179,00;180,00;178,00;Rohdaten

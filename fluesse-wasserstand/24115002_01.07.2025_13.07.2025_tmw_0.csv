@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Wirsberg
+Messstellen-Nr.:;24115002
+Gewässer:;Schorgast
+Ostwert:;686567;Nordwert:;5553855;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"364,23 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;117,00;117,00;116,00;Rohdaten
+2025-07-02;117,00;117,00;116,00;Rohdaten
+2025-07-03;117,00;117,00;116,00;Rohdaten
+2025-07-04;117,00;117,00;116,00;Rohdaten
+2025-07-05;116,00;117,00;116,00;Rohdaten
+2025-07-06;116,00;117,00;116,00;Rohdaten
+2025-07-07;116,00;117,00;116,00;Rohdaten
+2025-07-08;117,00;119,00;116,00;Rohdaten
+2025-07-09;118,00;121,00;116,00;Rohdaten
+2025-07-10;117,00;119,00;116,00;Rohdaten
+2025-07-11;117,00;120,00;116,00;Rohdaten
+2025-07-12;117,00;119,00;117,00;Rohdaten
+2025-07-13;117,00;118,00;116,00;Rohdaten

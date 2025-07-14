@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Eschlkam
+Messstellen-Nr.:;15242304
+Gewässer:;Chamb
+Ostwert:;783449;Nordwert:;5468105;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"406,41 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;66,00;66,00;65,00;Rohdaten

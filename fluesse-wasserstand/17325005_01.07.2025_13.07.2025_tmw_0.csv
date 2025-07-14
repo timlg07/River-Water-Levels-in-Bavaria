@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Neustift
+Messstellen-Nr.:;17325005
+Gewässer:;Wolfach
+Ostwert:;809468;Nordwert:;5389866;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"326,68 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;33,00;35,00;32,00;Rohdaten
+2025-07-02;33,00;39,00;29,00;Rohdaten
+2025-07-03;33,00;36,00;31,00;Rohdaten
+2025-07-04;47,00;63,00;32,00;Rohdaten
+2025-07-05;37,00;42,00;34,00;Rohdaten
+2025-07-06;36,00;37,00;35,00;Rohdaten
+2025-07-07;38,00;47,00;35,00;Rohdaten
+2025-07-08;48,00;54,00;43,00;Rohdaten
+2025-07-09;39,00;42,00;37,00;Rohdaten
+2025-07-10;36,00;40,00;35,00;Rohdaten
+2025-07-11;35,00;36,00;34,00;Rohdaten
+2025-07-12;35,00;37,00;33,00;Rohdaten
+2025-07-13;34,00;34,00;33,00;Rohdaten

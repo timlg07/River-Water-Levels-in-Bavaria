@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Thundorf
+Messstellen-Nr.:;18669000
+Gewässer:;"Kleine Sur"
+Ostwert:;792487;Nordwert:;5304347;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"432,59 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;16,00;16,00;16,00;Rohdaten
+2025-07-02;15,00;16,00;14,00;Rohdaten
+2025-07-03;20,00;45,00;14,00;Rohdaten
+2025-07-04;20,00;26,00;16,00;Rohdaten
+2025-07-05;16,00;16,00;15,00;Rohdaten
+2025-07-06;15,00;16,00;15,00;Rohdaten
+2025-07-07;17,00;20,00;16,00;Rohdaten
+2025-07-08;36,00;52,00;20,00;Rohdaten
+2025-07-09;24,00;30,00;20,00;Rohdaten
+2025-07-10;19,00;20,00;18,00;Rohdaten
+2025-07-11;18,00;24,00;18,00;Rohdaten
+2025-07-12;20,00;23,00;18,00;Rohdaten
+2025-07-13;18,00;18,00;17,00;Rohdaten

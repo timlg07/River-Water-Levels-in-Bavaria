@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:02"
+Zeitbezug:;MEZ
+Messstellen-Name:;Mitteldachstetten
+Messstellen-Nr.:;24211414
+Gewässer:;"Fränkische Rezat"
+Ostwert:;606303;Nordwert:;5473432;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"419,38 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;103,00;103,00;103,00;Rohdaten
+2025-07-02;103,00;103,00;103,00;Rohdaten
+2025-07-03;103,00;103,00;103,00;Rohdaten
+2025-07-04;103,00;104,00;103,00;Rohdaten
+2025-07-05;103,00;104,00;103,00;Rohdaten
+2025-07-06;103,00;104,00;103,00;Rohdaten
+2025-07-07;104,00;105,00;104,00;Rohdaten
+2025-07-08;104,00;105,00;103,00;Rohdaten
+2025-07-09;103,00;103,00;102,00;Rohdaten
+2025-07-10;103,00;104,00;102,00;Rohdaten
+2025-07-11;103,00;103,00;102,00;Rohdaten
+2025-07-12;103,00;105,00;102,00;Rohdaten
+2025-07-13;103,00;104,00;103,00;Rohdaten

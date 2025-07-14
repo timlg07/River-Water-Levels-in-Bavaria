@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Feldolling
+Messstellen-Nr.:;18204006
+Gewässer:;Mangfall
+Ostwert:;713213;Nordwert:;5308308;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"530,56 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;44,00;45,00;44,00;Rohdaten

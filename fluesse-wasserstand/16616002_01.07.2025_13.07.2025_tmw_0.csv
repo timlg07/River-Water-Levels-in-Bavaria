@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Obernach
+Messstellen-Nr.:;16616002
+Gewässer:;Ach
+Ostwert:;659227;Nordwert:;5284334;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"652,42 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;4,00;4,00;3,00;Rohdaten
+2025-07-02;3,00;4,00;3,00;Rohdaten
+2025-07-03;4,00;4,00;3,00;Rohdaten
+2025-07-04;5,00;6,00;3,00;Rohdaten
+2025-07-05;4,00;4,00;3,00;Rohdaten
+2025-07-06;3,00;4,00;3,00;Rohdaten
+2025-07-07;5,00;6,00;3,00;Rohdaten
+2025-07-08;9,00;19,00;6,00;Rohdaten
+2025-07-09;9,00;15,00;8,00;Rohdaten
+2025-07-10;7,00;8,00;6,00;Rohdaten
+2025-07-11;6,00;6,00;6,00;Rohdaten
+2025-07-12;6,00;7,00;6,00;Rohdaten
+2025-07-13;6,00;6,00;5,00;Rohdaten

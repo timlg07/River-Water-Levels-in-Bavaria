@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:02"
+Zeitbezug:;MEZ
+Messstellen-Name:;Farchant
+Messstellen-Nr.:;16403001
+Gewässer:;Loisach
+Ostwert:;659343;Nordwert:;5266324;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"665,86 m ü. NN"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;7,00;8,00;6,00;Rohdaten
+2025-07-02;6,00;12,00;5,00;Rohdaten
+2025-07-03;16,00;54,00;5,00;Rohdaten
+2025-07-04;17,00;20,00;14,00;Rohdaten
+2025-07-05;13,00;15,00;12,00;Rohdaten
+2025-07-06;14,00;17,00;12,00;Rohdaten
+2025-07-07;20,00;34,00;15,00;Rohdaten
+2025-07-08;45,00;70,00;15,00;Rohdaten
+2025-07-09;33,00;46,00;21,00;Rohdaten
+2025-07-10;25,00;28,00;21,00;Rohdaten
+2025-07-11;21,00;22,00;20,00;Rohdaten
+2025-07-12;19,00;22,00;18,00;Rohdaten
+2025-07-13;18,00;19,00;17,00;Rohdaten

@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;"Roth Kläranlage"
+Messstellen-Nr.:;24210309
+Gewässer:;Rednitz
+Ostwert:;651676;Nordwert:;5457361;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"322,61 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;196,00;199,00;194,00;Rohdaten

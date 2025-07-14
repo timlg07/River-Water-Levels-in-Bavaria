@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Weg
+Messstellen-Nr.:;18381500
+Gewässer:;Isen
+Ostwert:;725435;Nordwert:;5347662;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"473,56 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;70,00;71,00;69,00;Rohdaten

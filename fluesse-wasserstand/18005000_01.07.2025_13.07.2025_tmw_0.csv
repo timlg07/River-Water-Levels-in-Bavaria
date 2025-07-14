@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Eschelbach
+Messstellen-Nr.:;18005000
+Gewässer:;Inn
+Ostwert:;776835;Nordwert:;5351393;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"356,26 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;551,00;555,00;546,00;Rohdaten
+2025-07-02;550,00;557,00;545,00;Rohdaten
+2025-07-03;547,00;549,00;544,00;Rohdaten
+2025-07-04;548,00;552,00;544,00;Rohdaten
+2025-07-05;545,00;549,00;540,00;Rohdaten
+2025-07-06;544,00;548,00;542,00;Rohdaten
+2025-07-07;549,00;554,00;543,00;Rohdaten
+2025-07-08;557,00;567,00;549,00;Rohdaten
+2025-07-09;555,00;562,00;549,00;Rohdaten
+2025-07-10;547,00;553,00;543,00;Rohdaten
+2025-07-11;544,00;548,00;542,00;Rohdaten
+2025-07-12;542,00;544,00;540,00;Rohdaten
+2025-07-13;541,00;543,00;539,00;Rohdaten

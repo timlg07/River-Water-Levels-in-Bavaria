@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Wiblingen
+Messstellen-Nr.:;11405000
+Gewässer:;Iller
+Ostwert:;573152;Nordwert:;5357994;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"468,19 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;239,00;250,00;234,00;Rohdaten

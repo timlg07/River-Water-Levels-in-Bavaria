@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Kienhof
+Messstellen-Nr.:;15205501
+Gewässer:;Regen
+Ostwert:;754654;Nordwert:;5454455;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"354,09 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;44,00;45,00;43,00;Rohdaten
+2025-07-02;43,00;45,00;41,00;Rohdaten
+2025-07-03;41,00;43,00;40,00;Rohdaten
+2025-07-04;41,00;42,00;40,00;Rohdaten
+2025-07-05;41,00;43,00;40,00;Rohdaten
+2025-07-06;43,00;45,00;41,00;Rohdaten
+2025-07-07;42,00;43,00;41,00;Rohdaten
+2025-07-08;45,00;50,00;41,00;Rohdaten
+2025-07-09;54,00;58,00;49,00;Rohdaten
+2025-07-10;52,00;58,00;48,00;Rohdaten
+2025-07-11;48,00;50,00;47,00;Rohdaten
+2025-07-12;51,00;51,00;49,00;Rohdaten
+2025-07-13;47,00;49,00;46,00;Rohdaten

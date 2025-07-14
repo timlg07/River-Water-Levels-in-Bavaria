@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Wallersdorf
+Messstellen-Nr.:;16965001
+Gewässer:;Reißingerbach
+Ostwert:;775324;Nordwert:;5404971;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"329,24 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;64,00;66,00;63,00;Rohdaten
+2025-07-02;64,00;65,00;63,00;Rohdaten
+2025-07-03;64,00;65,00;63,00;Rohdaten
+2025-07-04;71,00;85,00;64,00;Rohdaten
+2025-07-05;71,00;75,00;68,00;Rohdaten
+2025-07-06;68,00;69,00;68,00;Rohdaten
+2025-07-07;70,00;75,00;67,00;Rohdaten
+2025-07-08;75,00;82,00;69,00;Rohdaten
+2025-07-09;73,00;76,00;71,00;Rohdaten
+2025-07-10;71,00;72,00;70,00;Rohdaten
+2025-07-11;71,00;72,00;69,00;Rohdaten
+2025-07-12;71,00;71,00;70,00;Rohdaten
+2025-07-13;70,00;71,00;69,00;Rohdaten

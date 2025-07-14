@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Hohenkammer
+Messstellen-Nr.:;16686008
+Gewässer:;Glonn
+Ostwert:;686874;Nordwert:;5366795;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"447,42 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;39,00;40,00;37,00;Rohdaten
+2025-07-02;38,00;41,00;35,00;Rohdaten
+2025-07-03;38,00;42,00;35,00;Rohdaten
+2025-07-04;40,00;44,00;37,00;Rohdaten
+2025-07-05;39,00;42,00;30,00;Rohdaten
+2025-07-06;35,00;43,00;30,00;Rohdaten
+2025-07-07;40,00;42,00;38,00;Rohdaten
+2025-07-08;41,00;44,00;39,00;Rohdaten
+2025-07-09;39,00;43,00;35,00;Rohdaten
+2025-07-10;34,00;42,00;26,00;Rohdaten
+2025-07-11;38,00;41,00;34,00;Rohdaten
+2025-07-12;37,00;42,00;33,00;Rohdaten
+2025-07-13;34,00;41,00;31,00;Rohdaten

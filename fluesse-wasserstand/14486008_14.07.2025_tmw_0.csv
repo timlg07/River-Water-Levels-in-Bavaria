@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Fronhof
+Messstellen-Nr.:;14486008
+Gewässer:;Murach
+Ostwert:;740006;Nordwert:;5478384;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"374,92 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;79,00;81,00;75,00;Rohdaten

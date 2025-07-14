@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Landau
+Messstellen-Nr.:;16008007
+Gewässer:;"Isar "
+Ostwert:;771822;Nordwert:;5397931;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"333,59 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;101,00;103,00;99,00;Rohdaten

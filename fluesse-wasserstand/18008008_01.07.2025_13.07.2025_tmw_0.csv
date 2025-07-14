@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;"Passau Ingling"
+Messstellen-Nr.:;18008008
+Gewässer:;Inn
+Ostwert:;827863;Nordwert:;5388248;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"289,17 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;228,00;246,00;208,00;Rohdaten
+2025-07-02;231,00;244,00;216,00;Rohdaten
+2025-07-03;223,00;233,00;207,00;Rohdaten
+2025-07-04;244,00;267,00;223,00;Rohdaten
+2025-07-05;220,00;229,00;207,00;Rohdaten
+2025-07-06;213,00;227,00;195,00;Rohdaten
+2025-07-07;245,00;296,00;208,00;Rohdaten
+2025-07-08;354,00;417,00;285,00;Rohdaten
+2025-07-09;337,00;390,00;300,00;Rohdaten
+2025-07-10;288,00;302,00;270,00;Rohdaten
+2025-07-11;259,00;273,00;248,00;Rohdaten
+2025-07-12;254,00;261,00;244,00;Rohdaten
+2025-07-13;231,00;244,00;219,00;Rohdaten

@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Langerringen
+Messstellen-Nr.:;12483009
+Gewässer:;Singold
+Ostwert:;630553;Nordwert:;5334245;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"558,02 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;61,00;62,00;54,00;Rohdaten
+2025-07-02;61,00;63,00;59,00;Rohdaten
+2025-07-03;61,00;65,00;60,00;Rohdaten
+2025-07-04;62,00;64,00;61,00;Rohdaten
+2025-07-05;61,00;62,00;60,00;Rohdaten
+2025-07-06;60,00;61,00;59,00;Rohdaten
+2025-07-07;60,00;61,00;59,00;Rohdaten
+2025-07-08;61,00;63,00;59,00;Rohdaten
+2025-07-09;60,00;61,00;58,00;Rohdaten
+2025-07-10;60,00;61,00;58,00;Rohdaten
+2025-07-11;59,00;61,00;58,00;Rohdaten
+2025-07-12;60,00;62,00;57,00;Rohdaten
+2025-07-13;59,00;61,00;57,00;Rohdaten

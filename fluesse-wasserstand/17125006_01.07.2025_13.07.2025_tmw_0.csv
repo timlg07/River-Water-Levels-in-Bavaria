@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Auerbach
+Messstellen-Nr.:;17125006
+Gewässer:;"Hengersberger Ohe"
+Ostwert:;800538;Nordwert:;5413119;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"316,15 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;46,00;58,00;42,00;Rohdaten
+2025-07-02;45,00;55,00;40,00;Rohdaten
+2025-07-03;45,00;58,00;42,00;Rohdaten
+2025-07-04;46,00;56,00;42,00;Rohdaten
+2025-07-05;46,00;48,00;46,00;Rohdaten
+2025-07-06;45,00;56,00;41,00;Rohdaten
+2025-07-07;47,00;48,00;46,00;Rohdaten
+2025-07-08;49,00;54,00;46,00;Rohdaten
+2025-07-09;47,00;48,00;47,00;Rohdaten
+2025-07-10;48,00;50,00;47,00;Rohdaten
+2025-07-11;48,00;48,00;47,00;Rohdaten
+2025-07-12;49,00;52,00;47,00;Rohdaten
+2025-07-13;47,00;50,00;46,00;Rohdaten

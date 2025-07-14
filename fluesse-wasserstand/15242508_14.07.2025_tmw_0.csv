@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;"Drachensee Speicherabfluss"
+Messstellen-Nr.:;15242508
+Gewässer:;Chamb
+Ostwert:;780824;Nordwert:;5470072;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"396,97 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;64,00;65,00;62,00;Rohdaten

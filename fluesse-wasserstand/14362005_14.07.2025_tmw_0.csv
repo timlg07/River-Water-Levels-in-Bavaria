@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Böhmischbruck
+Messstellen-Nr.:;14362005
+Gewässer:;Pfreimd
+Ostwert:;741488;Nordwert:;5496440;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"461,08 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;18,00;19,00;17,00;Rohdaten

@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;"Fritz am Sand"
+Messstellen-Nr.:;18484503
+Gewässer:;"Weiße Traun"
+Ostwert:;774716;Nordwert:;5292702;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"684,70 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;28,00;31,00;26,00;Rohdaten
+2025-07-02;28,00;28,00;27,00;Rohdaten
+2025-07-03;27,00;29,00;27,00;Rohdaten
+2025-07-04;28,00;30,00;24,00;Rohdaten
+2025-07-05;28,00;28,00;27,00;Rohdaten
+2025-07-06;28,00;28,00;27,00;Rohdaten
+2025-07-07;28,00;30,00;28,00;Rohdaten
+2025-07-08;48,00;69,00;29,00;Rohdaten
+2025-07-09;31,00;37,00;29,00;Rohdaten
+2025-07-10;29,00;29,00;29,00;Rohdaten
+2025-07-11;29,00;29,00;28,00;Rohdaten
+2025-07-12;29,00;32,00;24,00;Rohdaten
+2025-07-13;29,00;30,00;25,00;Rohdaten

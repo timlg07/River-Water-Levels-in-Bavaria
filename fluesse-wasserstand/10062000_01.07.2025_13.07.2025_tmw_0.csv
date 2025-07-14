@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Schwabelweis
+Messstellen-Nr.:;10062000
+Gewässer:;Donau
+Ostwert:;729451;Nordwert:;5434823;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"324,45 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;285,00;289,00;283,00;Rohdaten
+2025-07-02;285,00;289,00;281,00;Rohdaten
+2025-07-03;287,00;292,00;284,00;Rohdaten
+2025-07-04;283,00;288,00;279,00;Rohdaten
+2025-07-05;290,00;293,00;284,00;Rohdaten
+2025-07-06;289,00;294,00;282,00;Rohdaten
+2025-07-07;286,00;288,00;284,00;Rohdaten
+2025-07-08;285,00;290,00;281,00;Rohdaten
+2025-07-09;298,00;311,00;281,00;Rohdaten
+2025-07-10;295,00;310,00;290,00;Rohdaten
+2025-07-11;286,00;292,00;283,00;Rohdaten
+2025-07-12;288,00;290,00;284,00;Rohdaten
+2025-07-13;289,00;291,00;287,00;Rohdaten

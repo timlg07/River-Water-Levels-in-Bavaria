@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Bruckhäuser
+Messstellen-Nr.:;17245609
+Gewässer:;Altkollbach
+Ostwert:;791636;Nordwert:;5391700;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"333,85 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;49,00;50,00;49,00;Rohdaten

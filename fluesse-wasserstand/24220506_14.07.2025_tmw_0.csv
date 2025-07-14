@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Michelfeld
+Messstellen-Nr.:;24220506
+Gewässer:;Pegnitz
+Ostwert:;684476;Nordwert:;5509126;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"397,49 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;109,00;109,00;108,00;Rohdaten

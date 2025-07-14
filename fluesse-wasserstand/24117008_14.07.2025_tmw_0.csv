@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Kauerndorf
+Messstellen-Nr.:;24117008
+Gewässer:;Schorgast
+Ostwert:;679182;Nordwert:;5554770;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"308,00 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;131,00;133,00;130,00;Rohdaten

@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Teisnach
+Messstellen-Nr.:;15212008
+Gewässer:;"Schwarzer Regen"
+Ostwert:;792241;Nordwert:;5439862;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"445,83 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;30,00;33,00;25,00;Rohdaten
+2025-07-02;29,00;34,00;28,00;Rohdaten
+2025-07-03;29,00;32,00;28,00;Rohdaten
+2025-07-04;30,00;34,00;26,00;Rohdaten
+2025-07-05;29,00;30,00;29,00;Rohdaten
+2025-07-06;29,00;30,00;28,00;Rohdaten
+2025-07-07;30,00;32,00;29,00;Rohdaten
+2025-07-08;35,00;40,00;30,00;Rohdaten
+2025-07-09;32,00;35,00;29,00;Rohdaten
+2025-07-10;31,00;37,00;28,00;Rohdaten
+2025-07-11;30,00;32,00;29,00;Rohdaten
+2025-07-12;30,00;31,00;29,00;Rohdaten
+2025-07-13;30,00;31,00;28,00;Rohdaten

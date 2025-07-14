@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Thalkirchdorf
+Messstellen-Nr.:;11434008
+Gewässer:;"Konstanzer Ach"
+Ostwert:;583330;Nordwert:;5267759;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"731,03 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;9,00;9,00;9,00;Rohdaten

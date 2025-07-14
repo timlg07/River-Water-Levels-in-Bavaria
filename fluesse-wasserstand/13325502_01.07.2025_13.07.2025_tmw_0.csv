@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Geisenfeld
+Messstellen-Nr.:;13325502
+Gewässer:;Ilm
+Ostwert:;692644;Nordwert:;5395525;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"370,84 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;105,00;108,00;103,00;Rohdaten
+2025-07-02;105,00;108,00;103,00;Rohdaten
+2025-07-03;105,00;105,00;103,00;Rohdaten
+2025-07-04;107,00;112,00;105,00;Rohdaten
+2025-07-05;108,00;113,00;105,00;Rohdaten
+2025-07-06;105,00;106,00;104,00;Rohdaten
+2025-07-07;106,00;112,00;103,00;Rohdaten
+2025-07-08;114,00;117,00;109,00;Rohdaten
+2025-07-09;107,00;110,00;106,00;Rohdaten
+2025-07-10;106,00;107,00;106,00;Rohdaten
+2025-07-11;106,00;106,00;105,00;Rohdaten
+2025-07-12;105,00;106,00;103,00;Rohdaten
+2025-07-13;105,00;106,00;102,00;Rohdaten

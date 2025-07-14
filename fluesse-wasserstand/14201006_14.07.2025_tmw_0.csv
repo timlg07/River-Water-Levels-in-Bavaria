@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Unterbruck
+Messstellen-Nr.:;14201006
+Gewässer:;Haidenaab
+Ostwert:;708016;Nordwert:;5523012;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"435,00 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;120,00;124,00;119,00;Rohdaten

@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Wasserburg
+Messstellen-Nr.:;18003004
+Gewässer:;Inn
+Ostwert:;740974;Nordwert:;5327952;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"420,45 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;234,00;257,00;201,00;Rohdaten
+2025-07-02;232,00;242,00;224,00;Rohdaten
+2025-07-03;225,00;231,00;217,00;Rohdaten
+2025-07-04;228,00;241,00;209,00;Rohdaten
+2025-07-05;206,00;215,00;188,00;Rohdaten
+2025-07-06;199,00;206,00;188,00;Rohdaten
+2025-07-07;236,00;254,00;197,00;Rohdaten
+2025-07-08;292,00;313,00;247,00;Rohdaten
+2025-07-09;264,00;295,00;236,00;Rohdaten
+2025-07-10;230,00;246,00;215,00;Rohdaten
+2025-07-11;210,00;215,00;203,00;Rohdaten
+2025-07-12;202,00;208,00;191,00;Rohdaten
+2025-07-13;185,00;190,00;183,00;Rohdaten

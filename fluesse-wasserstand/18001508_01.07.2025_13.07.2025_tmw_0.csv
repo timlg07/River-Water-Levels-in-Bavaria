@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;"Rosenheim o.d. Mangfallmündung"
+Messstellen-Nr.:;18001508
+Gewässer:;Inn
+Ostwert:;735144;Nordwert:;5304866;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"440,01 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;214,00;248,00;186,00;Rohdaten
+2025-07-02;205,00;221,00;196,00;Rohdaten
+2025-07-03;201,00;213,00;192,00;Rohdaten
+2025-07-04;202,00;219,00;180,00;Rohdaten
+2025-07-05;178,00;190,00;163,00;Rohdaten
+2025-07-06;175,00;182,00;165,00;Rohdaten
+2025-07-07;215,00;236,00;170,00;Rohdaten
+2025-07-08;282,00;303,00;223,00;Rohdaten
+2025-07-09;236,00;278,00;206,00;Rohdaten
+2025-07-10;198,00;218,00;184,00;Rohdaten
+2025-07-11;179,00;184,00;175,00;Rohdaten
+2025-07-12;174,00;180,00;162,00;Rohdaten
+2025-07-13;162,00;168,00;158,00;Rohdaten

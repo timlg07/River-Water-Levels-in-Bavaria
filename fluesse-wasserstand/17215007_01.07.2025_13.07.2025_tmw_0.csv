@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Vilsbiburg
+Messstellen-Nr.:;17215007
+Gewässer:;"Große Vils"
+Ostwert:;748840;Nordwert:;5372148;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"435,76 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;46,00;47,00;45,00;Rohdaten
+2025-07-02;46,00;47,00;44,00;Rohdaten
+2025-07-03;44,00;49,00;38,00;Rohdaten
+2025-07-04;60,00;71,00;47,00;Rohdaten
+2025-07-05;57,00;69,00;52,00;Rohdaten
+2025-07-06;48,00;52,00;42,00;Rohdaten
+2025-07-07;49,00;59,00;48,00;Rohdaten
+2025-07-08;61,00;64,00;58,00;Rohdaten
+2025-07-09;54,00;59,00;50,00;Rohdaten
+2025-07-10;50,00;51,00;50,00;Rohdaten
+2025-07-11;49,00;50,00;48,00;Rohdaten
+2025-07-12;47,00;49,00;45,00;Rohdaten
+2025-07-13;49,00;49,00;48,00;Rohdaten

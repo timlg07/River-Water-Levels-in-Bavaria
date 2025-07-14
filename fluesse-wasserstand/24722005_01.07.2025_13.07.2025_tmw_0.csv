@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Weilbach
+Messstellen-Nr.:;24722005
+Gewässer:;Mud
+Ostwert:;515746;Nordwert:;5503117;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"131,91 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;164,00;165,00;163,00;Rohdaten
+2025-07-02;164,00;166,00;163,00;Rohdaten
+2025-07-03;164,00;165,00;163,00;Rohdaten
+2025-07-04;164,00;165,00;162,00;Rohdaten
+2025-07-05;163,00;164,00;163,00;Rohdaten
+2025-07-06;164,00;168,00;162,00;Rohdaten
+2025-07-07;168,00;180,00;164,00;Rohdaten
+2025-07-08;167,00;169,00;164,00;Rohdaten
+2025-07-09;165,00;166,00;163,00;Rohdaten
+2025-07-10;164,00;165,00;163,00;Rohdaten
+2025-07-11;164,00;165,00;163,00;Rohdaten
+2025-07-12;164,00;164,00;163,00;Rohdaten
+2025-07-13;164,00;165,00;163,00;Rohdaten

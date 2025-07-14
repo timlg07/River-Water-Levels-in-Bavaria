@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Grafenmühle
+Messstellen-Nr.:;17207508
+Gewässer:;Vils
+Ostwert:;805551;Nordwert:;5392496;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"307,49 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;90,00;91,00;88,00;Rohdaten
+2025-07-02;89,00;90,00;86,00;Rohdaten
+2025-07-03;87,00;91,00;83,00;Rohdaten
+2025-07-04;95,00;104,00;85,00;Rohdaten
+2025-07-05;95,00;99,00;93,00;Rohdaten
+2025-07-06;94,00;95,00;92,00;Rohdaten
+2025-07-07;93,00;95,00;90,00;Rohdaten
+2025-07-08;93,00;96,00;91,00;Rohdaten
+2025-07-09;94,00;95,00;92,00;Rohdaten
+2025-07-10;95,00;96,00;93,00;Rohdaten
+2025-07-11;89,00;94,00;79,00;Rohdaten
+2025-07-12;92,00;94,00;90,00;Rohdaten
+2025-07-13;92,00;93,00;91,00;Rohdaten

@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Berg
+Messstellen-Nr.:;16802007
+Gewässer:;Sempt
+Ostwert:;715119;Nordwert:;5348481;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"475,84 m NN (Alt_System)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;53,00;53,00;52,00;Rohdaten
+2025-07-02;52,00;53,00;52,00;Rohdaten
+2025-07-03;52,00;53,00;52,00;Rohdaten
+2025-07-04;53,00;55,00;52,00;Rohdaten
+2025-07-05;53,00;54,00;53,00;Rohdaten
+2025-07-06;53,00;54,00;53,00;Rohdaten
+2025-07-07;54,00;59,00;53,00;Rohdaten
+2025-07-08;57,00;59,00;56,00;Rohdaten
+2025-07-09;55,00;56,00;54,00;Rohdaten
+2025-07-10;55,00;61,00;52,00;Rohdaten
+2025-07-11;55,00;55,00;54,00;Rohdaten
+2025-07-12;54,00;55,00;54,00;Rohdaten
+2025-07-13;54,00;54,00;53,00;Rohdaten

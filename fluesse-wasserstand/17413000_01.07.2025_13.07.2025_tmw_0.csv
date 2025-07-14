@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Taferlruck
+Messstellen-Nr.:;17413000
+Gewässer:;"Große Ohe"
+Ostwert:;823101;Nordwert:;5429956;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"768,61 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;23,00;25,00;21,00;Rohdaten
+2025-07-02;24,00;25,00;21,00;Rohdaten
+2025-07-03;24,00;27,00;22,00;Rohdaten
+2025-07-04;23,00;26,00;20,00;Rohdaten
+2025-07-05;21,00;22,00;20,00;Rohdaten
+2025-07-06;21,00;23,00;20,00;Rohdaten
+2025-07-07;23,00;24,00;21,00;Rohdaten
+2025-07-08;27,00;30,00;22,00;Rohdaten
+2025-07-09;24,00;26,00;22,00;Rohdaten
+2025-07-10;23,00;25,00;21,00;Rohdaten
+2025-07-11;23,00;26,00;21,00;Rohdaten
+2025-07-12;23,00;25,00;21,00;Rohdaten
+2025-07-13;23,00;24,00;21,00;Rohdaten

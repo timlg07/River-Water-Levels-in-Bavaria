@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Behringersmühle
+Messstellen-Nr.:;24241710
+Gewässer:;Wiesent
+Ostwert:;667912;Nordwert:;5516595;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"320,55 m NHN (DHHN92)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;138,00;139,00;137,00;Rohdaten
+2025-07-02;138,00;138,00;137,00;Rohdaten
+2025-07-03;138,00;139,00;137,00;Rohdaten
+2025-07-04;138,00;139,00;137,00;Rohdaten
+2025-07-05;138,00;138,00;137,00;Rohdaten
+2025-07-06;138,00;139,00;137,00;Rohdaten
+2025-07-07;138,00;138,00;137,00;Rohdaten
+2025-07-08;139,00;142,00;137,00;Rohdaten
+2025-07-09;139,00;140,00;138,00;Rohdaten
+2025-07-10;138,00;139,00;135,00;Rohdaten
+2025-07-11;138,00;139,00;138,00;Rohdaten
+2025-07-12;139,00;140,00;138,00;Rohdaten
+2025-07-13;138,00;140,00;135,00;Rohdaten

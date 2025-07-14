@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Bruckhäuser
+Messstellen-Nr.:;17245507
+Gewässer:;Kollbach
+Ostwert:;791601;Nordwert:;5391716;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"333,98 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;68,00;69,00;67,00;Rohdaten
+2025-07-02;68,00;70,00;67,00;Rohdaten
+2025-07-03;67,00;69,00;65,00;Rohdaten
+2025-07-04;75,00;80,00;67,00;Rohdaten
+2025-07-05;73,00;77,00;70,00;Rohdaten
+2025-07-06;69,00;71,00;68,00;Rohdaten
+2025-07-07;70,00;71,00;68,00;Rohdaten
+2025-07-08;73,00;74,00;71,00;Rohdaten
+2025-07-09;72,00;73,00;70,00;Rohdaten
+2025-07-10;70,00;71,00;69,00;Rohdaten
+2025-07-11;71,00;72,00;69,00;Rohdaten
+2025-07-12;70,00;70,00;69,00;Rohdaten
+2025-07-13;69,00;70,00;68,00;Rohdaten

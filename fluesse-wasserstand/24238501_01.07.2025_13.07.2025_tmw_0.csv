@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Erlangen
+Messstellen-Nr.:;24238501
+Gewässer:;Schwabach
+Ostwert:;645969;Nordwert:;5496303;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"270,62 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;134,00;148,00;127,00;Rohdaten
+2025-07-02;133,00;142,00;127,00;Rohdaten
+2025-07-03;134,00;141,00;127,00;Rohdaten
+2025-07-04;132,00;136,00;127,00;Rohdaten
+2025-07-05;132,00;135,00;128,00;Rohdaten
+2025-07-06;133,00;135,00;127,00;Rohdaten
+2025-07-07;132,00;144,00;127,00;Rohdaten
+2025-07-08;134,00;142,00;127,00;Rohdaten
+2025-07-09;135,00;139,00;127,00;Rohdaten
+2025-07-10;133,00;141,00;127,00;Rohdaten
+2025-07-11;134,00;140,00;127,00;Rohdaten
+2025-07-12;134,00;139,00;127,00;Rohdaten
+2025-07-13;134,00;140,00;127,00;Rohdaten

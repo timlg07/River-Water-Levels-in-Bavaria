@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Waldsassen
+Messstellen-Nr.:;53224001
+Gewässer:;Wondreb
+Ostwert:;737506;Nordwert:;5544378;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"468,84 m NN (Alt_System)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;149,00;150,00;146,00;Rohdaten
+2025-07-02;149,00;150,00;147,00;Rohdaten
+2025-07-03;148,00;150,00;146,00;Rohdaten
+2025-07-04;149,00;150,00;147,00;Rohdaten
+2025-07-05;149,00;150,00;149,00;Rohdaten
+2025-07-06;149,00;150,00;146,00;Rohdaten
+2025-07-07;149,00;150,00;146,00;Rohdaten
+2025-07-08;151,00;154,00;149,00;Rohdaten
+2025-07-09;152,00;155,00;150,00;Rohdaten
+2025-07-10;152,00;154,00;151,00;Rohdaten
+2025-07-11;152,00;156,00;150,00;Rohdaten
+2025-07-12;153,00;155,00;152,00;Rohdaten
+2025-07-13;153,00;155,00;151,00;Rohdaten

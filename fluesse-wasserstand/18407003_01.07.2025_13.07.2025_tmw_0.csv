@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Trostberg
+Messstellen-Nr.:;18407003
+Gewässer:;Alz
+Ostwert:;765058;Nordwert:;5325429;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"476,33 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;81,00;86,00;80,00;Rohdaten
+2025-07-02;81,00;81,00;80,00;Rohdaten
+2025-07-03;81,00;81,00;80,00;Rohdaten
+2025-07-04;81,00;86,00;79,00;Rohdaten
+2025-07-05;81,00;81,00;80,00;Rohdaten
+2025-07-06;81,00;81,00;80,00;Rohdaten
+2025-07-07;81,00;81,00;80,00;Rohdaten
+2025-07-08;88,00;136,00;78,00;Rohdaten
+2025-07-09;82,00;87,00;80,00;Rohdaten
+2025-07-10;81,00;81,00;80,00;Rohdaten
+2025-07-11;80,00;81,00;61,00;Rohdaten
+2025-07-12;81,00;81,00;80,00;Rohdaten
+2025-07-13;81,00;82,00;80,00;Rohdaten

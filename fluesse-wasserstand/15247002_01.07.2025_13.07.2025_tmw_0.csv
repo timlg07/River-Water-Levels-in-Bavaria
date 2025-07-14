@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Leming
+Messstellen-Nr.:;15247002
+Gewässer:;Freybach
+Ostwert:;784900;Nordwert:;5466230;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"420,56 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;56,00;59,00;53,00;Rohdaten
+2025-07-02;57,00;60,00;55,00;Rohdaten
+2025-07-03;58,00;61,00;55,00;Rohdaten
+2025-07-04;59,00;63,00;56,00;Rohdaten
+2025-07-05;59,00;62,00;57,00;Rohdaten
+2025-07-06;59,00;61,00;58,00;Rohdaten
+2025-07-07;61,00;63,00;58,00;Rohdaten
+2025-07-08;63,00;69,00;60,00;Rohdaten
+2025-07-09;61,00;62,00;60,00;Rohdaten
+2025-07-10;63,00;65,00;61,00;Rohdaten
+2025-07-11;62,00;66,00;57,00;Rohdaten
+2025-07-12;63,00;64,00;61,00;Rohdaten
+2025-07-13;62,00;63,00;60,00;Rohdaten

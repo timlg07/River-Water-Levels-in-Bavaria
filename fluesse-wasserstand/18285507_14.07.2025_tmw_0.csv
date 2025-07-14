@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Hohenofen
+Messstellen-Nr.:;18285507
+Gewässer:;Kaltenbach
+Ostwert:;731206;Nordwert:;5302632;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"451,37 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;29,00;30,00;29,00;Rohdaten

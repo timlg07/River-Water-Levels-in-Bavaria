@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Marktredwitz
+Messstellen-Nr.:;53216954
+Gewässer:;Kössein
+Ostwert:;722333;Nordwert:;5543664;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"507,66 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;123,00;124,00;123,00;Rohdaten

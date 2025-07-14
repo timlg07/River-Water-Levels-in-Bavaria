@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;"Landshut Flutmulde"
+Messstellen-Nr.:;16007106
+Gewässer:;Isar
+Ostwert:;731491;Nordwert:;5381728;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"386,07 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;90,00;91,00;89,00;Rohdaten
+2025-07-02;90,00;91,00;89,00;Rohdaten
+2025-07-03;90,00;91,00;90,00;Rohdaten
+2025-07-04;95,00;104,00;90,00;Rohdaten
+2025-07-05;93,00;94,00;92,00;Rohdaten
+2025-07-06;92,00;92,00;91,00;Rohdaten
+2025-07-07;92,00;95,00;91,00;Rohdaten
+2025-07-08;94,00;96,00;93,00;Rohdaten
+2025-07-09;92,00;93,00;92,00;Rohdaten
+2025-07-10;91,00;92,00;91,00;Rohdaten
+2025-07-11;90,00;91,00;90,00;Rohdaten
+2025-07-12;90,00;91,00;89,00;Rohdaten
+2025-07-13;89,00;90,00;89,00;Rohdaten

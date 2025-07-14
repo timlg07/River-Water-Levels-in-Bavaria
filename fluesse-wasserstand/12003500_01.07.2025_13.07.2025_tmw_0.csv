@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Haunstetten
+Messstellen-Nr.:;12003500
+Gewässer:;Lech
+Ostwert:;644265;Nordwert:;5353319;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"491,52 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;118,00;118,00;118,00;Rohdaten
+2025-07-02;118,00;118,00;118,00;Rohdaten
+2025-07-03;118,00;118,00;118,00;Rohdaten
+2025-07-04;122,00;128,00;118,00;Rohdaten
+2025-07-05;126,00;127,00;121,00;Rohdaten
+2025-07-06;121,00;121,00;121,00;Rohdaten
+2025-07-07;121,00;121,00;121,00;Rohdaten
+2025-07-08;137,00;159,00;121,00;Rohdaten
+2025-07-09;157,00;161,00;153,00;Rohdaten
+2025-07-10;148,00;153,00;143,00;Rohdaten
+2025-07-11;143,00;144,00;143,00;Rohdaten
+2025-07-12;139,00;144,00;133,00;Rohdaten
+2025-07-13;132,00;133,00;131,00;Rohdaten

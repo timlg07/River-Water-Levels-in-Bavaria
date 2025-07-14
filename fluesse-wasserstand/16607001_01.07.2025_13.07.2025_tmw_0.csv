@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Inkofen
+Messstellen-Nr.:;16607001
+Gewässer:;Amper
+Ostwert:;711835;Nordwert:;5371469;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"415,54 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;41,00;46,00;39,00;Rohdaten
+2025-07-02;42,00;43,00;40,00;Rohdaten
+2025-07-03;43,00;45,00;41,00;Rohdaten
+2025-07-04;45,00;48,00;44,00;Rohdaten
+2025-07-05;46,00;47,00;45,00;Rohdaten
+2025-07-06;44,00;45,00;43,00;Rohdaten
+2025-07-07;43,00;44,00;43,00;Rohdaten
+2025-07-08;47,00;52,00;44,00;Rohdaten
+2025-07-09;47,00;52,00;42,00;Rohdaten
+2025-07-10;44,00;47,00;41,00;Rohdaten
+2025-07-11;45,00;45,00;45,00;Rohdaten
+2025-07-12;45,00;46,00;45,00;Rohdaten
+2025-07-13;44,00;46,00;42,00;Rohdaten

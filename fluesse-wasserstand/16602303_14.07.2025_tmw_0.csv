@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Stegen
+Messstellen-Nr.:;16602303
+Gewässer:;Amper
+Ostwert:;658589;Nordwert:;5327283;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"531,62 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;87,00;89,00;85,00;Rohdaten

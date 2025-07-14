@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Linden
+Messstellen-Nr.:;18803805
+Gewässer:;Rott
+Ostwert:;783568;Nordwert:;5369178;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"386,28 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;49,00;50,00;44,00;Rohdaten

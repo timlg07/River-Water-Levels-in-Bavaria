@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Hölle
+Messstellen-Nr.:;56161509
+Gewässer:;Selbitz
+Ostwert:;691374;Nordwert:;5582960;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"473,93 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;125,00;127,00;120,00;Rohdaten

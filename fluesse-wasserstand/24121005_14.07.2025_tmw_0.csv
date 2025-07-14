@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Creußen
+Messstellen-Nr.:;24121005
+Gewässer:;"Roter Main"
+Ostwert:;688573;Nordwert:;5524857;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"414,13 m NN (Alt_System)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;136,00;141,00;136,00;Rohdaten

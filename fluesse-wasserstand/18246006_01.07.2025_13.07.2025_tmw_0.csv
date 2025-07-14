@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Erb
+Messstellen-Nr.:;18246006
+Gewässer:;Leitzach
+Ostwert:;711493;Nordwert:;5307588;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"540,46 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;30,00;31,00;29,00;Rohdaten
+2025-07-02;30,00;31,00;29,00;Rohdaten
+2025-07-03;30,00;30,00;29,00;Rohdaten
+2025-07-04;30,00;31,00;30,00;Rohdaten
+2025-07-05;30,00;31,00;29,00;Rohdaten
+2025-07-06;30,00;31,00;30,00;Rohdaten
+2025-07-07;31,00;32,00;30,00;Rohdaten
+2025-07-08;35,00;37,00;32,00;Rohdaten
+2025-07-09;34,00;36,00;32,00;Rohdaten
+2025-07-10;32,00;33,00;31,00;Rohdaten
+2025-07-11;32,00;32,00;31,00;Rohdaten
+2025-07-12;31,00;32,00;31,00;Rohdaten
+2025-07-13;31,00;32,00;30,00;Rohdaten

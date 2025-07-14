@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:02"
+Zeitbezug:;MEZ
+Messstellen-Name:;"Mittenwald "
+Messstellen-Nr.:;16124950
+Gewässer:;Leutasch
+Ostwert:;669922;Nordwert:;5255105;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"921,55 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;57,00;57,00;56,00;Geprueft
+2025-07-02;57,00;57,00;56,00;Rohdaten
+2025-07-03;59,00;70,00;57,00;Rohdaten
+2025-07-04;60,00;61,00;59,00;Rohdaten
+2025-07-05;59,00;59,00;58,00;Rohdaten
+2025-07-06;58,00;60,00;58,00;Rohdaten
+2025-07-07;61,00;72,00;60,00;Rohdaten
+2025-07-08;74,00;82,00;69,00;Rohdaten
+2025-07-09;68,00;72,00;66,00;Rohdaten
+2025-07-10;65,00;66,00;64,00;Rohdaten
+2025-07-11;64,00;65,00;63,00;Rohdaten
+2025-07-12;63,00;64,00;62,00;Rohdaten
+2025-07-13;63,00;63,00;62,00;Rohdaten

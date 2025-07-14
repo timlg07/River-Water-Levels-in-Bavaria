@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Aham
+Messstellen-Nr.:;17201501
+Gewässer:;Vils
+Ostwert:;756350;Nordwert:;5380747;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"415,71 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;31,00;33,00;30,00;Rohdaten

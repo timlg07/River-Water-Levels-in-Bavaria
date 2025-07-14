@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Arzberg
+Messstellen-Nr.:;53216808
+Gewässer:;Röslau
+Ostwert:;728305;Nordwert:;5549583;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"455,03 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;137,00;157,00;132,00;Rohdaten
+2025-07-02;136,00;138,00;135,00;Rohdaten
+2025-07-03;136,00;137,00;136,00;Rohdaten
+2025-07-04;137,00;138,00;137,00;Rohdaten
+2025-07-05;137,00;140,00;136,00;Rohdaten
+2025-07-06;136,00;137,00;135,00;Rohdaten
+2025-07-07;136,00;137,00;135,00;Rohdaten
+2025-07-08;141,00;162,00;137,00;Rohdaten
+2025-07-09;136,00;142,00;130,00;Rohdaten
+2025-07-10;139,00;142,00;137,00;Rohdaten
+2025-07-11;140,00;154,00;136,00;Rohdaten
+2025-07-12;147,00;162,00;142,00;Rohdaten
+2025-07-13;141,00;146,00;135,00;Rohdaten

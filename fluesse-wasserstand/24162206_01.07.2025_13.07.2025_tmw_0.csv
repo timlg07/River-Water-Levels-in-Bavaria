@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Coburg
+Messstellen-Nr.:;24162206
+Gewässer:;Itz
+Ostwert:;639886;Nordwert:;5568176;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"282,86 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;179,00;179,00;178,00;Rohdaten
+2025-07-02;179,00;179,00;178,00;Rohdaten
+2025-07-03;178,00;179,00;178,00;Rohdaten
+2025-07-04;179,00;180,00;178,00;Rohdaten
+2025-07-05;178,00;179,00;178,00;Rohdaten
+2025-07-06;178,00;179,00;177,00;Rohdaten
+2025-07-07;181,00;188,00;179,00;Rohdaten
+2025-07-08;180,00;185,00;178,00;Rohdaten
+2025-07-09;179,00;180,00;178,00;Rohdaten
+2025-07-10;179,00;180,00;178,00;Rohdaten
+2025-07-11;179,00;179,00;178,00;Rohdaten
+2025-07-12;179,00;180,00;178,00;Rohdaten
+2025-07-13;179,00;182,00;178,00;Rohdaten

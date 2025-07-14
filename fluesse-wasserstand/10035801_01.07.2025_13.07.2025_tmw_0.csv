@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:00"
+Zeitbezug:;MEZ
+Messstellen-Name:;Dillingen
+Messstellen-Nr.:;10035801
+Gewässer:;Donau
+Ostwert:;610566;Nordwert:;5380536;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"414,96 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;252,00;253,00;251,00;Rohdaten
+2025-07-02;253,00;255,00;251,00;Rohdaten
+2025-07-03;253,00;256,00;252,00;Rohdaten
+2025-07-04;254,00;256,00;253,00;Rohdaten
+2025-07-05;254,00;255,00;252,00;Rohdaten
+2025-07-06;253,00;254,00;252,00;Rohdaten
+2025-07-07;253,00;254,00;251,00;Rohdaten
+2025-07-08;259,00;274,00;253,00;Rohdaten
+2025-07-09;280,00;305,00;267,00;Rohdaten
+2025-07-10;265,00;272,00;257,00;Rohdaten
+2025-07-11;257,00;260,00;254,00;Rohdaten
+2025-07-12;256,00;258,00;252,00;Rohdaten
+2025-07-13;253,00;257,00;247,00;Rohdaten

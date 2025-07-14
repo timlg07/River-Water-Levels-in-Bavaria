@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Großschwindau
+Messstellen-Nr.:;18387008
+Gewässer:;Goldach
+Ostwert:;733018;Nordwert:;5346592;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"491,54 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;101,00;101,00;101,00;Rohdaten
+2025-07-02;101,00;105,00;101,00;Rohdaten
+2025-07-03;101,00;105,00;101,00;Rohdaten
+2025-07-04;102,00;107,00;101,00;Rohdaten
+2025-07-05;101,00;101,00;101,00;Rohdaten
+2025-07-06;101,00;102,00;101,00;Rohdaten
+2025-07-07;102,00;107,00;101,00;Rohdaten
+2025-07-08;104,00;106,00;102,00;Rohdaten
+2025-07-09;101,00;102,00;101,00;Rohdaten
+2025-07-10;101,00;102,00;101,00;Rohdaten
+2025-07-11;101,00;102,00;101,00;Rohdaten
+2025-07-12;101,00;102,00;101,00;Rohdaten
+2025-07-13;101,00;102,00;101,00;Rohdaten

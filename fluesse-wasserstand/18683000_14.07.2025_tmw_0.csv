@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Unverzug
+Messstellen-Nr.:;18683000
+Gewässer:;"Götzinger Achen"
+Ostwert:;785977;Nordwert:;5314225;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"438,97 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;36,00;36,00;36,00;Rohdaten

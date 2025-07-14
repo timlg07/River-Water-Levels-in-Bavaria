@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Unsleben
+Messstellen-Nr.:;24422001
+Gewässer:;Streu
+Ostwert:;589530;Nordwert:;5580613;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"233,86 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;121,00;121,00;121,00;Geprueft
+2025-07-02;121,00;121,00;121,00;Geprueft
+2025-07-03;120,00;121,00;120,00;Geprueft
+2025-07-04;121,00;122,00;120,00;Geprueft
+2025-07-05;120,00;121,00;120,00;Geprueft
+2025-07-06;120,00;121,00;120,00;Geprueft
+2025-07-07;121,00;121,00;120,00;Rohdaten
+2025-07-08;122,00;122,00;121,00;Rohdaten
+2025-07-09;121,00;122,00;120,00;Rohdaten
+2025-07-10;121,00;122,00;121,00;Rohdaten
+2025-07-11;121,00;122,00;121,00;Rohdaten
+2025-07-12;121,00;122,00;121,00;Rohdaten
+2025-07-13;121,00;122,00;121,00;Rohdaten

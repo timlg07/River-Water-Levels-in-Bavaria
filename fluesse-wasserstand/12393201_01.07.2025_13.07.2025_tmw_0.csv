@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:02"
+Zeitbezug:;MEZ
+Messstellen-Name:;Unterbergen
+Messstellen-Nr.:;12393201
+Gewässer:;Lochbach
+Ostwert:;642849;Nordwert:;5344534;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"520,76 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;110,00;110,00;109,00;Rohdaten
+2025-07-02;110,00;111,00;109,00;Rohdaten
+2025-07-03;110,00;111,00;109,00;Rohdaten
+2025-07-04;110,00;111,00;110,00;Rohdaten
+2025-07-05;110,00;111,00;110,00;Rohdaten
+2025-07-06;109,00;111,00;109,00;Rohdaten
+2025-07-07;110,00;110,00;109,00;Rohdaten
+2025-07-08;110,00;110,00;109,00;Rohdaten
+2025-07-09;110,00;110,00;109,00;Rohdaten
+2025-07-10;109,00;110,00;109,00;Rohdaten
+2025-07-11;110,00;111,00;110,00;Rohdaten
+2025-07-12;110,00;111,00;110,00;Rohdaten
+2025-07-13;110,00;111,00;110,00;Rohdaten

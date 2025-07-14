@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Kraiburg
+Messstellen-Nr.:;18004007
+Gewässer:;Inn
+Ostwert:;754336;Nordwert:;5342861;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"388,60 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;128,00;138,00;126,00;Rohdaten
+2025-07-02;127,00;127,00;126,00;Rohdaten
+2025-07-03;127,00;127,00;126,00;Rohdaten
+2025-07-04;127,00;128,00;127,00;Rohdaten
+2025-07-05;127,00;127,00;127,00;Rohdaten
+2025-07-06;127,00;127,00;126,00;Rohdaten
+2025-07-07;130,00;140,00;126,00;Rohdaten
+2025-07-08;192,00;228,00;135,00;Rohdaten
+2025-07-09;161,00;205,00;127,00;Rohdaten
+2025-07-10;126,00;127,00;126,00;Rohdaten
+2025-07-11;126,00;127,00;126,00;Rohdaten
+2025-07-12;126,00;127,00;126,00;Rohdaten
+2025-07-13;126,00;127,00;126,00;Rohdaten

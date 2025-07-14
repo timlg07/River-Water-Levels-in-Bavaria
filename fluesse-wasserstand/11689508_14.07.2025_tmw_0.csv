@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Remshart
+Messstellen-Nr.:;11689508
+Gewässer:;Kammel
+Ostwert:;602013;Nordwert:;5367861;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"441,01 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;54,00;70,00;45,00;Rohdaten

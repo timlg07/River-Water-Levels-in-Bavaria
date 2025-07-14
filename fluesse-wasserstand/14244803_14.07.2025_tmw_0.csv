@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Grafenwöhr
+Messstellen-Nr.:;14244803
+Gewässer:;Creußen
+Ostwert:;710182;Nordwert:;5511381;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"404,88 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;30,00;30,00;30,00;Rohdaten

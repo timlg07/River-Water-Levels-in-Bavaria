@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Grafenau
+Messstellen-Nr.:;17445007
+Gewässer:;"Kleine Ohe"
+Ostwert:;821782;Nordwert:;5420838;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"556,38 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;37,00;40,00;35,00;Rohdaten
+2025-07-02;37,00;38,00;35,00;Rohdaten
+2025-07-03;37,00;41,00;35,00;Rohdaten
+2025-07-04;38,00;42,00;36,00;Rohdaten
+2025-07-05;38,00;41,00;33,00;Rohdaten
+2025-07-06;36,00;41,00;34,00;Rohdaten
+2025-07-07;38,00;43,00;35,00;Rohdaten
+2025-07-08;46,00;51,00;36,00;Rohdaten
+2025-07-09;40,00;44,00;37,00;Rohdaten
+2025-07-10;39,00;39,00;39,00;Rohdaten
+2025-07-11;39,00;43,00;38,00;Rohdaten
+2025-07-12;38,00;43,00;33,00;Rohdaten
+2025-07-13;38,00;40,00;36,00;Rohdaten

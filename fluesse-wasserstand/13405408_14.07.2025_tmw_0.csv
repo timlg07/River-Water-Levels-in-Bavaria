@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Aha
+Messstellen-Nr.:;13405408
+Gewässer:;Altmühl
+Ostwert:;628007;Nordwert:;5440110;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"409,50 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;131,00;134,00;129,00;Rohdaten

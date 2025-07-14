@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Eschach
+Messstellen-Nr.:;12313009
+Gewässer:;"Füssener Achen"
+Ostwert:;626611;Nordwert:;5271771;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"781,50 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;62,00;62,00;60,00;Rohdaten
+2025-07-02;61,00;62,00;60,00;Rohdaten
+2025-07-03;53,00;63,00;46,00;Rohdaten
+2025-07-04;48,00;49,00;46,00;Rohdaten
+2025-07-05;48,00;49,00;48,00;Rohdaten
+2025-07-06;47,00;48,00;46,00;Rohdaten
+2025-07-07;47,00;48,00;47,00;Rohdaten
+2025-07-08;54,00;61,00;47,00;Rohdaten
+2025-07-09;59,00;62,00;56,00;Rohdaten
+2025-07-10;56,00;58,00;54,00;Rohdaten
+2025-07-11;53,00;54,00;52,00;Rohdaten
+2025-07-12;51,00;52,00;50,00;Rohdaten
+2025-07-13;49,00;50,00;48,00;Rohdaten

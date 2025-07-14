@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Kempten
+Messstellen-Nr.:;11402001
+Gewässer:;Iller
+Ostwert:;598747;Nordwert:;5287175;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"656,16 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;104,00;108,00;99,00;Rohdaten

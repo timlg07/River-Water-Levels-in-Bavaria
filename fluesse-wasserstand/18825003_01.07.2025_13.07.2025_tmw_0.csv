@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Panzing
+Messstellen-Nr.:;18825003
+Gewässer:;Bina
+Ostwert:;764087;Nordwert:;5370551;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"434,23 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;9,00;9,00;9,00;Rohdaten
+2025-07-02;9,00;9,00;9,00;Rohdaten
+2025-07-03;9,00;9,00;8,00;Rohdaten
+2025-07-04;18,00;44,00;9,00;Rohdaten
+2025-07-05;11,00;15,00;10,00;Rohdaten
+2025-07-06;9,00;10,00;9,00;Rohdaten
+2025-07-07;10,00;13,00;9,00;Rohdaten
+2025-07-08;17,00;21,00;13,00;Rohdaten
+2025-07-09;11,00;13,00;10,00;Rohdaten
+2025-07-10;10,00;10,00;10,00;Rohdaten
+2025-07-11;10,00;10,00;10,00;Rohdaten
+2025-07-12;10,00;10,00;10,00;Rohdaten
+2025-07-13;10,00;10,00;9,00;Rohdaten

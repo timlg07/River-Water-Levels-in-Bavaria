@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Oberaudorf
+Messstellen-Nr.:;18000403
+Gewässer:;Inn
+Ostwert:;740066;Nordwert:;5281687;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"464,05 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;34,00;41,00;25,00;Rohdaten

@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Sägmühle
+Messstellen-Nr.:;15212700
+Gewässer:;"Schwarzer Regen"
+Ostwert:;786279;Nordwert:;5442774;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"405,18 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;59,00;62,00;57,00;Rohdaten

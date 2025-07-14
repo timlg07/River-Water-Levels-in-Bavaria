@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Warnbach
+Messstellen-Nr.:;14408004
+Gewässer:;Schwarzach
+Ostwert:;732933;Nordwert:;5477375;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"362,63 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;54,00;56,00;51,00;Rohdaten

@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;"Trausnitz u. d. Mühle"
+Messstellen-Nr.:;14364000
+Gewässer:;Pfreimd
+Ostwert:;736246;Nordwert:;5490311;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"386,16 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;45,00;48,00;45,00;Rohdaten

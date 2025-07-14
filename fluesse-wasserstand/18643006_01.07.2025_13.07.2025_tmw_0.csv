@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:02"
+Zeitbezug:;MEZ
+Messstellen-Name:;Staufeneck
+Messstellen-Nr.:;18643006
+Gewässer:;Saalach
+Ostwert:;792337;Nordwert:;5295586;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"451,12 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;52,00;52,00;51,00;Rohdaten
+2025-07-02;52,00;60,00;48,00;Rohdaten
+2025-07-03;54,00;72,00;49,00;Rohdaten
+2025-07-04;65,00;79,00;52,00;Rohdaten
+2025-07-05;55,00;58,00;52,00;Rohdaten
+2025-07-06;55,00;69,00;52,00;Rohdaten
+2025-07-07;76,00;92,00;62,00;Rohdaten
+2025-07-08;150,00;181,00;78,00;Rohdaten
+2025-07-09;133,00;148,00;119,00;Rohdaten
+2025-07-10;106,00;119,00;97,00;Rohdaten
+2025-07-11;92,00;97,00;88,00;Rohdaten
+2025-07-12;89,00;96,00;82,00;Rohdaten
+2025-07-13;78,00;82,00;75,00;Rohdaten

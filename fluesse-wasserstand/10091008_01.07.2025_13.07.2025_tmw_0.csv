@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Passau
+Messstellen-Nr.:;10091008
+Gewässer:;Donau
+Ostwert:;828841;Nordwert:;5389938;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"286,44 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;419,00;425,00;410,00;Rohdaten
+2025-07-02;418,00;426,00;410,00;Rohdaten
+2025-07-03;416,00;421,00;409,00;Rohdaten
+2025-07-04;429,00;443,00;418,00;Rohdaten
+2025-07-05;418,00;423,00;413,00;Rohdaten
+2025-07-06;415,00;424,00;407,00;Rohdaten
+2025-07-07;428,00;452,00;412,00;Rohdaten
+2025-07-08;485,00;523,00;446,00;Rohdaten
+2025-07-09;481,00;506,00;463,00;Rohdaten
+2025-07-10;471,00;480,00;464,00;Rohdaten
+2025-07-11;454,00;465,00;443,00;Rohdaten
+2025-07-12;442,00;451,00;436,00;Rohdaten
+2025-07-13;428,00;438,00;421,00;Rohdaten

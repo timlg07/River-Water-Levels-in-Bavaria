@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;"Bad Tölz Brücke"
+Messstellen-Nr.:;16003502
+Gewässer:;Isar
+Ostwert:;691576;Nordwert:;5292949;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"640,26 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;25,00;25,00;24,00;Rohdaten
+2025-07-02;25,00;25,00;24,00;Rohdaten
+2025-07-03;25,00;26,00;24,00;Rohdaten
+2025-07-04;25,00;26,00;25,00;Rohdaten
+2025-07-05;25,00;25,00;24,00;Rohdaten
+2025-07-06;25,00;26,00;24,00;Rohdaten
+2025-07-07;25,00;26,00;25,00;Rohdaten
+2025-07-08;35,00;49,00;25,00;Rohdaten
+2025-07-09;26,00;33,00;25,00;Rohdaten
+2025-07-10;25,00;25,00;24,00;Rohdaten
+2025-07-11;25,00;25,00;24,00;Rohdaten
+2025-07-12;25,00;26,00;25,00;Rohdaten
+2025-07-13;25,00;26,00;25,00;Rohdaten

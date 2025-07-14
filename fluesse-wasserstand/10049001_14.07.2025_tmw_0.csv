@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Vohburg
+Messstellen-Nr.:;10049001
+Gewässer:;Donau
+Ostwert:;692454;Nordwert:;5405543;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"350,88 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;124,00;130,00;117,00;Rohdaten

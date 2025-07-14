@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;"Haslach Werksabfluss"
+Messstellen-Nr.:;12404002
+Gewässer:;Wertach
+Ostwert:;609843;Nordwert:;5275204;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"862,60 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;71,00;75,00;66,00;Rohdaten

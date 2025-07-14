@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Hof
+Messstellen-Nr.:;56001502
+Gewässer:;"Sächsische Saale"
+Ostwert:;707452;Nordwert:;5578719;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"467,38 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;162,00;166,00;161,00;Rohdaten
+2025-07-02;161,00;161,00;160,00;Rohdaten
+2025-07-03;161,00;161,00;161,00;Rohdaten
+2025-07-04;161,00;161,00;161,00;Rohdaten
+2025-07-05;161,00;162,00;161,00;Rohdaten
+2025-07-06;161,00;161,00;161,00;Rohdaten
+2025-07-07;168,00;169,00;165,00;Rohdaten
+2025-07-08;162,00;162,00;161,00;Rohdaten
+2025-07-09;163,00;163,00;162,00;Rohdaten
+2025-07-10;163,00;163,00;162,00;Rohdaten
+2025-07-11;163,00;163,00;162,00;Rohdaten
+2025-07-12;162,00;163,00;161,00;Rohdaten
+2025-07-13;162,00;162,00;161,00;Rohdaten

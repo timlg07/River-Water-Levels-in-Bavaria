@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Rieblich
+Messstellen-Nr.:;24141206
+Gewässer:;Rodach
+Ostwert:;676960;Nordwert:;5576936;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"383,55 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;137,00;140,00;136,00;Rohdaten
+2025-07-02;137,00;137,00;136,00;Rohdaten
+2025-07-03;137,00;137,00;136,00;Rohdaten
+2025-07-04;137,00;137,00;136,00;Rohdaten
+2025-07-05;137,00;137,00;136,00;Rohdaten
+2025-07-06;137,00;137,00;136,00;Rohdaten
+2025-07-07;137,00;138,00;136,00;Rohdaten
+2025-07-08;138,00;139,00;137,00;Rohdaten
+2025-07-09;137,00;138,00;137,00;Rohdaten
+2025-07-10;137,00;137,00;136,00;Rohdaten
+2025-07-11;138,00;139,00;137,00;Rohdaten
+2025-07-12;137,00;138,00;137,00;Rohdaten
+2025-07-13;138,00;139,00;137,00;Rohdaten

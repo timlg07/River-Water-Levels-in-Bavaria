@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Kemmern
+Messstellen-Nr.:;24010004
+Gewässer:;Main
+Ostwert:;634402;Nordwert:;5534882;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"230,16 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;200,00;201,00;197,00;Rohdaten
+2025-07-02;197,00;199,00;195,00;Rohdaten
+2025-07-03;198,00;199,00;195,00;Rohdaten
+2025-07-04;197,00;198,00;195,00;Rohdaten
+2025-07-05;197,00;198,00;196,00;Rohdaten
+2025-07-06;196,00;196,00;194,00;Rohdaten
+2025-07-07;196,00;201,00;193,00;Rohdaten
+2025-07-08;199,00;201,00;197,00;Rohdaten
+2025-07-09;201,00;203,00;197,00;Rohdaten
+2025-07-10;202,00;203,00;200,00;Rohdaten
+2025-07-11;203,00;204,00;201,00;Rohdaten
+2025-07-12;201,00;202,00;200,00;Rohdaten
+2025-07-13;203,00;205,00;200,00;Rohdaten

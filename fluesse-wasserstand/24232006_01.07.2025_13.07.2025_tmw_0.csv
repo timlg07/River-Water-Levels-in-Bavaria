@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Laubendorf
+Messstellen-Nr.:;24232006
+Gewässer:;Zenn
+Ostwert:;627028;Nordwert:;5483785;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"306,94 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;138,00;140,00;138,00;Rohdaten
+2025-07-02;139,00;139,00;138,00;Rohdaten
+2025-07-03;62,00;139,00;4,00;Rohdaten
+2025-07-04;138,00;140,00;137,00;Rohdaten
+2025-07-05;137,00;138,00;137,00;Rohdaten
+2025-07-06;136,00;137,00;135,00;Rohdaten
+2025-07-07;137,00;140,00;136,00;Rohdaten
+2025-07-08;139,00;143,00;137,00;Rohdaten
+2025-07-09;139,00;143,00;138,00;Rohdaten
+2025-07-10;138,00;138,00;137,00;Rohdaten
+2025-07-11;137,00;138,00;136,00;Rohdaten
+2025-07-12;136,00;137,00;135,00;Rohdaten
+2025-07-13;136,00;137,00;135,00;Rohdaten

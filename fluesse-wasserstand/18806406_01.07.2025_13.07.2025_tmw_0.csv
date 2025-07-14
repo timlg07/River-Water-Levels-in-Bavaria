@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Birnbach
+Messstellen-Nr.:;18806406
+Gewässer:;Rott
+Ostwert:;801207;Nordwert:;5372759;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"346,95 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;99,00;106,00;94,00;Rohdaten
+2025-07-02;98,00;101,00;95,00;Rohdaten
+2025-07-03;98,00;106,00;91,00;Rohdaten
+2025-07-04;105,00;116,00;96,00;Rohdaten
+2025-07-05;110,00;112,00;104,00;Rohdaten
+2025-07-06;103,00;109,00;101,00;Rohdaten
+2025-07-07;103,00;108,00;96,00;Rohdaten
+2025-07-08;111,00;117,00;106,00;Rohdaten
+2025-07-09;111,00;114,00;107,00;Rohdaten
+2025-07-10;103,00;108,00;92,00;Rohdaten
+2025-07-11;107,00;118,00;98,00;Rohdaten
+2025-07-12;104,00;111,00;95,00;Rohdaten
+2025-07-13;99,00;108,00;92,00;Rohdaten

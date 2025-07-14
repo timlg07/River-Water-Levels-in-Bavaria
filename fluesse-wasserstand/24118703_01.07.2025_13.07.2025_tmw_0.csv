@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Untersteinach
+Messstellen-Nr.:;24118703
+Gewässer:;"Untere Steinach"
+Ostwert:;680531;Nordwert:;5556438;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"315,54 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;119,00;119,00;117,00;Rohdaten
+2025-07-02;119,00;119,00;118,00;Rohdaten
+2025-07-03;119,00;120,00;118,00;Rohdaten
+2025-07-04;119,00;120,00;118,00;Rohdaten
+2025-07-05;119,00;119,00;118,00;Rohdaten
+2025-07-06;119,00;120,00;118,00;Rohdaten
+2025-07-07;120,00;122,00;119,00;Rohdaten
+2025-07-08;121,00;122,00;120,00;Rohdaten
+2025-07-09;121,00;123,00;121,00;Rohdaten
+2025-07-10;121,00;122,00;120,00;Rohdaten
+2025-07-11;121,00;125,00;120,00;Rohdaten
+2025-07-12;121,00;121,00;120,00;Rohdaten
+2025-07-13;121,00;122,00;120,00;Rohdaten

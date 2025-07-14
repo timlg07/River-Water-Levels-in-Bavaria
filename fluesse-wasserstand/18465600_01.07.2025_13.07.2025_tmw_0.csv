@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Bergen
+Messstellen-Nr.:;18465600
+Gewässer:;"Weiße Ache"
+Ostwert:;767488;Nordwert:;5301406;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"542,11 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;18,00;19,00;15,00;Rohdaten
+2025-07-02;17,00;18,00;16,00;Rohdaten
+2025-07-03;17,00;19,00;15,00;Rohdaten
+2025-07-04;17,00;18,00;16,00;Rohdaten
+2025-07-05;17,00;18,00;16,00;Rohdaten
+2025-07-06;17,00;18,00;14,00;Rohdaten
+2025-07-07;19,00;24,00;18,00;Rohdaten
+2025-07-08;36,00;49,00;25,00;Rohdaten
+2025-07-09;27,00;32,00;24,00;Rohdaten
+2025-07-10;23,00;24,00;21,00;Rohdaten
+2025-07-11;22,00;22,00;21,00;Rohdaten
+2025-07-12;21,00;22,00;18,00;Rohdaten
+2025-07-13;20,00;21,00;17,00;Rohdaten

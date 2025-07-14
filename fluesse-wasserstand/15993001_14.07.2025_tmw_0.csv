@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Deggendorf
+Messstellen-Nr.:;15993001
+Gewässer:;Kollbach
+Ostwert:;790645;Nordwert:;5418797;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"314,97 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;12,00;12,00;11,00;Rohdaten

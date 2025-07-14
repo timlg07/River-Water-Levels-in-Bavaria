@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Wernleiten
+Messstellen-Nr.:;18487501
+Gewässer:;"Rote Traun"
+Ostwert:;773116;Nordwert:;5303754;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"598,27 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;-7,00;-6,00;-8,00;Rohdaten

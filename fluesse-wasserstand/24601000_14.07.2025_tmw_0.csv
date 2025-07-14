@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Bockenfeld
+Messstellen-Nr.:;24601000
+Gewässer:;Tauber
+Ostwert:;586709;Nordwert:;5464333;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"370,64 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;137,00;140,00;135,00;Rohdaten

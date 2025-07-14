@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Kochel
+Messstellen-Nr.:;16407002
+Gewässer:;Loisach
+Ostwert:;677402;Nordwert:;5281855;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"596,21 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;45,00;48,00;43,00;Rohdaten

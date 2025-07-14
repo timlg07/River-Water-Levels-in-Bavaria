@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Kleinheubach
+Messstellen-Nr.:;24064003
+Gewässer:;Main
+Ostwert:;516193;Nordwert:;5507131;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"119,60 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;111,00;122,00;103,00;Rohdaten

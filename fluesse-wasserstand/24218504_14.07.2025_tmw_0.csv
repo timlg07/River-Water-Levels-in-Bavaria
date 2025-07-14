@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Lentersdorf
+Messstellen-Nr.:;24218504
+Gewässer:;Bibert
+Ostwert:;625823;Nordwert:;5472692;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"327,46 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;122,00;125,00;122,00;Rohdaten

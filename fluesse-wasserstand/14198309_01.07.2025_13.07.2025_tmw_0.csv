@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:02"
+Zeitbezug:;MEZ
+Messstellen-Name:;Hammerles
+Messstellen-Nr.:;14198309
+Gewässer:;Schweinnaab
+Ostwert:;719469;Nordwert:;5513163;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"445,93 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;53,00;54,00;52,00;Rohdaten
+2025-07-02;53,00;54,00;52,00;Rohdaten
+2025-07-03;53,00;53,00;52,00;Rohdaten
+2025-07-04;53,00;54,00;52,00;Rohdaten
+2025-07-05;52,00;53,00;51,00;Rohdaten
+2025-07-06;51,00;53,00;50,00;Rohdaten
+2025-07-07;53,00;60,00;50,00;Rohdaten
+2025-07-08;54,00;56,00;53,00;Rohdaten
+2025-07-09;54,00;56,00;53,00;Rohdaten
+2025-07-10;54,00;55,00;53,00;Rohdaten
+2025-07-11;54,00;60,00;53,00;Rohdaten
+2025-07-12;56,00;60,00;54,00;Rohdaten
+2025-07-13;56,00;56,00;55,00;Rohdaten

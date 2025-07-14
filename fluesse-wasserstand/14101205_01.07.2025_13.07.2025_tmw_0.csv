@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Windischeschenbach
+Messstellen-Nr.:;14101205
+Gewässer:;Waldnaab
+Ostwert:;727752;Nordwert:;5520945;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"414,60 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;49,00;57,00;42,00;Rohdaten
+2025-07-02;49,00;57,00;42,00;Rohdaten
+2025-07-03;47,00;54,00;43,00;Rohdaten
+2025-07-04;47,00;55,00;41,00;Rohdaten
+2025-07-05;48,00;54,00;43,00;Rohdaten
+2025-07-06;47,00;55,00;43,00;Rohdaten
+2025-07-07;47,00;60,00;43,00;Rohdaten
+2025-07-08;52,00;58,00;45,00;Rohdaten
+2025-07-09;54,00;60,00;47,00;Rohdaten
+2025-07-10;52,00;58,00;46,00;Rohdaten
+2025-07-11;51,00;59,00;46,00;Rohdaten
+2025-07-12;55,00;59,00;47,00;Rohdaten
+2025-07-13;55,00;59,00;47,00;Rohdaten

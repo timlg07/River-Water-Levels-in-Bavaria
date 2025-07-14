@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Johannisthal
+Messstellen-Nr.:;14114003
+Gewässer:;"Tirschenreuther Waldnaab"
+Ostwert:;727670;Nordwert:;5522534;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"425,12 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;56,00;57,00;55,00;Rohdaten
+2025-07-02;54,00;60,00;51,00;Rohdaten
+2025-07-03;55,00;57,00;54,00;Rohdaten
+2025-07-04;55,00;55,00;54,00;Rohdaten
+2025-07-05;54,00;55,00;54,00;Rohdaten
+2025-07-06;54,00;54,00;53,00;Rohdaten
+2025-07-07;54,00;57,00;53,00;Rohdaten
+2025-07-08;56,00;59,00;55,00;Rohdaten
+2025-07-09;60,00;63,00;57,00;Rohdaten
+2025-07-10;57,00;62,00;55,00;Rohdaten
+2025-07-11;57,00;58,00;56,00;Rohdaten
+2025-07-12;57,00;58,00;57,00;Rohdaten
+2025-07-13;59,00;60,00;58,00;Rohdaten

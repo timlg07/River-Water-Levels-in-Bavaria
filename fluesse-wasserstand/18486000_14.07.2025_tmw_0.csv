@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Siegsdorf
+Messstellen-Nr.:;18486000
+Gewässer:;"Weiße Traun"
+Ostwert:;772825;Nordwert:;5303348;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"598,92 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;21,00;22,00;20,00;Rohdaten

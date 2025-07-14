@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Rottersdorf
+Messstellen-Nr.:;17204204
+Gewässer:;Vils
+Ostwert:;772279;Nordwert:;5390274;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"374,44 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;55,00;59,00;48,00;Rohdaten
+2025-07-02;54,00;59,00;49,00;Rohdaten
+2025-07-03;55,00;60,00;48,00;Rohdaten
+2025-07-04;63,00;69,00;54,00;Rohdaten
+2025-07-05;70,00;73,00;65,00;Rohdaten
+2025-07-06;66,00;72,00;57,00;Rohdaten
+2025-07-07;60,00;64,00;47,00;Rohdaten
+2025-07-08;64,00;68,00;62,00;Rohdaten
+2025-07-09;71,00;77,00;58,00;Rohdaten
+2025-07-10;66,00;70,00;61,00;Rohdaten
+2025-07-11;63,00;65,00;62,00;Rohdaten
+2025-07-12;62,00;65,00;57,00;Rohdaten
+2025-07-13;60,00;61,00;54,00;Rohdaten

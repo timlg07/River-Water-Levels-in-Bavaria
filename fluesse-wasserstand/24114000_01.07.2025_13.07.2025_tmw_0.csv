@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:02"
+Zeitbezug:;MEZ
+Messstellen-Name:;Trebgast
+Messstellen-Nr.:;24114000
+Gewässer:;Trebgast
+Ostwert:;682629;Nordwert:;5548980;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"320,85 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;126,00;129,00;126,00;Rohdaten
+2025-07-02;126,00;126,00;125,00;Rohdaten
+2025-07-03;126,00;126,00;125,00;Rohdaten
+2025-07-04;126,00;127,00;125,00;Rohdaten
+2025-07-05;126,00;126,00;125,00;Rohdaten
+2025-07-06;126,00;127,00;125,00;Rohdaten
+2025-07-07;127,00;129,00;126,00;Rohdaten
+2025-07-08;127,00;129,00;126,00;Rohdaten
+2025-07-09;127,00;131,00;126,00;Rohdaten
+2025-07-10;129,00;131,00;127,00;Rohdaten
+2025-07-11;128,00;131,00;127,00;Rohdaten
+2025-07-12;129,00;130,00;128,00;Rohdaten
+2025-07-13;128,00;130,00;127,00;Rohdaten

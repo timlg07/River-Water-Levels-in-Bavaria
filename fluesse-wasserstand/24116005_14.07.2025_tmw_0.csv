@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Untersteinach
+Messstellen-Nr.:;24116005
+Gewässer:;Schorgast
+Ostwert:;680483;Nordwert:;5555822;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"312,57 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;146,00;148,00;146,00;Rohdaten

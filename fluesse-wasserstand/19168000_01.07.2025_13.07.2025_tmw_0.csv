@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Rannasäge
+Messstellen-Nr.:;19168000
+Gewässer:;Ranna
+Ostwert:;849960;Nordwert:;5390763;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"519,22 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;18,00;22,00;14,00;Rohdaten
+2025-07-02;18,00;20,00;16,00;Rohdaten
+2025-07-03;17,00;19,00;16,00;Rohdaten
+2025-07-04;19,00;22,00;17,00;Rohdaten
+2025-07-05;18,00;20,00;17,00;Rohdaten
+2025-07-06;18,00;20,00;17,00;Rohdaten
+2025-07-07;21,00;29,00;18,00;Rohdaten
+2025-07-08;36,00;50,00;25,00;Rohdaten
+2025-07-09;23,00;27,00;19,00;Rohdaten
+2025-07-10;20,00;23,00;18,00;Rohdaten
+2025-07-11;20,00;22,00;16,00;Rohdaten
+2025-07-12;20,00;21,00;18,00;Rohdaten
+2025-07-13;19,00;22,00;16,00;Rohdaten

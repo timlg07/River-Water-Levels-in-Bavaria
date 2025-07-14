@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:02"
+Zeitbezug:;MEZ
+Messstellen-Name:;Scheinfeld
+Messstellen-Nr.:;24268535
+Gewässer:;Scheine
+Ostwert:;605797;Nordwert:;5501905;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"298,94 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;122,00;122,00;121,00;Rohdaten
+2025-07-02;122,00;122,00;121,00;Rohdaten
+2025-07-03;121,00;121,00;121,00;Rohdaten
+2025-07-04;121,00;122,00;121,00;Rohdaten
+2025-07-05;121,00;121,00;121,00;Rohdaten
+2025-07-06;120,00;121,00;120,00;Rohdaten
+2025-07-07;120,00;120,00;120,00;Rohdaten
+2025-07-08;120,00;121,00;120,00;Rohdaten
+2025-07-09;121,00;121,00;121,00;Rohdaten
+2025-07-10;120,00;121,00;120,00;Rohdaten
+2025-07-11;118,00;120,00;117,00;Rohdaten
+2025-07-12;117,00;118,00;117,00;Rohdaten
+2025-07-13;117,00;118,00;116,00;Rohdaten

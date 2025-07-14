@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Türkheim
+Messstellen-Nr.:;12406008
+Gewässer:;Wertach
+Ostwert:;623069;Nordwert:;5324651;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"590,66 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;54,00;57,00;53,00;Rohdaten
+2025-07-02;54,00;56,00;52,00;Rohdaten
+2025-07-03;54,00;58,00;50,00;Rohdaten
+2025-07-04;60,00;68,00;53,00;Rohdaten
+2025-07-05;55,00;63,00;50,00;Rohdaten
+2025-07-06;54,00;55,00;53,00;Rohdaten
+2025-07-07;53,00;55,00;50,00;Rohdaten
+2025-07-08;54,00;59,00;48,00;Rohdaten
+2025-07-09;65,00;80,00;59,00;Rohdaten
+2025-07-10;64,00;70,00;60,00;Rohdaten
+2025-07-11;63,00;65,00;62,00;Rohdaten
+2025-07-12;61,00;64,00;59,00;Rohdaten
+2025-07-13;56,00;62,00;51,00;Rohdaten

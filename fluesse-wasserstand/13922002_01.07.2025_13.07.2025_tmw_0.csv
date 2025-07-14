@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Parsberg
+Messstellen-Nr.:;13922002
+Gewässer:;"Schwarze Laber"
+Ostwert:;698808;Nordwert:;5450069;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"440,82 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;54,00;61,00;44,00;Rohdaten
+2025-07-02;52,00;58,00;43,00;Rohdaten
+2025-07-03;53,00;62,00;43,00;Rohdaten
+2025-07-04;52,00;65,00;41,00;Rohdaten
+2025-07-05;52,00;60,00;42,00;Rohdaten
+2025-07-06;50,00;62,00;41,00;Rohdaten
+2025-07-07;53,00;61,00;47,00;Rohdaten
+2025-07-08;50,00;64,00;41,00;Rohdaten
+2025-07-09;51,00;57,00;46,00;Rohdaten
+2025-07-10;51,00;59,00;46,00;Rohdaten
+2025-07-11;52,00;74,00;38,00;Rohdaten
+2025-07-12;51,00;59,00;39,00;Rohdaten
+2025-07-13;49,00;56,00;41,00;Rohdaten

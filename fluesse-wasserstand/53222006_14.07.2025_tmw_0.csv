@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Dobrigau
+Messstellen-Nr.:;53222006
+Gewässer:;Wondreb
+Ostwert:;736152;Nordwert:;5536374;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"495,67 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;150,00;152,00;148,00;Rohdaten

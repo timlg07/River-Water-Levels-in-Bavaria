@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Straubing
+Messstellen-Nr.:;10074009
+Gewässer:;Donau
+Ostwert:;761986;Nordwert:;5420984;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"311,40 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;121,00;134,00;105,00;Rohdaten

@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Wolfsmünster
+Messstellen-Nr.:;24409003
+Gewässer:;"Fränkische Saale"
+Ostwert:;552606;Nordwert:;5548612;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"155,35 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;134,00;135,00;133,00;Rohdaten

@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Bruggen
+Messstellen-Nr.:;16495000
+Gewässer:;Loisach-Isar-Kanal
+Ostwert:;680795;Nordwert:;5300625;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"579,13 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;122,00;123,00;121,00;Rohdaten
+2025-07-02;122,00;123,00;121,00;Rohdaten
+2025-07-03;122,00;122,00;121,00;Rohdaten
+2025-07-04;121,00;122,00;121,00;Rohdaten
+2025-07-05;122,00;123,00;121,00;Rohdaten
+2025-07-06;122,00;122,00;122,00;Rohdaten
+2025-07-07;122,00;122,00;121,00;Rohdaten
+2025-07-08;121,00;121,00;120,00;Rohdaten
+2025-07-09;119,00;120,00;119,00;Rohdaten
+2025-07-10;119,00;120,00;119,00;Rohdaten
+2025-07-11;120,00;120,00;119,00;Rohdaten
+2025-07-12;120,00;121,00;119,00;Rohdaten
+2025-07-13;120,00;121,00;120,00;Rohdaten

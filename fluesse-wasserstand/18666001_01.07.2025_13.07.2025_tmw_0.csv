@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Brodhausen
+Messstellen-Nr.:;18666001
+Gewässer:;Sur
+Ostwert:;795201;Nordwert:;5306854;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"419,91 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;56,00;56,00;55,00;Rohdaten
+2025-07-02;55,00;55,00;54,00;Rohdaten
+2025-07-03;58,00;77,00;54,00;Rohdaten
+2025-07-04;69,00;76,00;62,00;Rohdaten
+2025-07-05;65,00;65,00;64,00;Rohdaten
+2025-07-06;64,00;65,00;63,00;Rohdaten
+2025-07-07;63,00;65,00;61,00;Rohdaten
+2025-07-08;97,00;120,00;65,00;Rohdaten
+2025-07-09;84,00;105,00;68,00;Rohdaten
+2025-07-10;68,00;69,00;67,00;Rohdaten
+2025-07-11;65,00;67,00;63,00;Rohdaten
+2025-07-12;64,00;66,00;63,00;Rohdaten
+2025-07-13;62,00;63,00;61,00;Rohdaten

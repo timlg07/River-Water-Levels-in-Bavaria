@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Birgsau
+Messstellen-Nr.:;11411104
+Gewässer:;Stillach
+Ostwert:;595727;Nordwert:;5242172;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"976,22 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;16,00;17,00;16,00;Rohdaten

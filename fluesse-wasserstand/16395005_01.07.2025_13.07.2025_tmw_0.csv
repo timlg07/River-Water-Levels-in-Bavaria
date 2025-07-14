@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:02"
+Zeitbezug:;MEZ
+Messstellen-Name:;Bairawies
+Messstellen-Nr.:;16395005
+Gewässer:;"Zeller Bach"
+Ostwert:;689800;Nordwert:;5301197;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"621,90 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;22,00;22,00;20,00;Rohdaten
+2025-07-02;22,00;23,00;21,00;Rohdaten
+2025-07-03;22,00;23,00;21,00;Rohdaten
+2025-07-04;23,00;24,00;22,00;Rohdaten
+2025-07-05;22,00;23,00;21,00;Rohdaten
+2025-07-06;22,00;23,00;21,00;Rohdaten
+2025-07-07;24,00;26,00;23,00;Rohdaten
+2025-07-08;30,00;35,00;27,00;Rohdaten
+2025-07-09;24,00;28,00;22,00;Rohdaten
+2025-07-10;22,00;23,00;21,00;Rohdaten
+2025-07-11;22,00;24,00;21,00;Rohdaten
+2025-07-12;22,00;24,00;21,00;Rohdaten
+2025-07-13;21,00;22,00;21,00;Rohdaten

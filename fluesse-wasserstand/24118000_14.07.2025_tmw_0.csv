@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Adlerhütte
+Messstellen-Nr.:;24118000
+Gewässer:;Koserbach
+Ostwert:;686941;Nordwert:;5555239;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"405,76 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;127,00;128,00;127,00;Rohdaten

@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:02"
+Zeitbezug:;MEZ
+Messstellen-Name:;Wüstenzell
+Messstellen-Nr.:;24585006
+Gewässer:;Aalbach
+Ostwert:;547052;Nordwert:;5513790;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"186,11 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;125,00;125,00;125,00;Rohdaten
+2025-07-02;125,00;125,00;125,00;Rohdaten
+2025-07-03;125,00;125,00;125,00;Rohdaten
+2025-07-04;125,00;125,00;125,00;Rohdaten
+2025-07-05;125,00;125,00;125,00;Rohdaten
+2025-07-06;125,00;125,00;125,00;Rohdaten
+2025-07-07;126,00;128,00;125,00;Rohdaten
+2025-07-08;126,00;127,00;125,00;Rohdaten
+2025-07-09;125,00;126,00;125,00;Rohdaten
+2025-07-10;125,00;125,00;125,00;Rohdaten
+2025-07-11;125,00;125,00;125,00;Rohdaten
+2025-07-12;125,00;125,00;125,00;Rohdaten
+2025-07-13;125,00;125,00;125,00;Rohdaten

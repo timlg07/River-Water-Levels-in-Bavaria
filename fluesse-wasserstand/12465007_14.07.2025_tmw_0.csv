@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Buchloe
+Messstellen-Nr.:;12465007
+Gewässer:;Gennach
+Ostwert:;628092;Nordwert:;5322919;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"607,45 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;23,00;25,00;19,00;Rohdaten

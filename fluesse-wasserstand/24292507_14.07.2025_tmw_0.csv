@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Röbersdorf
+Messstellen-Nr.:;24292507
+Gewässer:;"Reiche Ebrach"
+Ostwert:;638629;Nordwert:;5518170;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"248,40 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;97,00;102,00;95,00;Rohdaten

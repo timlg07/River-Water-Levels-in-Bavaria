@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Fischen
+Messstellen-Nr.:;11400505
+Gewässer:;Iller
+Ostwert:;596379;Nordwert:;5257066;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"756,85 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;44,00;53,00;39,00;Rohdaten
+2025-07-02;45,00;70,00;37,00;Rohdaten
+2025-07-03;45,00;53,00;42,00;Rohdaten
+2025-07-04;49,00;60,00;40,00;Rohdaten
+2025-07-05;42,00;47,00;38,00;Rohdaten
+2025-07-06;40,00;44,00;38,00;Rohdaten
+2025-07-07;51,00;77,00;40,00;Rohdaten
+2025-07-08;105,00;145,00;75,00;Rohdaten
+2025-07-09;96,00;104,00;83,00;Rohdaten
+2025-07-10;74,00;83,00;66,00;Rohdaten
+2025-07-11;64,00;68,00;60,00;Rohdaten
+2025-07-12;58,00;62,00;54,00;Rohdaten
+2025-07-13;58,00;66,00;53,00;Rohdaten

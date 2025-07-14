@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Obermenzing
+Messstellen-Nr.:;16666000
+Gewässer:;Würm
+Ostwert:;682824;Nordwert:;5337807;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"513,91 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;34,00;36,00;33,00;Rohdaten

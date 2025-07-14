@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Biessenhofen
+Messstellen-Nr.:;12405005
+Gewässer:;Wertach
+Ostwert:;622966;Nordwert:;5298302;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"693,98 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;76,00;77,00;74,00;Rohdaten
+2025-07-02;75,00;77,00;72,00;Rohdaten
+2025-07-03;76,00;80,00;74,00;Rohdaten
+2025-07-04;77,00;80,00;75,00;Rohdaten
+2025-07-05;76,00;77,00;75,00;Rohdaten
+2025-07-06;75,00;75,00;73,00;Rohdaten
+2025-07-07;75,00;76,00;75,00;Rohdaten
+2025-07-08;80,00;91,00;74,00;Rohdaten
+2025-07-09;88,00;90,00;85,00;Rohdaten
+2025-07-10;86,00;88,00;85,00;Rohdaten
+2025-07-11;84,00;87,00;80,00;Rohdaten
+2025-07-12;80,00;81,00;79,00;Rohdaten
+2025-07-13;79,00;80,00;78,00;Rohdaten

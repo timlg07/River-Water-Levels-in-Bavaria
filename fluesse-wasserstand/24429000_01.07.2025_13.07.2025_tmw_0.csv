@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Wechterswinkel
+Messstellen-Nr.:;24429000
+Gewässer:;Els
+Ostwert:;587280;Nordwert:;5581838;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"252,46 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;117,00;118,00;117,00;Geprueft
+2025-07-02;117,00;117,00;117,00;Geprueft
+2025-07-03;117,00;117,00;117,00;Geprueft
+2025-07-04;117,00;118,00;117,00;Geprueft
+2025-07-05;117,00;117,00;117,00;Geprueft
+2025-07-06;117,00;117,00;117,00;Geprueft
+2025-07-07;118,00;119,00;117,00;Rohdaten
+2025-07-08;119,00;119,00;119,00;Rohdaten
+2025-07-09;119,00;119,00;118,00;Rohdaten
+2025-07-10;119,00;119,00;118,00;Rohdaten
+2025-07-11;118,00;118,00;118,00;Rohdaten
+2025-07-12;118,00;118,00;118,00;Rohdaten
+2025-07-13;118,00;118,00;117,00;Rohdaten

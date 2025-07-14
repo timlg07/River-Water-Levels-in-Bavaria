@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Burghausen
+Messstellen-Nr.:;18606000
+Gewässer:;Salzach
+Ostwert:;785127;Nordwert:;5341043;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"351,61 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;182,00;187,00;179,00;Rohdaten

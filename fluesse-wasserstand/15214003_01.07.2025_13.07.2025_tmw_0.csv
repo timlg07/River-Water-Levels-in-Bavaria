@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Zwiesel
+Messstellen-Nr.:;15214003
+Gewässer:;"Großer Regen"
+Ostwert:;809253;Nordwert:;5438135;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"558,13 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;32,00;34,00;30,00;Rohdaten
+2025-07-02;32,00;33,00;32,00;Rohdaten
+2025-07-03;32,00;35,00;25,00;Rohdaten
+2025-07-04;33,00;34,00;31,00;Rohdaten
+2025-07-05;32,00;35,00;29,00;Rohdaten
+2025-07-06;32,00;32,00;28,00;Rohdaten
+2025-07-07;33,00;35,00;32,00;Rohdaten
+2025-07-08;35,00;39,00;32,00;Rohdaten
+2025-07-09;33,00;34,00;32,00;Rohdaten
+2025-07-10;33,00;34,00;32,00;Rohdaten
+2025-07-11;32,00;33,00;31,00;Rohdaten
+2025-07-12;32,00;33,00;32,00;Rohdaten
+2025-07-13;32,00;34,00;29,00;Rohdaten

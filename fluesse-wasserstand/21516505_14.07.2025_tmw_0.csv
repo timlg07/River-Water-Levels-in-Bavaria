@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Aeschach
+Messstellen-Nr.:;21516505
+Gewässer:;"Oberreitnauer Ach"
+Ostwert:;552607;Nordwert:;5267327;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"396,60 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;31,00;35,00;30,00;Rohdaten

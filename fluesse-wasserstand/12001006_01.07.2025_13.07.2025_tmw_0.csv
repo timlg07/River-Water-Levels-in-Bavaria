@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Füssen
+Messstellen-Nr.:;12001006
+Gewässer:;Lech
+Ostwert:;627897;Nordwert:;5269456;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"785,58 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;105,00;112,00;99,00;Rohdaten
+2025-07-02;106,00;110,00;103,00;Rohdaten
+2025-07-03;105,00;111,00;99,00;Rohdaten
+2025-07-04;106,00;115,00;99,00;Rohdaten
+2025-07-05;105,00;110,00;99,00;Rohdaten
+2025-07-06;105,00;115,00;99,00;Rohdaten
+2025-07-07;106,00;114,00;101,00;Rohdaten
+2025-07-08;136,00;167,00;106,00;Rohdaten
+2025-07-09;123,00;148,00;102,00;Rohdaten
+2025-07-10;103,00;122,00;79,00;Rohdaten
+2025-07-11;90,00;102,00;78,00;Rohdaten
+2025-07-12;94,00;111,00;66,00;Rohdaten
+2025-07-13;105,00;109,00;99,00;Rohdaten

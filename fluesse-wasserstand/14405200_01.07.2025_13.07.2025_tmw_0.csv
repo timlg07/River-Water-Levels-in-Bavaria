@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;"Rötz Speicherzufluss"
+Messstellen-Nr.:;14405200
+Gewässer:;Schwarzach
+Ostwert:;755347;Nordwert:;5470891;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"441,07 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;20,00;21,00;20,00;Rohdaten
+2025-07-02;20,00;21,00;20,00;Rohdaten
+2025-07-03;20,00;21,00;20,00;Rohdaten
+2025-07-04;20,00;21,00;19,00;Rohdaten
+2025-07-05;21,00;22,00;19,00;Rohdaten
+2025-07-06;20,00;21,00;19,00;Rohdaten
+2025-07-07;21,00;23,00;20,00;Rohdaten
+2025-07-08;22,00;23,00;22,00;Rohdaten
+2025-07-09;22,00;23,00;21,00;Rohdaten
+2025-07-10;22,00;23,00;21,00;Rohdaten
+2025-07-11;22,00;23,00;21,00;Rohdaten
+2025-07-12;23,00;24,00;22,00;Rohdaten
+2025-07-13;22,00;23,00;22,00;Rohdaten

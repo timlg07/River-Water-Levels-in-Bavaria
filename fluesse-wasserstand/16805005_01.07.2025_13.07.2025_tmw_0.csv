@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Langengeisling
+Messstellen-Nr.:;16805005
+Gewässer:;Sempt
+Ostwert:;716639;Nordwert:;5357046;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"451,27 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;74,00;78,00;70,00;Rohdaten
+2025-07-02;72,00;75,00;68,00;Rohdaten
+2025-07-03;73,00;77,00;70,00;Rohdaten
+2025-07-04;76,00;84,00;72,00;Rohdaten
+2025-07-05;74,00;77,00;71,00;Rohdaten
+2025-07-06;73,00;76,00;70,00;Rohdaten
+2025-07-07;74,00;76,00;71,00;Rohdaten
+2025-07-08;81,00;84,00;74,00;Rohdaten
+2025-07-09;77,00;80,00;74,00;Rohdaten
+2025-07-10;76,00;81,00;70,00;Rohdaten
+2025-07-11;75,00;77,00;72,00;Rohdaten
+2025-07-12;74,00;77,00;71,00;Rohdaten
+2025-07-13;74,00;76,00;70,00;Rohdaten

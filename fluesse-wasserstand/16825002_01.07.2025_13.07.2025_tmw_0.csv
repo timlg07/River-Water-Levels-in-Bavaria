@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Appolding
+Messstellen-Nr.:;16825002
+Gewässer:;Strogen
+Ostwert:;720686;Nordwert:;5366500;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"422,05 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;38,00;41,00;33,00;Rohdaten
+2025-07-02;37,00;40,00;33,00;Rohdaten
+2025-07-03;38,00;47,00;33,00;Rohdaten
+2025-07-04;45,00;66,00;36,00;Rohdaten
+2025-07-05;40,00;44,00;33,00;Rohdaten
+2025-07-06;37,00;40,00;33,00;Rohdaten
+2025-07-07;38,00;41,00;33,00;Rohdaten
+2025-07-08;40,00;42,00;35,00;Rohdaten
+2025-07-09;39,00;43,00;34,00;Rohdaten
+2025-07-10;38,00;41,00;33,00;Rohdaten
+2025-07-11;38,00;40,00;32,00;Rohdaten
+2025-07-12;38,00;43,00;32,00;Rohdaten
+2025-07-13;38,00;41,00;33,00;Rohdaten

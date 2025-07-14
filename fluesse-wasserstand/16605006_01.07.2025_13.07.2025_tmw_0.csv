@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Fürstenfeldbruck
+Messstellen-Nr.:;16605006
+Gewässer:;Amper
+Ostwert:;668110;Nordwert:;5338450;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"514,25 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;21,00;23,00;19,00;Rohdaten
+2025-07-02;22,00;28,00;19,00;Rohdaten
+2025-07-03;26,00;30,00;23,00;Rohdaten
+2025-07-04;28,00;32,00;25,00;Rohdaten
+2025-07-05;28,00;30,00;26,00;Rohdaten
+2025-07-06;26,00;28,00;24,00;Rohdaten
+2025-07-07;25,00;28,00;22,00;Rohdaten
+2025-07-08;25,00;28,00;22,00;Rohdaten
+2025-07-09;28,00;30,00;26,00;Rohdaten
+2025-07-10;28,00;30,00;27,00;Rohdaten
+2025-07-11;28,00;31,00;26,00;Rohdaten
+2025-07-12;28,00;31,00;26,00;Rohdaten
+2025-07-13;27,00;27,00;26,00;Rohdaten

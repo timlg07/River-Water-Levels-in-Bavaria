@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Görisried
+Messstellen-Nr.:;12418007
+Gewässer:;Waldbach
+Ostwert:;613361;Nordwert:;5284719;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"789,04 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;46,00;47,00;45,00;Rohdaten
+2025-07-02;45,00;47,00;45,00;Rohdaten
+2025-07-03;46,00;51,00;45,00;Rohdaten
+2025-07-04;46,00;50,00;46,00;Rohdaten
+2025-07-05;46,00;46,00;45,00;Rohdaten
+2025-07-06;46,00;46,00;45,00;Rohdaten
+2025-07-07;46,00;51,00;43,00;Rohdaten
+2025-07-08;52,00;60,00;45,00;Rohdaten
+2025-07-09;49,00;53,00;46,00;Rohdaten
+2025-07-10;47,00;48,00;46,00;Rohdaten
+2025-07-11;47,00;53,00;46,00;Rohdaten
+2025-07-12;45,00;50,00;43,00;Rohdaten
+2025-07-13;46,00;46,00;45,00;Rohdaten

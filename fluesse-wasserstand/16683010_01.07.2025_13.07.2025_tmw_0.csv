@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:02"
+Zeitbezug:;MEZ
+Messstellen-Name:;Odelzhausen
+Messstellen-Nr.:;16683010
+Gewässer:;Glonn
+Ostwert:;663487;Nordwert:;5353842;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"480,90 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;88,00;89,00;88,00;Rohdaten
+2025-07-02;88,00;88,00;87,00;Rohdaten
+2025-07-03;89,00;91,00;86,00;Rohdaten
+2025-07-04;88,00;88,00;87,00;Rohdaten
+2025-07-05;88,00;89,00;87,00;Rohdaten
+2025-07-06;88,00;88,00;87,00;Rohdaten
+2025-07-07;89,00;91,00;88,00;Rohdaten
+2025-07-08;91,00;94,00;89,00;Rohdaten
+2025-07-09;89,00;90,00;89,00;Rohdaten
+2025-07-10;88,00;89,00;88,00;Rohdaten
+2025-07-11;89,00;89,00;88,00;Rohdaten
+2025-07-12;89,00;90,00;88,00;Rohdaten
+2025-07-13;89,00;89,00;88,00;Rohdaten

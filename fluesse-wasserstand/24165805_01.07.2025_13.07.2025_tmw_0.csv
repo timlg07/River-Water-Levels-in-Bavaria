@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Kösfeld
+Messstellen-Nr.:;24165805
+Gewässer:;Sulzbach
+Ostwert:;637054;Nordwert:;5573525;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"298,97 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;105,00;113,00;104,00;Rohdaten
+2025-07-02;104,00;105,00;104,00;Rohdaten
+2025-07-03;107,00;116,00;104,00;Rohdaten
+2025-07-04;105,00;106,00;104,00;Rohdaten
+2025-07-05;105,00;106,00;104,00;Rohdaten
+2025-07-06;108,00;109,00;104,00;Rohdaten
+2025-07-07;109,00;116,00;106,00;Rohdaten
+2025-07-08;111,00;114,00;109,00;Rohdaten
+2025-07-09;111,00;112,00;111,00;Rohdaten
+2025-07-10;109,00;113,00;104,00;Rohdaten
+2025-07-11;105,00;106,00;104,00;Rohdaten
+2025-07-12;105,00;106,00;104,00;Rohdaten
+2025-07-13;106,00;108,00;105,00;Rohdaten

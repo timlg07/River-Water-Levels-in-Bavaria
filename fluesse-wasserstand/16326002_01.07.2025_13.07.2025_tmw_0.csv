@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Peternerbrücke
+Messstellen-Nr.:;16326002
+Gewässer:;Jachen
+Ostwert:;688098;Nordwert:;5276156;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"723,51 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;148,00;148,00;148,00;Rohdaten
+2025-07-02;148,00;148,00;148,00;Rohdaten
+2025-07-03;148,00;148,00;148,00;Rohdaten
+2025-07-04;148,00;148,00;148,00;Rohdaten
+2025-07-05;148,00;148,00;147,00;Rohdaten
+2025-07-06;148,00;148,00;147,00;Rohdaten
+2025-07-07;148,00;151,00;148,00;Rohdaten
+2025-07-08;177,00;207,00;150,00;Rohdaten
+2025-07-09;160,00;171,00;154,00;Rohdaten
+2025-07-10;153,00;154,00;151,00;Rohdaten
+2025-07-11;151,00;151,00;151,00;Rohdaten
+2025-07-12;150,00;151,00;150,00;Rohdaten
+2025-07-13;150,00;150,00;150,00;Rohdaten

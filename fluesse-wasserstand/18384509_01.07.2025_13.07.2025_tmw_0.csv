@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Engfurt
+Messstellen-Nr.:;18384509
+Gewässer:;Isen
+Ostwert:;768002;Nordwert:;5353834;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"384,94 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;75,00;77,00;73,00;Rohdaten
+2025-07-02;75,00;80,00;72,00;Rohdaten
+2025-07-03;75,00;77,00;74,00;Rohdaten
+2025-07-04;80,00;90,00;74,00;Rohdaten
+2025-07-05;84,00;90,00;78,00;Rohdaten
+2025-07-06;79,00;82,00;74,00;Rohdaten
+2025-07-07;78,00;82,00;76,00;Rohdaten
+2025-07-08;83,00;87,00;79,00;Rohdaten
+2025-07-09;87,00;89,00;84,00;Rohdaten
+2025-07-10;80,00;84,00;79,00;Rohdaten
+2025-07-11;80,00;84,00;75,00;Rohdaten
+2025-07-12;78,00;81,00;76,00;Rohdaten
+2025-07-13;79,00;82,00;76,00;Rohdaten

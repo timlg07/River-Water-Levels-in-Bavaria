@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;"Bad Wiessee"
+Messstellen-Nr.:;18218306
+Gewässer:;Söllbach
+Ostwert:;705260;Nordwert:;5287145;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"731,19 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;5,00;6,00;1,00;Rohdaten
+2025-07-02;5,00;5,00;4,00;Rohdaten
+2025-07-03;4,00;5,00;4,00;Rohdaten
+2025-07-04;4,00;9,00;1,00;Rohdaten
+2025-07-05;4,00;4,00;3,00;Rohdaten
+2025-07-06;4,00;5,00;3,00;Rohdaten
+2025-07-07;9,00;22,00;4,00;Rohdaten
+2025-07-08;28,00;45,00;16,00;Rohdaten
+2025-07-09;17,00;21,00;14,00;Rohdaten
+2025-07-10;12,00;14,00;11,00;Rohdaten
+2025-07-11;11,00;13,00;10,00;Rohdaten
+2025-07-12;10,00;11,00;9,00;Rohdaten
+2025-07-13;9,00;10,00;9,00;Rohdaten

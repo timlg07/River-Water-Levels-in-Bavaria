@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Alzenau
+Messstellen-Nr.:;24776004
+Gewässer:;Kahl
+Ostwert:;504678;Nordwert:;5548218;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"117,56 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;105,00;106,00;104,00;Rohdaten

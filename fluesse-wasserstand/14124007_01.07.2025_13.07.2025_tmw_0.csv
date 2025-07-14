@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Erbendorf
+Messstellen-Nr.:;14124007
+Gewässer:;Fichtelnaab
+Ostwert:;720238;Nordwert:;5524850;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"457,04 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;63,00;70,00;60,00;Rohdaten
+2025-07-02;60,00;65,00;56,00;Rohdaten
+2025-07-03;60,00;67,00;57,00;Rohdaten
+2025-07-04;61,00;67,00;60,00;Rohdaten
+2025-07-05;61,00;63,00;60,00;Rohdaten
+2025-07-06;61,00;62,00;60,00;Rohdaten
+2025-07-07;63,00;71,00;60,00;Rohdaten
+2025-07-08;64,00;72,00;59,00;Rohdaten
+2025-07-09;64,00;71,00;59,00;Rohdaten
+2025-07-10;65,00;69,00;64,00;Rohdaten
+2025-07-11;64,00;74,00;59,00;Rohdaten
+2025-07-12;70,00;71,00;68,00;Rohdaten
+2025-07-13;68,00;69,00;66,00;Rohdaten

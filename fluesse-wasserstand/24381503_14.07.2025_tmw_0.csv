@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Ettleben
+Messstellen-Nr.:;24381503
+Gewässer:;Wern
+Ostwert:;580335;Nordwert:;5537149;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"215,32 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;131,00;134,00;126,00;Rohdaten

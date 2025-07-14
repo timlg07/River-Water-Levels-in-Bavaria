@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Rißbachklamm
+Messstellen-Nr.:;16145008
+Gewässer:;Rißbach
+Ostwert:;683874;Nordwert:;5265623;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"828,46 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;92,00;92,00;92,00;Rohdaten
+2025-07-02;92,00;93,00;91,00;Rohdaten
+2025-07-03;94,00;110,00;91,00;Rohdaten
+2025-07-04;92,00;95,00;91,00;Rohdaten
+2025-07-05;91,00;93,00;90,00;Rohdaten
+2025-07-06;92,00;97,00;90,00;Rohdaten
+2025-07-07;107,00;151,00;97,00;Rohdaten
+2025-07-08;147,00;169,00;131,00;Rohdaten
+2025-07-09;123,00;135,00;116,00;Rohdaten
+2025-07-10;113,00;116,00;110,00;Rohdaten
+2025-07-11;111,00;128,00;107,00;Rohdaten
+2025-07-12;117,00;129,00;111,00;Rohdaten
+2025-07-13;109,00;111,00;108,00;Rohdaten

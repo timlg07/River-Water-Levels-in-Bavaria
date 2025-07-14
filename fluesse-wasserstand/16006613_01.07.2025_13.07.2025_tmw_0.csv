@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:02"
+Zeitbezug:;MEZ
+Messstellen-Name:;Moosburg
+Messstellen-Nr.:;16006613
+Gewässer:;Isar
+Ostwert:;717778;Nordwert:;5372228;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"411,79 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;51,00;55,00;46,00;Rohdaten
+2025-07-02;54,00;58,00;50,00;Rohdaten
+2025-07-03;58,00;62,00;55,00;Rohdaten
+2025-07-04;60,00;63,00;58,00;Rohdaten
+2025-07-05;56,00;60,00;52,00;Rohdaten
+2025-07-06;53,00;55,00;52,00;Rohdaten
+2025-07-07;54,00;57,00;52,00;Rohdaten
+2025-07-08;57,00;63,00;55,00;Rohdaten
+2025-07-09;57,00;62,00;54,00;Rohdaten
+2025-07-10;53,00;56,00;51,00;Rohdaten
+2025-07-11;53,00;55,00;52,00;Rohdaten
+2025-07-12;54,00;57,00;52,00;Rohdaten
+2025-07-13;52,00;55,00;49,00;Rohdaten

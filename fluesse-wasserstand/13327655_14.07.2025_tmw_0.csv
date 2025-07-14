@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Pfaffenhofen
+Messstellen-Nr.:;13327655
+Gewässer:;Gerolsbach
+Ostwert:;684759;Nordwert:;5377780;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"422,99 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;22,00;22,00;21,00;Rohdaten

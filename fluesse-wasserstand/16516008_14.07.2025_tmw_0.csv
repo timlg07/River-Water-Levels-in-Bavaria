@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;"München Tierärztl. Hochschule"
+Messstellen-Nr.:;16516008
+Gewässer:;"Schwabinger Bach"
+Ostwert:;692433;Nordwert:;5336337;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"504,87 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;65,00;68,00;61,00;Rohdaten

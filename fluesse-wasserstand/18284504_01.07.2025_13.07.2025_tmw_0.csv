@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;"Bad Feilnbach"
+Messstellen-Nr.:;18284504
+Gewässer:;Jenbach
+Ostwert:;724942;Nordwert:;5296806;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"485,90 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;38,00;38,00;38,00;Rohdaten
+2025-07-02;38,00;38,00;37,00;Rohdaten
+2025-07-03;38,00;38,00;38,00;Rohdaten
+2025-07-04;38,00;40,00;38,00;Rohdaten
+2025-07-05;38,00;39,00;38,00;Rohdaten
+2025-07-06;38,00;41,00;37,00;Rohdaten
+2025-07-07;42,00;53,00;39,00;Rohdaten
+2025-07-08;57,00;64,00;52,00;Rohdaten
+2025-07-09;49,00;54,00;46,00;Rohdaten
+2025-07-10;44,00;46,00;43,00;Rohdaten
+2025-07-11;48,00;61,00;43,00;Rohdaten
+2025-07-12;48,00;53,00;45,00;Rohdaten
+2025-07-13;44,00;45,00;43,00;Rohdaten

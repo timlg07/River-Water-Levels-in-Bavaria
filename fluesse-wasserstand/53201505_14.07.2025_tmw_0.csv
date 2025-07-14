@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Marktleuthen
+Messstellen-Nr.:;53201505
+Gewässer:;Eger
+Ostwert:;714033;Nordwert:;5557367;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"519,40 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;135,00;136,00;133,00;Rohdaten

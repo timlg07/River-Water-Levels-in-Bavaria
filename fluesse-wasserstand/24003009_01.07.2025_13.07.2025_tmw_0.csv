@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Mainleus
+Messstellen-Nr.:;24003009
+Gewässer:;Main
+Ostwert:;669688;Nordwert:;5552382;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"284,56 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;133,00;135,00;131,00;Rohdaten
+2025-07-02;133,00;135,00;131,00;Rohdaten
+2025-07-03;132,00;134,00;130,00;Rohdaten
+2025-07-04;133,00;135,00;131,00;Rohdaten
+2025-07-05;132,00;134,00;131,00;Rohdaten
+2025-07-06;132,00;133,00;131,00;Rohdaten
+2025-07-07;132,00;136,00;131,00;Rohdaten
+2025-07-08;134,00;139,00;132,00;Rohdaten
+2025-07-09;136,00;139,00;134,00;Rohdaten
+2025-07-10;139,00;145,00;134,00;Rohdaten
+2025-07-11;137,00;145,00;135,00;Rohdaten
+2025-07-12;140,00;145,00;134,00;Rohdaten
+2025-07-13;137,00;139,00;135,00;Rohdaten

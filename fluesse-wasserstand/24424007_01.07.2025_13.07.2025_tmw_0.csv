@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Stockheim
+Messstellen-Nr.:;24424007
+Gewässer:;Sulz
+Ostwert:;588842;Nordwert:;5592103;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"292,24 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;109,00;109,00;109,00;Geprueft
+2025-07-02;109,00;109,00;109,00;Geprueft
+2025-07-03;109,00;109,00;109,00;Geprueft
+2025-07-04;109,00;110,00;109,00;Geprueft
+2025-07-05;109,00;109,00;109,00;Geprueft
+2025-07-06;109,00;109,00;109,00;Geprueft
+2025-07-07;109,00;110,00;108,00;Rohdaten
+2025-07-08;110,00;111,00;109,00;Rohdaten
+2025-07-09;110,00;121,00;109,00;Rohdaten
+2025-07-10;110,00;110,00;109,00;Rohdaten
+2025-07-11;109,00;110,00;108,00;Rohdaten
+2025-07-12;110,00;110,00;109,00;Rohdaten
+2025-07-13;110,00;110,00;109,00;Rohdaten

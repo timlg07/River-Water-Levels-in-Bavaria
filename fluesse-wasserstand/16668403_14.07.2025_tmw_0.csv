@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Tutzing
+Messstellen-Nr.:;16668403
+Gewässer:;Kalkgraben
+Ostwert:;670833;Nordwert:;5309344;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"588,49 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;3,00;3,00;3,00;Rohdaten

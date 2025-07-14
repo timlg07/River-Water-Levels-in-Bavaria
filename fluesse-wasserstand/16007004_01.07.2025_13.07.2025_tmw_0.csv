@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;"Landshut Birket"
+Messstellen-Nr.:;16007004
+Gewässer:;Isar
+Ostwert:;731336;Nordwert:;5379682;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"388,62 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;95,00;99,00;93,00;Rohdaten
+2025-07-02;96,00;105,00;91,00;Rohdaten
+2025-07-03;99,00;110,00;89,00;Rohdaten
+2025-07-04;105,00;115,00;101,00;Rohdaten
+2025-07-05;100,00;107,00;95,00;Rohdaten
+2025-07-06;99,00;107,00;95,00;Rohdaten
+2025-07-07;99,00;103,00;97,00;Rohdaten
+2025-07-08;102,00;111,00;96,00;Rohdaten
+2025-07-09;109,00;110,00;106,00;Rohdaten
+2025-07-10;105,00;109,00;101,00;Rohdaten
+2025-07-11;102,00;106,00;99,00;Rohdaten
+2025-07-12;101,00;103,00;97,00;Rohdaten
+2025-07-13;100,00;103,00;94,00;Rohdaten

@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Heroldingen
+Messstellen-Nr.:;11808006
+Gewässer:;Wörnitz
+Ostwert:;620522;Nordwert:;5407889;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"403,49 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;47,00;53,00;42,00;Rohdaten
+2025-07-02;49,00;53,00;44,00;Rohdaten
+2025-07-03;47,00;57,00;42,00;Rohdaten
+2025-07-04;52,00;56,00;51,00;Rohdaten
+2025-07-05;51,00;52,00;51,00;Rohdaten
+2025-07-06;41,00;50,00;38,00;Rohdaten
+2025-07-07;45,00;54,00;40,00;Rohdaten
+2025-07-08;48,00;53,00;44,00;Rohdaten
+2025-07-09;49,00;56,00;43,00;Rohdaten
+2025-07-10;53,00;56,00;52,00;Rohdaten
+2025-07-11;43,00;51,00;41,00;Rohdaten
+2025-07-12;46,00;53,00;41,00;Rohdaten
+2025-07-13;49,00;53,00;44,00;Rohdaten

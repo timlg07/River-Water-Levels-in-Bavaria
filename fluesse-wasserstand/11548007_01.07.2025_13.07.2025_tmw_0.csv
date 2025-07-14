@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:00"
+Zeitbezug:;MEZ
+Messstellen-Name:;Roth
+Messstellen-Nr.:;11548007
+Gewässer:;Roth
+Ostwert:;585266;Nordwert:;5358018;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"476,14 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;71,00;73,00;71,00;Rohdaten
+2025-07-02;71,00;73,00;69,00;Rohdaten
+2025-07-03;70,00;70,00;69,00;Rohdaten
+2025-07-04;72,00;81,00;69,00;Rohdaten
+2025-07-05;70,00;71,00;68,00;Rohdaten
+2025-07-06;69,00;70,00;68,00;Rohdaten
+2025-07-07;70,00;74,00;68,00;Rohdaten
+2025-07-08;75,00;78,00;73,00;Rohdaten
+2025-07-09;74,00;76,00;73,00;Rohdaten
+2025-07-10;73,00;74,00;73,00;Rohdaten
+2025-07-11;72,00;73,00;70,00;Rohdaten
+2025-07-12;72,00;72,00;69,00;Rohdaten
+2025-07-13;72,00;79,00;69,00;Rohdaten

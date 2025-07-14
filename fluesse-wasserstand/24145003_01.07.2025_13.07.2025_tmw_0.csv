@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Mauthaus
+Messstellen-Nr.:;24145003
+Gewässer:;"Tschirner Ködel"
+Ostwert:;676642;Nordwert:;5581937;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"453,67 m NN (Alt_System)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;105,00;105,00;104,00;Rohdaten
+2025-07-02;104,00;105,00;103,00;Rohdaten
+2025-07-03;105,00;105,00;104,00;Rohdaten
+2025-07-04;105,00;106,00;104,00;Rohdaten
+2025-07-05;105,00;105,00;104,00;Rohdaten
+2025-07-06;104,00;105,00;103,00;Rohdaten
+2025-07-07;105,00;106,00;104,00;Rohdaten
+2025-07-08;106,00;107,00;105,00;Rohdaten
+2025-07-09;106,00;106,00;105,00;Rohdaten
+2025-07-10;105,00;106,00;105,00;Rohdaten
+2025-07-11;106,00;106,00;105,00;Rohdaten
+2025-07-12;106,00;106,00;105,00;Rohdaten
+2025-07-13;106,00;107,00;106,00;Rohdaten

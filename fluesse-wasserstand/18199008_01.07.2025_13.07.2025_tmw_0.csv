@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Stephanskirchen
+Messstellen-Nr.:;18199008
+Gewässer:;Sims
+Ostwert:;738422;Nordwert:;5304559;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"467,23 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;20,00;21,00;19,00;Rohdaten
+2025-07-02;19,00;20,00;18,00;Rohdaten
+2025-07-03;18,00;19,00;17,00;Rohdaten
+2025-07-04;18,00;19,00;17,00;Rohdaten
+2025-07-05;18,00;19,00;17,00;Rohdaten
+2025-07-06;18,00;19,00;15,00;Rohdaten
+2025-07-07;18,00;20,00;16,00;Rohdaten
+2025-07-08;22,00;24,00;20,00;Rohdaten
+2025-07-09;22,00;23,00;21,00;Rohdaten
+2025-07-10;21,00;22,00;20,00;Rohdaten
+2025-07-11;21,00;22,00;20,00;Rohdaten
+2025-07-12;21,00;22,00;20,00;Rohdaten
+2025-07-13;21,00;21,00;20,00;Rohdaten

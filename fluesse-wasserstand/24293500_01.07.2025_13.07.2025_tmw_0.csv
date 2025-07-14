@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Schönbrunn
+Messstellen-Nr.:;24293500
+Gewässer:;"Rauhe Ebrach"
+Ostwert:;621497;Nordwert:;5523907;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"269,33 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;127,00;131,00;125,00;Rohdaten
+2025-07-02;128,00;131,00;124,00;Rohdaten
+2025-07-03;127,00;138,00;124,00;Rohdaten
+2025-07-04;128,00;133,00;125,00;Rohdaten
+2025-07-05;126,00;129,00;124,00;Rohdaten
+2025-07-06;127,00;129,00;125,00;Rohdaten
+2025-07-07;127,00;133,00;125,00;Rohdaten
+2025-07-08;130,00;133,00;126,00;Rohdaten
+2025-07-09;129,00;136,00;125,00;Rohdaten
+2025-07-10;128,00;133,00;125,00;Rohdaten
+2025-07-11;127,00;132,00;124,00;Rohdaten
+2025-07-12;127,00;133,00;125,00;Rohdaten
+2025-07-13;126,00;129,00;125,00;Rohdaten

@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Mettendorf
+Messstellen-Nr.:;13465002
+Gewässer:;Schwarzach
+Ostwert:;672904;Nordwert:;5433471;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"379,70 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;15,00;16,00;15,00;Rohdaten
+2025-07-02;19,00;23,00;15,00;Rohdaten
+2025-07-03;16,00;17,00;15,00;Rohdaten
+2025-07-04;16,00;16,00;16,00;Rohdaten
+2025-07-05;16,00;16,00;15,00;Rohdaten
+2025-07-06;16,00;16,00;15,00;Rohdaten
+2025-07-07;17,00;18,00;15,00;Rohdaten
+2025-07-08;18,00;18,00;17,00;Rohdaten
+2025-07-09;17,00;18,00;17,00;Rohdaten
+2025-07-10;18,00;18,00;17,00;Rohdaten
+2025-07-11;17,00;17,00;17,00;Rohdaten
+2025-07-12;17,00;17,00;17,00;Rohdaten
+2025-07-13;17,00;17,00;16,00;Rohdaten

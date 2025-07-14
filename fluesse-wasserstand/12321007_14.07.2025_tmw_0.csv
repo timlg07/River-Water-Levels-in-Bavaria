@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Trauchgau
+Messstellen-Nr.:;12321007
+Gewässer:;Halblech
+Ostwert:;637176;Nordwert:;5274608;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"866,29 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;50,00;50,00;50,00;Rohdaten

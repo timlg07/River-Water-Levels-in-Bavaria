@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Offingen
+Messstellen-Nr.:;11609000
+Gewässer:;Mindel
+Ostwert:;602006;Nordwert:;5371193;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"430,33 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;189,00;190,00;187,00;Rohdaten
+2025-07-02;188,00;190,00;184,00;Rohdaten
+2025-07-03;186,00;192,00;172,00;Rohdaten
+2025-07-04;191,00;198,00;185,00;Rohdaten
+2025-07-05;190,00;194,00;187,00;Rohdaten
+2025-07-06;187,00;189,00;185,00;Rohdaten
+2025-07-07;194,00;215,00;183,00;Rohdaten
+2025-07-08;197,00;207,00;192,00;Rohdaten
+2025-07-09;196,00;200,00;193,00;Rohdaten
+2025-07-10;191,00;194,00;189,00;Rohdaten
+2025-07-11;190,00;191,00;188,00;Rohdaten
+2025-07-12;188,00;189,00;185,00;Rohdaten
+2025-07-13;186,00;188,00;184,00;Rohdaten

@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Hammermühle
+Messstellen-Nr.:;15315000
+Gewässer:;Otterbach
+Ostwert:;737689;Nordwert:;5436844;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"334,30 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;74,00;75,00;74,00;Rohdaten

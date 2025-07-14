@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;"Garmisch o. d. Partnachmündung"
+Messstellen-Nr.:;16401006
+Gewässer:;Loisach
+Ostwert:;655437;Nordwert:;5260946;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"711,68 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;78,00;78,00;77,00;Rohdaten
+2025-07-02;78,00;84,00;77,00;Rohdaten
+2025-07-03;91,00;143,00;77,00;Rohdaten
+2025-07-04;91,00;97,00;86,00;Rohdaten
+2025-07-05;83,00;86,00;82,00;Rohdaten
+2025-07-06;84,00;89,00;81,00;Rohdaten
+2025-07-07;92,00;107,00;86,00;Rohdaten
+2025-07-08;119,00;141,00;104,00;Rohdaten
+2025-07-09;108,00;117,00;102,00;Rohdaten
+2025-07-10;99,00;102,00;97,00;Rohdaten
+2025-07-11;96,00;97,00;95,00;Rohdaten
+2025-07-12;94,00;96,00;92,00;Rohdaten
+2025-07-13;92,00;94,00;91,00;Rohdaten

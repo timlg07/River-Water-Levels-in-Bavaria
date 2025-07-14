@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:02"
+Zeitbezug:;MEZ
+Messstellen-Name:;"Bad Tölz B472"
+Messstellen-Nr.:;16003207
+Gewässer:;Isar
+Ostwert:;691574;Nordwert:;5292140;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"641,51 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;164,00;165,00;164,00;Rohdaten
+2025-07-02;164,00;165,00;164,00;Rohdaten
+2025-07-03;164,00;165,00;164,00;Rohdaten
+2025-07-04;164,00;165,00;164,00;Rohdaten
+2025-07-05;164,00;165,00;164,00;Rohdaten
+2025-07-06;164,00;165,00;164,00;Rohdaten
+2025-07-07;165,00;166,00;165,00;Rohdaten
+2025-07-08;177,00;189,00;167,00;Rohdaten
+2025-07-09;168,00;176,00;165,00;Rohdaten
+2025-07-10;164,00;165,00;163,00;Rohdaten
+2025-07-11;164,00;165,00;163,00;Rohdaten
+2025-07-12;165,00;165,00;164,00;Rohdaten
+2025-07-13;165,00;165,00;164,00;Rohdaten

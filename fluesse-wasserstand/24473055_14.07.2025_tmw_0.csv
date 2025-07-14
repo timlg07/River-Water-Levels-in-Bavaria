@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Gräfendorf
+Messstellen-Nr.:;24473055
+Gewässer:;Schondra
+Ostwert:;552063;Nordwert:;5553494;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"164,88 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;234,00;235,00;232,00;Rohdaten

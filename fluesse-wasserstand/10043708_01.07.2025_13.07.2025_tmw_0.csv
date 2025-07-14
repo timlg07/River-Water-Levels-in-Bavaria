@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Neuburg
+Messstellen-Nr.:;10043708
+Gewässer:;Donau
+Ostwert:;660133;Nordwert:;5400742;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"375,44 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;163,00;168,00;158,00;Rohdaten
+2025-07-02;163,00;168,00;150,00;Rohdaten
+2025-07-03;163,00;165,00;161,00;Rohdaten
+2025-07-04;164,00;170,00;160,00;Rohdaten
+2025-07-05;168,00;171,00;166,00;Rohdaten
+2025-07-06;164,00;169,00;162,00;Rohdaten
+2025-07-07;165,00;167,00;164,00;Rohdaten
+2025-07-08;175,00;201,00;165,00;Rohdaten
+2025-07-09;220,00;236,00;202,00;Rohdaten
+2025-07-10;201,00;210,00;183,00;Rohdaten
+2025-07-11;185,00;188,00;182,00;Rohdaten
+2025-07-12;180,00;182,00;175,00;Rohdaten
+2025-07-13;171,00;175,00;164,00;Rohdaten

@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Weichering
+Messstellen-Nr.:;13242507
+Gewässer:;"Donaumoos Ach"
+Ostwert:;670148;Nordwert:;5397641;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"372,89 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;45,00;46,00;45,00;Rohdaten

@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Dietldorf
+Messstellen-Nr.:;14608003
+Gewässer:;Vils
+Ostwert:;714399;Nordwert:;5453876;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"343,40 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;78,00;82,00;75,00;Rohdaten
+2025-07-02;78,00;81,00;73,00;Rohdaten
+2025-07-03;77,00;83,00;73,00;Rohdaten
+2025-07-04;77,00;83,00;72,00;Rohdaten
+2025-07-05;77,00;82,00;72,00;Rohdaten
+2025-07-06;77,00;82,00;73,00;Rohdaten
+2025-07-07;77,00;81,00;72,00;Rohdaten
+2025-07-08;81,00;88,00;70,00;Rohdaten
+2025-07-09;80,00;88,00;65,00;Rohdaten
+2025-07-10;80,00;89,00;72,00;Rohdaten
+2025-07-11;80,00;84,00;76,00;Rohdaten
+2025-07-12;82,00;88,00;78,00;Rohdaten
+2025-07-13;79,00;82,00;75,00;Rohdaten

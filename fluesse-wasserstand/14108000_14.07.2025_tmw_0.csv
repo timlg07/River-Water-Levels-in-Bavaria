@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;"Liebenstein Werksabfluss"
+Messstellen-Nr.:;14108000
+Gewässer:;"Tirschenreuther Waldnaab"
+Ostwert:;739452;Nordwert:;5523454;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"511,20 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;35,00;35,00;35,00;Rohdaten

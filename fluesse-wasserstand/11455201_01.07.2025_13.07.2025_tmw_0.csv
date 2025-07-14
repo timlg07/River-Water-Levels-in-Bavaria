@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:00"
+Zeitbezug:;MEZ
+Messstellen-Name:;Durach
+Messstellen-Nr.:;11455201
+Gewässer:;Durach
+Ostwert:;600748;Nordwert:;5283611;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"709,93 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;10,00;10,00;9,00;Rohdaten
+2025-07-02;10,00;10,00;8,00;Rohdaten
+2025-07-03;10,00;16,00;9,00;Rohdaten
+2025-07-04;10,00;12,00;10,00;Rohdaten
+2025-07-05;10,00;10,00;10,00;Rohdaten
+2025-07-06;10,00;10,00;10,00;Rohdaten
+2025-07-07;10,00;11,00;10,00;Rohdaten
+2025-07-08;14,00;21,00;10,00;Rohdaten
+2025-07-09;13,00;16,00;11,00;Rohdaten
+2025-07-10;9,00;12,00;3,00;Rohdaten
+2025-07-11;0,00;3,00;-2,00;Rohdaten
+2025-07-12;-2,00;-2,00;-2,00;Rohdaten
+2025-07-13;3,00;9,00;-2,00;Rohdaten

@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:00"
+Zeitbezug:;MEZ
+Messstellen-Name:;Schöllang
+Messstellen-Nr.:;11419004
+Gewässer:;Eybach
+Ostwert:;597483;Nordwert:;5257327;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"836,37 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;7,00;10,00;6,00;Rohdaten
+2025-07-02;7,00;8,00;6,00;Rohdaten
+2025-07-03;7,00;8,00;6,00;Rohdaten
+2025-07-04;9,00;16,00;7,00;Rohdaten
+2025-07-05;7,00;11,00;6,00;Rohdaten
+2025-07-06;6,00;8,00;6,00;Rohdaten
+2025-07-07;8,00;14,00;7,00;Rohdaten
+2025-07-08;29,00;43,00;11,00;Rohdaten
+2025-07-09;26,00;34,00;21,00;Rohdaten
+2025-07-10;18,00;21,00;15,00;Rohdaten
+2025-07-11;15,00;16,00;14,00;Rohdaten
+2025-07-12;13,00;14,00;12,00;Rohdaten
+2025-07-13;12,00;13,00;11,00;Rohdaten

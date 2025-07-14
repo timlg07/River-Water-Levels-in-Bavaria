@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Lohmannmühle
+Messstellen-Nr.:;15216009
+Gewässer:;"Kleiner Regen"
+Ostwert:;809629;Nordwert:;5437141;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"559,92 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;24,00;25,00;23,00;Rohdaten

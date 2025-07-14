@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Mittelsinn
+Messstellen-Nr.:;24482003
+Gewässer:;Sinn
+Ostwert:;544003;Nordwert:;5561126;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"193,08 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;202,00;204,00;201,00;Rohdaten
+2025-07-02;201,00;201,00;201,00;Rohdaten
+2025-07-03;201,00;202,00;201,00;Rohdaten
+2025-07-04;201,00;206,00;201,00;Rohdaten
+2025-07-05;201,00;201,00;200,00;Rohdaten
+2025-07-06;200,00;201,00;200,00;Rohdaten
+2025-07-07;202,00;207,00;201,00;Rohdaten
+2025-07-08;209,00;213,00;204,00;Rohdaten
+2025-07-09;204,00;205,00;203,00;Rohdaten
+2025-07-10;202,00;204,00;202,00;Rohdaten
+2025-07-11;202,00;202,00;201,00;Rohdaten
+2025-07-12;202,00;202,00;201,00;Rohdaten
+2025-07-13;202,00;206,00;201,00;Rohdaten

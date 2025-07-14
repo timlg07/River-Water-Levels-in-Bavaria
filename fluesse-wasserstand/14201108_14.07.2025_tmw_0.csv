@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;"Unterbruck Flutmulde"
+Messstellen-Nr.:;14201108
+Gewässer:;Haidenaab
+Ostwert:;707949;Nordwert:;5522971;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"435,50 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;47,00;69,00;46,00;Rohdaten

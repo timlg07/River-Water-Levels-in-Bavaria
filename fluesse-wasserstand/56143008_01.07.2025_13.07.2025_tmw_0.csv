@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Kautendorf
+Messstellen-Nr.:;56143008
+Gewässer:;"Südliche Regnitz"
+Ostwert:;712336;Nordwert:;5574655;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"487,03 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;129,00;130,00;129,00;Rohdaten
+2025-07-02;128,00;130,00;125,00;Rohdaten
+2025-07-03;128,00;129,00;127,00;Rohdaten
+2025-07-04;128,00;130,00;126,00;Rohdaten
+2025-07-05;129,00;130,00;128,00;Rohdaten
+2025-07-06;128,00;129,00;126,00;Rohdaten
+2025-07-07;128,00;131,00;127,00;Rohdaten
+2025-07-08;132,00;132,00;131,00;Rohdaten
+2025-07-09;131,00;132,00;130,00;Rohdaten
+2025-07-10;130,00;131,00;129,00;Rohdaten
+2025-07-11;129,00;131,00;129,00;Rohdaten
+2025-07-12;130,00;130,00;129,00;Rohdaten
+2025-07-13;132,00;133,00;131,00;Rohdaten

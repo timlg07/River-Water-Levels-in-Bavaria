@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Donauwörth
+Messstellen-Nr.:;10039802
+Gewässer:;Donau
+Ostwert:;632529;Nordwert:;5396881;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"394,78 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;29,00;38,00;18,00;Rohdaten

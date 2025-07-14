@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:02"
+Zeitbezug:;MEZ
+Messstellen-Name:;Unterthingau
+Messstellen-Nr.:;12433102
+Gewässer:;Kirnach
+Ostwert:;612994;Nordwert:;5292398;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"765,79 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;16,00;17,00;14,00;Rohdaten
+2025-07-02;15,00;17,00;14,00;Rohdaten
+2025-07-03;16,00;22,00;14,00;Rohdaten
+2025-07-04;17,00;31,00;15,00;Rohdaten
+2025-07-05;16,00;17,00;15,00;Rohdaten
+2025-07-06;16,00;17,00;15,00;Rohdaten
+2025-07-07;16,00;18,00;16,00;Rohdaten
+2025-07-08;18,00;28,00;15,00;Rohdaten
+2025-07-09;24,00;29,00;21,00;Rohdaten
+2025-07-10;19,00;22,00;17,00;Rohdaten
+2025-07-11;16,00;18,00;15,00;Rohdaten
+2025-07-12;16,00;17,00;15,00;Rohdaten
+2025-07-13;16,00;17,00;15,00;Rohdaten

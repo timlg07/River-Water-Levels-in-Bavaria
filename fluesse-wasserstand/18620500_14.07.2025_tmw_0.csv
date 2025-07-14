@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Berchtesgaden-Klärwerk
+Messstellen-Nr.:;18620500
+Gewässer:;"Berchtesgadener Ache"
+Ostwert:;802823;Nordwert:;5284811;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"515,56 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;66,00;70,00;63,00;Rohdaten

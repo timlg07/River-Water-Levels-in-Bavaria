@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;"Rachel Diensthütte"
+Messstellen-Nr.:;17418004
+Gewässer:;Markungsgraben
+Ostwert:;824004;Nordwert:;5431988;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"887,85 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;35,00;35,00;34,00;Rohdaten

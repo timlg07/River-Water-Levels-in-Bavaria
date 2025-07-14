@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Schmidmühlen
+Messstellen-Nr.:;14606008
+Gewässer:;Vils
+Ostwert:;712838;Nordwert:;5461074;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"351,14 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;58,00;63,00;55,00;Rohdaten
+2025-07-02;57,00;60,00;53,00;Rohdaten
+2025-07-03;56,00;62,00;52,00;Rohdaten
+2025-07-04;56,00;64,00;52,00;Rohdaten
+2025-07-05;56,00;63,00;51,00;Rohdaten
+2025-07-06;56,00;63,00;53,00;Rohdaten
+2025-07-07;56,00;59,00;48,00;Rohdaten
+2025-07-08;61,00;69,00;50,00;Rohdaten
+2025-07-09;59,00;67,00;42,00;Rohdaten
+2025-07-10;60,00;69,00;47,00;Rohdaten
+2025-07-11;60,00;64,00;57,00;Rohdaten
+2025-07-12;63,00;67,00;60,00;Rohdaten
+2025-07-13;59,00;61,00;58,00;Rohdaten

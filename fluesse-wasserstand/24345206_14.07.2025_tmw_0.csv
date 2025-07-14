@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Reupelsdorf
+Messstellen-Nr.:;24345206
+Gewässer:;Schwarzach
+Ostwert:;592984;Nordwert:;5518978;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"205,90 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;148,00;148,00;148,00;Rohdaten

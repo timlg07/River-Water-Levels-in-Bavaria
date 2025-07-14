@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Schlimpfhof
+Messstellen-Nr.:;24461003
+Gewässer:;Lauter
+Ostwert:;568977;Nordwert:;5563529;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"293,06 m NN (Alt_System)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;103,00;104,00;102,00;Geprueft
+2025-07-02;103,00;103,00;102,00;Geprueft
+2025-07-03;103,00;104,00;102,00;Geprueft
+2025-07-04;104,00;104,00;102,00;Geprueft
+2025-07-05;103,00;104,00;103,00;Geprueft
+2025-07-06;103,00;104,00;103,00;Geprueft
+2025-07-07;103,00;104,00;103,00;Rohdaten
+2025-07-08;105,00;109,00;103,00;Rohdaten
+2025-07-09;106,00;110,00;103,00;Rohdaten
+2025-07-10;103,00;103,00;103,00;Rohdaten
+2025-07-11;103,00;103,00;103,00;Rohdaten
+2025-07-12;103,00;103,00;103,00;Rohdaten
+2025-07-13;103,00;104,00;103,00;Rohdaten

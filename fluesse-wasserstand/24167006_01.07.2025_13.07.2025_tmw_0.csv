@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Heinersdorf
+Messstellen-Nr.:;24167006
+Gewässer:;Rodach
+Ostwert:;631531;Nordwert:;5559983;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"259,73 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;115,00;118,00;113,00;Rohdaten
+2025-07-02;115,00;115,00;114,00;Rohdaten
+2025-07-03;116,00;118,00;115,00;Rohdaten
+2025-07-04;117,00;120,00;115,00;Rohdaten
+2025-07-05;116,00;119,00;114,00;Rohdaten
+2025-07-06;116,00;118,00;114,00;Rohdaten
+2025-07-07;116,00;119,00;114,00;Rohdaten
+2025-07-08;119,00;122,00;115,00;Rohdaten
+2025-07-09;119,00;129,00;115,00;Rohdaten
+2025-07-10;117,00;120,00;115,00;Rohdaten
+2025-07-11;117,00;119,00;115,00;Rohdaten
+2025-07-12;117,00;119,00;115,00;Rohdaten
+2025-07-13;117,00;127,00;111,00;Rohdaten

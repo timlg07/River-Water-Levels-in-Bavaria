@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:02"
+Zeitbezug:;MEZ
+Messstellen-Name:;"Au b. Küps"
+Messstellen-Nr.:;24142855
+Gewässer:;Zweinzen
+Ostwert:;664003;Nordwert:;5563183;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"292,71 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;103,00;105,00;101,00;Rohdaten
+2025-07-02;102,00;102,00;102,00;Rohdaten
+2025-07-03;102,00;102,00;102,00;Rohdaten
+2025-07-04;102,00;102,00;102,00;Rohdaten
+2025-07-05;102,00;102,00;102,00;Rohdaten
+2025-07-06;102,00;102,00;102,00;Rohdaten
+2025-07-07;102,00;102,00;102,00;Rohdaten
+2025-07-08;102,00;102,00;102,00;Rohdaten
+2025-07-09;102,00;103,00;102,00;Rohdaten
+2025-07-10;102,00;102,00;102,00;Rohdaten
+2025-07-11;102,00;102,00;101,00;Rohdaten
+2025-07-12;102,00;102,00;102,00;Rohdaten
+2025-07-13;102,00;102,00;102,00;Rohdaten

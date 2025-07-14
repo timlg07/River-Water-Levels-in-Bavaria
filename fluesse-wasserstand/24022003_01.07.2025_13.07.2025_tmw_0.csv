@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;"Schweinfurt Neuer Hafen"
+Messstellen-Nr.:;24022003
+Gewässer:;Main
+Ostwert:;587433;Nordwert:;5542809;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"201,12 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;207,00;213,00;195,00;Rohdaten
+2025-07-02;207,00;212,00;202,00;Rohdaten
+2025-07-03;208,00;213,00;197,00;Rohdaten
+2025-07-04;205,00;214,00;197,00;Rohdaten
+2025-07-05;202,00;209,00;195,00;Rohdaten
+2025-07-06;200,00;205,00;197,00;Rohdaten
+2025-07-07;204,00;213,00;194,00;Rohdaten
+2025-07-08;204,00;210,00;199,00;Rohdaten
+2025-07-09;203,00;210,00;194,00;Rohdaten
+2025-07-10;206,00;213,00;198,00;Rohdaten
+2025-07-11;203,00;209,00;196,00;Rohdaten
+2025-07-12;205,00;211,00;193,00;Rohdaten
+2025-07-13;208,00;212,00;198,00;Rohdaten

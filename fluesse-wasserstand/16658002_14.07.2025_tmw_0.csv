@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Bergkirchen
+Messstellen-Nr.:;16658002
+Gewässer:;Maisach
+Ostwert:;675536;Nordwert:;5347000;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"488,13 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;45,00;47,00;43,00;Rohdaten

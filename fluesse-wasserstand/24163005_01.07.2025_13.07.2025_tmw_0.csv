@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Schenkenau
+Messstellen-Nr.:;24163005
+Gewässer:;Itz
+Ostwert:;633743;Nordwert:;5554693;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"251,83 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;139,00;144,00;128,00;Rohdaten
+2025-07-02;140,00;144,00;136,00;Rohdaten
+2025-07-03;139,00;141,00;137,00;Rohdaten
+2025-07-04;141,00;142,00;138,00;Rohdaten
+2025-07-05;140,00;141,00;138,00;Rohdaten
+2025-07-06;136,00;138,00;134,00;Rohdaten
+2025-07-07;144,00;164,00;136,00;Rohdaten
+2025-07-08;143,00;146,00;138,00;Rohdaten
+2025-07-09;142,00;144,00;139,00;Rohdaten
+2025-07-10;140,00;142,00;137,00;Rohdaten
+2025-07-11;140,00;143,00;137,00;Rohdaten
+2025-07-12;138,00;142,00;134,00;Rohdaten
+2025-07-13;142,00;147,00;138,00;Rohdaten

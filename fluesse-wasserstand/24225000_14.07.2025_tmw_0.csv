@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;"Nürnberg Lederersteg"
+Messstellen-Nr.:;24225000
+Gewässer:;Pegnitz
+Ostwert:;648751;Nordwert:;5480152;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"288,80 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;169,00;176,00;166,00;Rohdaten

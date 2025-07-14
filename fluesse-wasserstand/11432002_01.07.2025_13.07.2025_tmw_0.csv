@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:00"
+Zeitbezug:;MEZ
+Messstellen-Name:;Gunzesried
+Messstellen-Nr.:;11432002
+Gewässer:;"Gunzesrieder Ach"
+Ostwert:;592590;Nordwert:;5263905;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"873,86 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;35,00;47,00;26,00;Rohdaten
+2025-07-02;32,00;35,00;32,00;Rohdaten
+2025-07-03;32,00;34,00;32,00;Rohdaten
+2025-07-04;34,00;42,00;25,00;Rohdaten
+2025-07-05;32,00;36,00;32,00;Rohdaten
+2025-07-06;32,00;32,00;31,00;Rohdaten
+2025-07-07;35,00;52,00;32,00;Rohdaten
+2025-07-08;82,00;131,00;49,00;Rohdaten
+2025-07-09;63,00;75,00;53,00;Rohdaten
+2025-07-10;49,00;53,00;45,00;Rohdaten
+2025-07-11;43,00;45,00;41,00;Rohdaten
+2025-07-12;40,00;41,00;38,00;Rohdaten
+2025-07-13;38,00;39,00;37,00;Rohdaten

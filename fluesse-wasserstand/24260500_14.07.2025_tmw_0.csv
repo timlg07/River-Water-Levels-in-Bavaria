@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Illesheim
+Messstellen-Nr.:;24260500
+Gewässer:;Aisch
+Ostwert:;600808;Nordwert:;5482287;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"308,63 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;107,00;108,00;106,00;Rohdaten

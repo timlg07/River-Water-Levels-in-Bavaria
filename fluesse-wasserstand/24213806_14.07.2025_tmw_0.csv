@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Seemannsmühle
+Messstellen-Nr.:;24213806
+Gewässer:;"Schwäbische Rezat"
+Ostwert:;646211;Nordwert:;5442790;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"362,65 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;138,00;140,00;136,00;Rohdaten

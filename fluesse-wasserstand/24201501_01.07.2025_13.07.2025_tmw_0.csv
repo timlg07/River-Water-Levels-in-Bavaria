@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Hüttendorf
+Messstellen-Nr.:;24201501
+Gewässer:;Regnitz
+Ostwert:;642771;Nordwert:;5490035;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"273,72 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;185,00;190,00;180,00;Rohdaten
+2025-07-02;185,00;188,00;176,00;Rohdaten
+2025-07-03;184,00;185,00;182,00;Rohdaten
+2025-07-04;184,00;186,00;182,00;Rohdaten
+2025-07-05;182,00;186,00;180,00;Rohdaten
+2025-07-06;183,00;186,00;181,00;Rohdaten
+2025-07-07;184,00;188,00;180,00;Rohdaten
+2025-07-08;187,00;190,00;186,00;Rohdaten
+2025-07-09;188,00;191,00;183,00;Rohdaten
+2025-07-10;189,00;191,00;187,00;Rohdaten
+2025-07-11;186,00;189,00;183,00;Rohdaten
+2025-07-12;187,00;189,00;186,00;Rohdaten
+2025-07-13;188,00;189,00;187,00;Rohdaten

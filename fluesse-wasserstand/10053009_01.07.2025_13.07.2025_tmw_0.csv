@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:00"
+Zeitbezug:;MEZ
+Messstellen-Name:;Kelheim
+Messstellen-Nr.:;10053009
+Gewässer:;Donau
+Ostwert:;709869;Nordwert:;5422125;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"337,05 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;211,00;214,00;205,00;Rohdaten
+2025-07-02;204,00;205,00;204,00;Rohdaten
+2025-07-03;212,00;216,00;205,00;Rohdaten
+2025-07-04;208,00;215,00;204,00;Rohdaten
+2025-07-05;220,00;222,00;215,00;Rohdaten
+2025-07-06;212,00;217,00;207,00;Rohdaten
+2025-07-07;209,00;210,00;208,00;Rohdaten
+2025-07-08;219,00;244,00;210,00;Rohdaten
+2025-07-09;288,00;310,00;245,00;Rohdaten
+2025-07-10;278,00;288,00;260,00;Rohdaten
+2025-07-11;251,00;260,00;245,00;Rohdaten
+2025-07-12;244,00;245,00;240,00;Rohdaten
+2025-07-13;230,00;239,00;215,00;Rohdaten

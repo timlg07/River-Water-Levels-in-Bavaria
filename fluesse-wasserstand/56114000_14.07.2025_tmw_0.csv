@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;"Förmitz Speicherabfluss"
+Messstellen-Nr.:;56114000
+Gewässer:;Förmitz
+Ostwert:;707314;Nordwert:;5565050;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"498,28 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;130,00;130,00;129,00;Rohdaten

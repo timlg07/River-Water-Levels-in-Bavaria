@@ -1,0 +1,20 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:00"
+Zeitbezug:;MEZ
+Messstellen-Name:;"Neu Ulm, Bad Held"
+Messstellen-Nr.:;10026301
+Gewässer:;Donau
+Ostwert:;573054;Nordwert:;5360044;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"464,86 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;116,00;119,00;112,00;Rohdaten
+2025-07-02;119,00;126,00;114,00;Rohdaten
+2025-07-03;120,00;124,00;116,00;Rohdaten
+2025-07-04;122,00;125,00;118,00;Rohdaten
+2025-07-05;121,00;123,00;117,00;Rohdaten
+2025-07-06;118,00;122,00;115,00;Rohdaten
+2025-07-07;113,00;118,00;108,00;Rohdaten
+2025-07-08;143,00;214,00;118,00;Rohdaten
+2025-07-09;203,00;224,00;187,00;Rohdaten

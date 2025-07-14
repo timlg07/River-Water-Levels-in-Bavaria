@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Salz
+Messstellen-Nr.:;24403007
+Gewässer:;"Fränkische Saale"
+Ostwert:;584949;Nordwert:;5573807;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"221,64 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;158,00;159,00;158,00;Rohdaten

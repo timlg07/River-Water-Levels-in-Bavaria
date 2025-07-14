@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:02"
+Zeitbezug:;MEZ
+Messstellen-Name:;Gufflham
+Messstellen-Nr.:;18409508
+Gewässer:;Alzkanal
+Ostwert:;773809;Nordwert:;5340106;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"415,00 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;55,00;84,00;40,00;Rohdaten
+2025-07-02;51,00;69,00;43,00;Rohdaten
+2025-07-03;47,00;53,00;39,00;Rohdaten
+2025-07-04;73,00;107,00;43,00;Rohdaten
+2025-07-05;51,00;66,00;35,00;Rohdaten
+2025-07-06;46,00;58,00;38,00;Rohdaten
+2025-07-07;54,00;70,00;40,00;Rohdaten
+2025-07-08;133,00;238,00;45,00;Rohdaten
+2025-07-09;144,00;197,00;116,00;Rohdaten
+2025-07-10;116,00;124,00;113,00;Rohdaten
+2025-07-11;111,00;116,00;108,00;Rohdaten
+2025-07-12;110,00;114,00;105,00;Rohdaten
+2025-07-13;105,00;108,00;104,00;Rohdaten

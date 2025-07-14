@@ -1,0 +1,45 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"01.07.2025 00:02"
+Zeitbezug:;MEZ
+Messstellen-Name:;Westerheim-Süd
+Messstellen-Nr.:;11587006
+Gewässer:;"Westliche Günz"
+Ostwert:;596081;Nordwert:;5316175;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"612,26 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-01-01;49,00;50,00;48,00;Rohdaten
+2025-01-02;52,00;72,00;48,00;Rohdaten
+2025-01-03;60,00;72,00;55,00;Rohdaten
+2025-01-04;54,00;55,00;52,00;Rohdaten
+2025-01-05;94,00;145,00;53,00;Rohdaten
+2025-01-06;75,00;99,00;65,00;Rohdaten
+2025-01-07;67,00;73,00;63,00;Rohdaten
+2025-01-08;78,00;102,00;63,00;Rohdaten
+2025-01-09;77,00;90,00;71,00;Rohdaten
+2025-01-10;72,00;90,00;63,00;Rohdaten
+2025-01-11;60,00;64,00;57,00;Rohdaten
+2025-01-12;55,00;57,00;54,00;Rohdaten
+2025-01-13;53,00;54,00;51,00;Rohdaten
+2025-01-14;51,00;52,00;51,00;Rohdaten
+2025-01-15;51,00;52,00;50,00;Rohdaten
+2025-01-16;50,00;51,00;50,00;Rohdaten
+2025-01-17;50,00;51,00;50,00;Rohdaten
+2025-01-18;50,00;52,00;49,00;Rohdaten
+2025-01-19;50,00;51,00;49,00;Rohdaten
+2025-01-20;50,00;50,00;49,00;Rohdaten
+2025-01-21;49,00;50,00;48,00;Rohdaten
+2025-01-22;49,00;51,00;49,00;Rohdaten
+2025-01-23;52,00;55,00;49,00;Rohdaten
+2025-01-24;50,00;52,00;49,00;Rohdaten
+2025-01-25;50,00;52,00;49,00;Rohdaten
+2025-01-26;50,00;51,00;49,00;Rohdaten
+2025-01-27;52,00;63,00;49,00;Rohdaten
+2025-01-28;99,00;142,00;63,00;Rohdaten
+2025-01-29;71,00;83,00;64,00;Rohdaten
+2025-01-30;60,00;64,00;57,00;Rohdaten
+2025-01-31;58,00;59,00;56,00;Rohdaten
+2025-02-01;56,00;57,00;54,00;Rohdaten
+2025-02-02;53,00;55,00;52,00;Rohdaten
+2025-02-03;52,00;53,00;51,00;Rohdaten

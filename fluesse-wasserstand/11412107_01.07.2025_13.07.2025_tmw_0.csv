@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:00"
+Zeitbezug:;MEZ
+Messstellen-Name:;Oberstdorf
+Messstellen-Nr.:;11412107
+Gewässer:;Stillach
+Ostwert:;595897;Nordwert:;5252939;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"782,48 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;40,00;54,00;37,00;Rohdaten
+2025-07-02;37,00;41,00;36,00;Rohdaten
+2025-07-03;37,00;41,00;35,00;Rohdaten
+2025-07-04;39,00;47,00;36,00;Rohdaten
+2025-07-05;36,00;37,00;35,00;Rohdaten
+2025-07-06;36,00;39,00;35,00;Rohdaten
+2025-07-07;43,00;54,00;37,00;Rohdaten
+2025-07-08;73,00;89,00;53,00;Rohdaten
+2025-07-09;69,00;74,00;64,00;Rohdaten
+2025-07-10;59,00;64,00;56,00;Rohdaten
+2025-07-11;53,00;56,00;51,00;Rohdaten
+2025-07-12;49,00;52,00;47,00;Rohdaten
+2025-07-13;47,00;50,00;44,00;Rohdaten

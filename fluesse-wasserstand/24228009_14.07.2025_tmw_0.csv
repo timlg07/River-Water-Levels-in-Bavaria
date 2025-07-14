@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;"Schnaittach Markt"
+Messstellen-Nr.:;24228009
+Gewässer:;Schnaittach
+Ostwert:;669448;Nordwert:;5492150;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"344,46 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;129,00;129,00;128,00;Rohdaten

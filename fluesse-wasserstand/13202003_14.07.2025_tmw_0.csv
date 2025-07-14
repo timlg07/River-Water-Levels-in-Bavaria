@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Dasing
+Messstellen-Nr.:;13202003
+Gewässer:;Paar
+Ostwert:;651846;Nordwert:;5360979;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"464,26 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;45,00;51,00;42,00;Rohdaten

@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:02"
+Zeitbezug:;MEZ
+Messstellen-Name:;Geschwend
+Messstellen-Nr.:;24148500
+Gewässer:;Kremnitz
+Ostwert:;668031;Nordwert:;5577477;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"389,98 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;107,00;107,00;106,00;Rohdaten
+2025-07-02;106,00;106,00;106,00;Rohdaten
+2025-07-03;106,00;106,00;106,00;Rohdaten
+2025-07-04;106,00;106,00;106,00;Rohdaten
+2025-07-05;106,00;106,00;106,00;Rohdaten
+2025-07-06;106,00;106,00;105,00;Rohdaten
+2025-07-07;106,00;108,00;105,00;Rohdaten
+2025-07-08;107,00;108,00;107,00;Rohdaten
+2025-07-09;107,00;107,00;106,00;Rohdaten
+2025-07-10;106,00;107,00;106,00;Rohdaten
+2025-07-11;106,00;108,00;106,00;Rohdaten
+2025-07-12;107,00;107,00;107,00;Rohdaten
+2025-07-13;107,00;108,00;107,00;Rohdaten

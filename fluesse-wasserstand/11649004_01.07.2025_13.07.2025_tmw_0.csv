@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Zaisertshofen
+Messstellen-Nr.:;11649004
+Gewässer:;Flossach
+Ostwert:;612359;Nordwert:;5332185;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"553,99 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;30,00;32,00;29,00;Rohdaten
+2025-07-02;30,00;31,00;29,00;Rohdaten
+2025-07-03;30,00;32,00;28,00;Rohdaten
+2025-07-04;32,00;36,00;30,00;Rohdaten
+2025-07-05;31,00;33,00;29,00;Rohdaten
+2025-07-06;30,00;35,00;29,00;Rohdaten
+2025-07-07;30,00;33,00;29,00;Rohdaten
+2025-07-08;31,00;33,00;30,00;Rohdaten
+2025-07-09;31,00;34,00;30,00;Rohdaten
+2025-07-10;31,00;32,00;30,00;Rohdaten
+2025-07-11;30,00;33,00;29,00;Rohdaten
+2025-07-12;30,00;31,00;29,00;Rohdaten
+2025-07-13;30,00;41,00;29,00;Rohdaten

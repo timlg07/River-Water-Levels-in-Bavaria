@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Vilshofen
+Messstellen-Nr.:;10089006
+Gewässer:;Donau
+Ostwert:;808101;Nordwert:;5395584;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"297,04 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;296,00;299,00;292,00;Rohdaten
+2025-07-02;295,00;299,00;290,00;Rohdaten
+2025-07-03;294,00;297,00;289,00;Rohdaten
+2025-07-04;297,00;301,00;294,00;Rohdaten
+2025-07-05;297,00;301,00;293,00;Rohdaten
+2025-07-06;296,00;300,00;295,00;Rohdaten
+2025-07-07;297,00;299,00;294,00;Rohdaten
+2025-07-08;294,00;296,00;291,00;Rohdaten
+2025-07-09;299,00;308,00;294,00;Rohdaten
+2025-07-10;321,00;327,00;308,00;Rohdaten
+2025-07-11;315,00;324,00;307,00;Rohdaten
+2025-07-12;306,00;310,00;302,00;Rohdaten
+2025-07-13;303,00;307,00;300,00;Rohdaten

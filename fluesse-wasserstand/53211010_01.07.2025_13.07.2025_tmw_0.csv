@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:02"
+Zeitbezug:;MEZ
+Messstellen-Name:;Zigeunermühle
+Messstellen-Nr.:;53211010
+Gewässer:;Lehstenbach
+Ostwert:;705930;Nordwert:;5557120;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"692,90 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;126,00;127,00;123,00;Rohdaten
+2025-07-02;126,00;126,00;126,00;Rohdaten
+2025-07-03;126,00;126,00;126,00;Rohdaten
+2025-07-04;126,00;127,00;126,00;Rohdaten
+2025-07-05;126,00;127,00;126,00;Rohdaten
+2025-07-06;126,00;126,00;126,00;Rohdaten
+2025-07-07;126,00;126,00;126,00;Rohdaten
+2025-07-08;128,00;129,00;126,00;Rohdaten
+2025-07-09;127,00;128,00;127,00;Rohdaten
+2025-07-10;127,00;127,00;126,00;Rohdaten
+2025-07-11;128,00;133,00;126,00;Rohdaten
+2025-07-12;128,00;130,00;128,00;Rohdaten
+2025-07-13;127,00;128,00;127,00;Rohdaten

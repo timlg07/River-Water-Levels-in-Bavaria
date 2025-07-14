@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:02"
+Zeitbezug:;MEZ
+Messstellen-Name:;Hohenberg
+Messstellen-Nr.:;53202508
+Gewässer:;Eger
+Ostwert:;729786;Nordwert:;5554875;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"445,10 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;130,00;131,00;130,00;Rohdaten
+2025-07-02;129,00;130,00;129,00;Rohdaten
+2025-07-03;128,00;129,00;128,00;Rohdaten
+2025-07-04;128,00;128,00;127,00;Rohdaten
+2025-07-05;128,00;128,00;128,00;Rohdaten
+2025-07-06;128,00;128,00;128,00;Rohdaten
+2025-07-07;135,00;160,00;128,00;Rohdaten
+2025-07-08;143,00;162,00;131,00;Rohdaten
+2025-07-09;132,00;140,00;125,00;Rohdaten
+2025-07-10;125,00;148,00;122,00;Rohdaten
+2025-07-11;130,00;136,00;127,00;Rohdaten
+2025-07-12;139,00;177,00;125,00;Rohdaten
+2025-07-13;139,00;154,00;130,00;Rohdaten

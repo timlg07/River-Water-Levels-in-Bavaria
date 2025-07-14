@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Gschwend
+Messstellen-Nr.:;11443009
+Gewässer:;Rottach
+Ostwert:;606058;Nordwert:;5278225;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"850,47 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;12,00;14,00;11,00;Rohdaten

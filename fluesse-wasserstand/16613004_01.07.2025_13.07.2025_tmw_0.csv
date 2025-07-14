@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Weilheim
+Messstellen-Nr.:;16613004
+Gewässer:;Ammer
+Ostwert:;659731;Nordwert:;5301515;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"550,40 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;31,00;31,00;30,00;Rohdaten
+2025-07-02;30,00;31,00;30,00;Rohdaten
+2025-07-03;31,00;33,00;30,00;Rohdaten
+2025-07-04;42,00;57,00;33,00;Rohdaten
+2025-07-05;33,00;35,00;32,00;Rohdaten
+2025-07-06;31,00;32,00;31,00;Rohdaten
+2025-07-07;34,00;36,00;32,00;Rohdaten
+2025-07-08;52,00;92,00;33,00;Rohdaten
+2025-07-09;54,00;80,00;42,00;Rohdaten
+2025-07-10;38,00;42,00;36,00;Rohdaten
+2025-07-11;35,00;36,00;35,00;Rohdaten
+2025-07-12;36,00;38,00;34,00;Rohdaten
+2025-07-13;33,00;34,00;33,00;Rohdaten

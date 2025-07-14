@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Lierheim
+Messstellen-Nr.:;11864007
+Gewässer:;Eger
+Ostwert:;617628;Nordwert:;5407410;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"405,31 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;44,00;44,00;44,00;Rohdaten
+2025-07-02;44,00;44,00;43,00;Rohdaten
+2025-07-03;43,00;44,00;43,00;Rohdaten
+2025-07-04;42,00;43,00;42,00;Rohdaten
+2025-07-05;42,00;42,00;41,00;Rohdaten
+2025-07-06;42,00;42,00;41,00;Rohdaten
+2025-07-07;42,00;43,00;40,00;Rohdaten
+2025-07-08;43,00;44,00;42,00;Rohdaten
+2025-07-09;45,00;46,00;43,00;Rohdaten
+2025-07-10;45,00;46,00;44,00;Rohdaten
+2025-07-11;44,00;45,00;43,00;Rohdaten
+2025-07-12;44,00;49,00;42,00;Rohdaten
+2025-07-13;41,00;48,00;38,00;Rohdaten

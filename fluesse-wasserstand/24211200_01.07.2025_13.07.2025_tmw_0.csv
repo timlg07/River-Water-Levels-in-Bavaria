@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Neumühle
+Messstellen-Nr.:;24211200
+Gewässer:;Rednitz
+Ostwert:;644362;Nordwert:;5477838;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"287,47 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;177,00;181,00;173,00;Rohdaten
+2025-07-02;177,00;179,00;171,00;Rohdaten
+2025-07-03;177,00;180,00;176,00;Rohdaten
+2025-07-04;176,00;178,00;173,00;Rohdaten
+2025-07-05;175,00;182,00;173,00;Rohdaten
+2025-07-06;175,00;175,00;174,00;Rohdaten
+2025-07-07;176,00;179,00;173,00;Rohdaten
+2025-07-08;179,00;183,00;177,00;Rohdaten
+2025-07-09;180,00;183,00;179,00;Rohdaten
+2025-07-10;180,00;185,00;176,00;Rohdaten
+2025-07-11;178,00;180,00;176,00;Rohdaten
+2025-07-12;178,00;182,00;177,00;Rohdaten
+2025-07-13;180,00;181,00;179,00;Rohdaten

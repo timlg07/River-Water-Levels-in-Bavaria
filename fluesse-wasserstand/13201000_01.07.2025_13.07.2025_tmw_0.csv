@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Mering
+Messstellen-Nr.:;13201000
+Gewässer:;Paar
+Ostwert:;647369;Nordwert:;5348580;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"504,85 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;34,00;36,00;33,00;Rohdaten
+2025-07-02;34,00;35,00;33,00;Rohdaten
+2025-07-03;33,00;35,00;33,00;Rohdaten
+2025-07-04;34,00;34,00;33,00;Rohdaten
+2025-07-05;34,00;35,00;33,00;Rohdaten
+2025-07-06;33,00;34,00;32,00;Rohdaten
+2025-07-07;33,00;35,00;33,00;Rohdaten
+2025-07-08;34,00;34,00;33,00;Rohdaten
+2025-07-09;33,00;35,00;33,00;Rohdaten
+2025-07-10;33,00;36,00;33,00;Rohdaten
+2025-07-11;33,00;35,00;32,00;Rohdaten
+2025-07-12;33,00;35,00;33,00;Rohdaten
+2025-07-13;33,00;40,00;33,00;Rohdaten

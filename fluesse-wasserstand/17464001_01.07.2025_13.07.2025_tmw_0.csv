@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Fürsteneck
+Messstellen-Nr.:;17464001
+Gewässer:;"Wolfsteiner Ohe"
+Ostwert:;828602;Nordwert:;5405816;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"348,65 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;41,00;43,00;39,00;Rohdaten
+2025-07-02;40,00;45,00;39,00;Rohdaten
+2025-07-03;40,00;45,00;36,00;Rohdaten
+2025-07-04;44,00;55,00;40,00;Rohdaten
+2025-07-05;41,00;46,00;39,00;Rohdaten
+2025-07-06;39,00;41,00;37,00;Rohdaten
+2025-07-07;42,00;47,00;40,00;Rohdaten
+2025-07-08;55,00;67,00;46,00;Rohdaten
+2025-07-09;44,00;50,00;40,00;Rohdaten
+2025-07-10;44,00;47,00;41,00;Rohdaten
+2025-07-11;46,00;61,00;41,00;Rohdaten
+2025-07-12;44,00;48,00;41,00;Rohdaten
+2025-07-13;41,00;42,00;40,00;Rohdaten

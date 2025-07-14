@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Lohberg
+Messstellen-Nr.:;15221009
+Gewässer:;"Weißer Regen"
+Ostwert:;798152;Nordwert:;5454593;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"575,72 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;19,00;19,00;19,00;Rohdaten

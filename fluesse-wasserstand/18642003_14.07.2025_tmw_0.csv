@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Unterjettenberg
+Messstellen-Nr.:;18642003
+Gewässer:;Saalach
+Ostwert:;786902;Nordwert:;5287947;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"494,40 m ü. NN"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;35,00;38,00;32,00;Rohdaten

@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Plattling
+Messstellen-Nr.:;16008506
+Gewässer:;Isar
+Ostwert:;785327;Nordwert:;5409266;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"316,26 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;133,00;135,00;131,00;Rohdaten
+2025-07-02;139,00;144,00;133,00;Rohdaten
+2025-07-03;147,00;165,00;111,00;Rohdaten
+2025-07-04;151,00;157,00;146,00;Rohdaten
+2025-07-05;157,00;161,00;155,00;Rohdaten
+2025-07-06;147,00;156,00;136,00;Rohdaten
+2025-07-07;139,00;141,00;137,00;Rohdaten
+2025-07-08;149,00;163,00;138,00;Rohdaten
+2025-07-09;166,00;170,00;163,00;Rohdaten
+2025-07-10;163,00;169,00;149,00;Rohdaten
+2025-07-11;152,00;154,00;148,00;Rohdaten
+2025-07-12;147,00;150,00;144,00;Rohdaten
+2025-07-13;144,00;147,00;140,00;Rohdaten

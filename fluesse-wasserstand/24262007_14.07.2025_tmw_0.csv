@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Rappoldshofen
+Messstellen-Nr.:;24262007
+Gewässer:;Aisch
+Ostwert:;620765;Nordwert:;5497870;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"276,18 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;217,00;218,00;215,00;Rohdaten

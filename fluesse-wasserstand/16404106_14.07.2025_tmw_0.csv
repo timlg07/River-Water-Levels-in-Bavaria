@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;"Eschenlohe Brücke"
+Messstellen-Nr.:;16404106
+Gewässer:;Loisach
+Ostwert:;664396;Nordwert:;5273882;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"634,45 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;131,00;132,00;131,00;Rohdaten

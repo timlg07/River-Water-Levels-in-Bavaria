@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Bleyerbrücke
+Messstellen-Nr.:;18182005
+Gewässer:;Kieferbach
+Ostwert:;737206;Nordwert:;5278213;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"509,01 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;101,00;103,00;100,00;Rohdaten
+2025-07-02;104,00;120,00;101,00;Rohdaten
+2025-07-03;110,00;113,00;107,00;Rohdaten
+2025-07-04;109,00;112,00;106,00;Rohdaten
+2025-07-05;105,00;106,00;103,00;Rohdaten
+2025-07-06;104,00;106,00;104,00;Rohdaten
+2025-07-07;114,00;133,00;106,00;Rohdaten
+2025-07-08;138,00;146,00;130,00;Rohdaten
+2025-07-09;123,00;130,00;118,00;Rohdaten
+2025-07-10;116,00;118,00;113,00;Rohdaten
+2025-07-11;113,00;113,00;112,00;Rohdaten
+2025-07-12;113,00;114,00;111,00;Rohdaten
+2025-07-13;112,00;116,00;110,00;Rohdaten

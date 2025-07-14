@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Prien
+Messstellen-Nr.:;18463004
+Gewässer:;Prien
+Ostwert:;749905;Nordwert:;5305628;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"527,93 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;84,00;85,00;84,00;Rohdaten
+2025-07-02;83,00;85,00;80,00;Rohdaten
+2025-07-03;84,00;85,00;83,00;Rohdaten
+2025-07-04;85,00;85,00;84,00;Rohdaten
+2025-07-05;83,00;85,00;83,00;Rohdaten
+2025-07-06;85,00;85,00;84,00;Rohdaten
+2025-07-07;85,00;87,00;81,00;Rohdaten
+2025-07-08;122,00;161,00;85,00;Rohdaten
+2025-07-09;108,00;132,00;96,00;Rohdaten
+2025-07-10;88,00;101,00;84,00;Rohdaten
+2025-07-11;84,00;85,00;84,00;Rohdaten
+2025-07-12;84,00;84,00;83,00;Rohdaten
+2025-07-13;84,00;84,00;84,00;Rohdaten

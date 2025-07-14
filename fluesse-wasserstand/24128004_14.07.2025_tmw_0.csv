@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Untersteinach
+Messstellen-Nr.:;24128004
+Gewässer:;"Warme Steinach"
+Ostwert:;692418;Nordwert:;5538696;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"389,93 m NN (Alt_System)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;121,00;122,00;120,00;Rohdaten

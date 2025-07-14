@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Sylvenstein
+Messstellen-Nr.:;16002500
+Gewässer:;Isar
+Ostwert:;691534;Nordwert:;5274023;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"719,95 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;248,00;249,00;248,00;Rohdaten
+2025-07-02;248,00;248,00;248,00;Rohdaten
+2025-07-03;248,00;249,00;248,00;Rohdaten
+2025-07-04;248,00;250,00;248,00;Rohdaten
+2025-07-05;248,00;248,00;248,00;Rohdaten
+2025-07-06;248,00;248,00;248,00;Rohdaten
+2025-07-07;248,00;249,00;248,00;Rohdaten
+2025-07-08;246,00;249,00;244,00;Rohdaten
+2025-07-09;244,00;245,00;243,00;Rohdaten
+2025-07-10;245,00;245,00;245,00;Rohdaten
+2025-07-11;247,00;248,00;245,00;Rohdaten
+2025-07-12;248,00;248,00;248,00;Rohdaten
+2025-07-13;248,00;248,00;248,00;Rohdaten

@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Pettstadt
+Messstellen-Nr.:;24208806
+Gewässer:;Regnitz
+Ostwert:;640159;Nordwert:;5521855;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"237,03 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;131,00;144,00;125,00;Rohdaten
+2025-07-02;133,00;141,00;115,00;Rohdaten
+2025-07-03;134,00;142,00;124,00;Rohdaten
+2025-07-04;132,00;142,00;123,00;Rohdaten
+2025-07-05;129,00;139,00;119,00;Rohdaten
+2025-07-06;131,00;138,00;125,00;Rohdaten
+2025-07-07;134,00;140,00;127,00;Rohdaten
+2025-07-08;137,00;141,00;131,00;Rohdaten
+2025-07-09;135,00;145,00;126,00;Rohdaten
+2025-07-10;140,00;150,00;126,00;Rohdaten
+2025-07-11;135,00;146,00;129,00;Rohdaten
+2025-07-12;138,00;150,00;127,00;Rohdaten
+2025-07-13;136,00;147,00;124,00;Rohdaten

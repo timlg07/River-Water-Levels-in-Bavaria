@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Kollbach
+Messstellen-Nr.:;17242000
+Gewässer:;Kollbach
+Ostwert:;775465;Nordwert:;5381588;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"397,40 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;11,00;12,00;11,00;Rohdaten

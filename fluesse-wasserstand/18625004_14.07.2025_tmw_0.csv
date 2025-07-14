@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Schwöbbrücke
+Messstellen-Nr.:;18625004
+Gewässer:;"Königsseer Ache"
+Ostwert:;800340;Nordwert:;5281405;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"549,95 m ü. NN"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;62,00;74,00;59,00;Rohdaten

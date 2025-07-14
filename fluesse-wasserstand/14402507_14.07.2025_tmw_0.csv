@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;"Hocha Perlseeabfluss"
+Messstellen-Nr.:;14402507
+Gewässer:;Schwarzach
+Ostwert:;768219;Nordwert:;5477314;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"478,96 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;33,00;33,00;33,00;Rohdaten

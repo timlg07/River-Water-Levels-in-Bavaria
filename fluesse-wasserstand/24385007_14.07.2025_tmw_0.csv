@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Sachsenheim
+Messstellen-Nr.:;24385007
+Gewässer:;Wern
+Ostwert:;553667;Nordwert:;5541931;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"157,07 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;132,00;133,00;131,00;Rohdaten

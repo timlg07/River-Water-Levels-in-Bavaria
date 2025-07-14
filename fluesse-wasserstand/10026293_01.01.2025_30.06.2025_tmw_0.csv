@@ -1,0 +1,18 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"11.07.2025 00:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Neu-Ulm
+Messstellen-Nr.:;10026293
+Gewässer:;Donau
+Ostwert:;573040;Nordwert:;5360018;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"464,82 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-06-24;126,00;142,00;122,00;Rohdaten
+2025-06-25;123,00;125,00;120,00;Rohdaten
+2025-06-26;122,00;123,00;120,00;Rohdaten
+2025-06-27;128,00;135,00;120,00;Rohdaten
+2025-06-28;125,00;131,00;122,00;Rohdaten
+2025-06-29;122,00;125,00;120,00;Rohdaten
+2025-06-30;120,00;122,00;119,00;Rohdaten

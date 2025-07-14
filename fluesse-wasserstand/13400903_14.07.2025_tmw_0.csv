@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Binzwangen
+Messstellen-Nr.:;13400903
+Gewässer:;Altmühl
+Ostwert:;599674;Nordwert:;5470907;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"431,40 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;22,00;25,00;19,00;Rohdaten

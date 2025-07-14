@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Münchshofen
+Messstellen-Nr.:;14006000
+Gewässer:;Naab
+Ostwert:;724507;Nordwert:;5458047;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"343,66 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;59,00;63,00;57,00;Rohdaten

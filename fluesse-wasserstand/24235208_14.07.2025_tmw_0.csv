@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Frauenkreuz
+Messstellen-Nr.:;24235208
+Gewässer:;Gründlach
+Ostwert:;651231;Nordwert:;5487410;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"313,16 m NN (DHHN12)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;110,00;112,00;110,00;Rohdaten

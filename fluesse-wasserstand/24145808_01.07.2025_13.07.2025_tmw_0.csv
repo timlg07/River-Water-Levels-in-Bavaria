@@ -1,0 +1,24 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 00:01"
+Zeitbezug:;MEZ
+Messstellen-Name:;Wallenfels
+Messstellen-Nr.:;24145808
+Gewässer:;"Wilde Rodach"
+Ostwert:;675422;Nordwert:;5571664;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"358,13 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-01;100,00;101,00;100,00;Rohdaten
+2025-07-02;100,00;100,00;99,00;Rohdaten
+2025-07-03;99,00;100,00;99,00;Rohdaten
+2025-07-04;99,00;100,00;99,00;Rohdaten
+2025-07-05;98,00;100,00;98,00;Rohdaten
+2025-07-06;98,00;98,00;98,00;Rohdaten
+2025-07-07;100,00;104,00;98,00;Rohdaten
+2025-07-08;103,00;103,00;102,00;Rohdaten
+2025-07-09;102,00;103,00;101,00;Rohdaten
+2025-07-10;102,00;103,00;101,00;Rohdaten
+2025-07-11;102,00;104,00;101,00;Rohdaten
+2025-07-12;102,00;102,00;101,00;Rohdaten
+2025-07-13;103,00;103,00;101,00;Rohdaten

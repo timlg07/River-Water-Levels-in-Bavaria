@@ -1,0 +1,12 @@
+﻿Quelle:;"Bayerisches Landesamt für Umwelt, www.gkd.bayern.de"
+Datenbankabfrage:;"14.07.2025 17:06"
+Zeitbezug:;MEZ
+Messstellen-Name:;Erlachleiten
+Messstellen-Nr.:;19145208
+Gewässer:;Erlau
+Ostwert:;837754;Nordwert:;5390608;"ETRS89 / UTM Zone 32N"
+Pegelnullpunktshöhe:;"298,14 m NHN (DHHN2016)"
+
+"Tageswerte Wasserstand [cm]"
+Datum;Mittelwert;Maximum;Minimum;Prüfstatus
+2025-07-14;55,00;56,00;54,00;Rohdaten

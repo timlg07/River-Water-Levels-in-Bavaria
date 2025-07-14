@@ -163,6 +163,93 @@ class RiverFilter extends Transform {
         return inside;
     }
 
+    // Calculate distance between two coordinates in degrees (approximate)
+    // For rough distance calculations in Bavaria region (~49°N), 1 degree ≈ 111km
+    // So 20km ≈ 0.18 degrees
+    distanceBetweenPoints(coord1, coord2) {
+        const [x1, y1] = coord1;
+        const [x2, y2] = coord2;
+        return Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
+    }
+
+    // Find minimum distance from a point to a polygon edge
+    distanceToPolygon(point, polygon) {
+        const [x, y] = point;
+        let minDistance = Infinity;
+        
+        for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
+            const [x1, y1] = polygon[j];
+            const [x2, y2] = polygon[i];
+            
+            // Calculate distance from point to line segment
+            const A = x - x1;
+            const B = y - y1;
+            const C = x2 - x1;
+            const D = y2 - y1;
+            
+            const dot = A * C + B * D;
+            const lenSq = C * C + D * D;
+            
+            let param = -1;
+            if (lenSq !== 0) {
+                param = dot / lenSq;
+            }
+            
+            let xx, yy;
+            if (param < 0) {
+                xx = x1;
+                yy = y1;
+            } else if (param > 1) {
+                xx = x2;
+                yy = y2;
+            } else {
+                xx = x1 + param * C;
+                yy = y1 + param * D;
+            }
+            
+            const dx = x - xx;
+            const dy = y - yy;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+            
+            minDistance = Math.min(minDistance, distance);
+        }
+        
+        return minDistance;
+    }
+
+    // Check if a point is inside or close to a polygon (within ~20km)
+    pointInOrCloseToPolygon(point, polygon) {
+        // First check if point is inside
+        if (this.pointInPolygon(point, polygon)) {
+            return true;
+        }
+        
+        // Then check if point is close to the border
+        // 20km ≈ 0.18 degrees at Bavaria's latitude (~49°N)
+        const maxDistanceDegrees = 0.18;
+        const distance = this.distanceToPolygon(point, polygon);
+        
+        return distance <= maxDistanceDegrees;
+    }
+
+    // Check if a coordinate is within any of Bavaria's polygons or close to them
+    isPointInOrCloseToBavaria(coord) {
+        for (const feature of this.bavariaFeatures) {
+            if (feature.geometry.type === 'Polygon') {
+                if (this.pointInOrCloseToPolygon(coord, feature.geometry.coordinates[0])) {
+                    return true;
+                }
+            } else if (feature.geometry.type === 'MultiPolygon') {
+                for (const polygon of feature.geometry.coordinates) {
+                    if (this.pointInOrCloseToPolygon(coord, polygon[0])) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
     // Check if a coordinate is within any of Bavaria's polygons
     isPointInBavaria(coord) {
         for (const feature of this.bavariaFeatures) {
@@ -181,7 +268,7 @@ class RiverFilter extends Transform {
         return false;
     }
 
-    // Check if a river intersects with Bavaria
+    // Check if a river intersects with Bavaria or is close to it
     isRiverInBavaria(riverFeature) {
         if (!riverFeature?.geometry?.coordinates) {
             return false;
@@ -191,7 +278,7 @@ class RiverFilter extends Transform {
             if (riverFeature.geometry.type === "LineString") {
                 return riverFeature.geometry.coordinates.some(coord => {
                     if (Array.isArray(coord) && coord.length >= 2) {
-                        return this.isPointInBavaria(coord);
+                        return this.isPointInOrCloseToBavaria(coord);
                     }
                     return false;
                 });
@@ -200,7 +287,7 @@ class RiverFilter extends Transform {
                     if (Array.isArray(lineString)) {
                         return lineString.some(coord => {
                             if (Array.isArray(coord) && coord.length >= 2) {
-                                return this.isPointInBavaria(coord);
+                                return this.isPointInOrCloseToBavaria(coord);
                             }
                             return false;
                         });

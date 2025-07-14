@@ -71,9 +71,27 @@
         }
         
         .river:hover {
-            stroke-width: 1;
-            opacity: 0.8;
+            stroke-width: 2;
+            opacity: 1;
             stroke: #0d47a1;
+        }
+        
+        .river.unnamed {
+            stroke: #d32f2f;
+            stroke-width: 2;
+            opacity: 0.8;
+        }
+        
+        .river.unnamed:hover {
+            stroke: #b71c1c;
+            stroke-width: 3;
+            opacity: 1;
+        }
+        
+        .river.edited {
+            stroke: #4caf50;
+            stroke-width: 2;
+            opacity: 0.9;
         }
         
         .tooltip {
@@ -129,6 +147,101 @@
             font-size: 12px;
             margin-bottom: 10px;
         }
+        
+        .naming-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .naming-dialog {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            max-width: 400px;
+            width: 90%;
+        }
+        
+        .naming-dialog h3 {
+            margin-top: 0;
+            color: #333;
+        }
+        
+        .naming-dialog input {
+            width: 100%;
+            padding: 8px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .naming-dialog .buttons {
+            text-align: right;
+            margin-top: 15px;
+        }
+        
+        .naming-dialog button {
+            background: #4a90e2;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            margin-left: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .naming-dialog button:hover {
+            background: #357abd;
+        }
+        
+        .naming-dialog button.cancel {
+            background: #999;
+        }
+        
+        .naming-dialog button.cancel:hover {
+            background: #777;
+        }
+        
+        .export-section {
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            background: #f0f8ff;
+            border-radius: 4px;
+        }
+        
+        .legend {
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 12px;
+        }
+        
+        .legend-item {
+            display: inline-block;
+            margin: 0 10px;
+        }
+        
+        .legend-color {
+            display: inline-block;
+            width: 20px;
+            height: 3px;
+            margin-right: 5px;
+            vertical-align: middle;
+        }
+        
+        .legend-color.named { background: #1976d2; }
+        .legend-color.unnamed { background: #d32f2f; }
+        .legend-color.edited { background: #4caf50; }
     </style>
 </head>
 <body>
@@ -138,6 +251,17 @@
         <div class="instructions">
             🔍 Use mouse wheel to zoom • Drag to pan • Click cities to zoom in • Hover over rivers and cities for info
         </div>
+        <div class="legend">
+            <div class="legend-item">
+                <span class="legend-color named"></span>Named Rivers
+            </div>
+            <div class="legend-item">
+                <span class="legend-color unnamed"></span>Unnamed Rivers (click to name)
+            </div>
+            <div class="legend-item">
+                <span class="legend-color edited"></span>Manually Named Rivers
+            </div>
+        </div>
         <div class="controls">
             <button class="control-button" onclick="resetView()">Reset View</button>
             <button class="control-button" onclick="zoomIn()">Zoom In</button>
@@ -146,7 +270,28 @@
         <div class="map-container">
             <svg id="map"></svg>
         </div>
+        <div class="export-section">
+            <h3>Export Named Rivers</h3>
+            <p>After naming rivers, you can export the updated dataset:</p>
+            <button class="control-button" onclick="exportRivers()">Export Rivers GeoJSON</button>
+            <div style="margin-top: 10px;">
+                <span id="river-stats">Loading river statistics...</span>
+            </div>
+        </div>
         <div class="tooltip" id="tooltip"></div>
+        
+        <!-- Naming Modal -->
+        <div id="naming-modal" class="naming-modal">
+            <div class="naming-dialog">
+                <h3>Name this River</h3>
+                <p>Current name: <span id="current-name">Unknown</span></p>
+                <input type="text" id="river-name-input" placeholder="Enter river name..." />
+                <div class="buttons">
+                    <button class="cancel" onclick="cancelNaming()">Cancel</button>
+                    <button onclick="saveRiverName()">Save Name</button>
+                </div>
+            </div>
+        </div>
     </div>
 
     <script>
@@ -191,6 +336,139 @@
         // Apply zoom behavior to SVG
         svg.call(zoom);
         
+        // ===========================================
+        // RIVER NAMING FUNCTIONALITY
+        // ===========================================
+        
+        let riversData = null;
+        let currentEditingRiver = null;
+        
+        function getRiverName(riverFeature) {
+            return riverFeature.properties.name || 
+                   riverFeature.properties.NAME || 
+                   riverFeature.properties.waterway || 
+                   riverFeature.properties.river_name || // Custom property for manual names
+                   null;
+        }
+        
+        function hasRiverName(riverFeature) {
+            const name = getRiverName(riverFeature);
+            return name && name.toLowerCase() !== 'unknown river' && name.toLowerCase() !== 'unknown';
+        }
+        
+        function updateRiverStats() {
+            if (!riversData) return;
+            
+            const total = riversData.features.length;
+            const named = riversData.features.filter(hasRiverName).length;
+            const unnamed = total - named;
+            const edited = riversData.features.filter(r => r.properties.manually_named).length;
+            
+            document.getElementById('river-stats').innerHTML = 
+                `Total: ${total} rivers | Named: ${named} | Unnamed: ${unnamed} | Manually named: ${edited}`;
+        }
+        
+        function showNamingModal(riverFeature) {
+            currentEditingRiver = riverFeature;
+            const currentName = getRiverName(riverFeature) || 'Unknown';
+            
+            document.getElementById('current-name').textContent = currentName;
+            document.getElementById('river-name-input').value = currentName === 'Unknown' ? '' : currentName;
+            document.getElementById('naming-modal').style.display = 'flex';
+            
+            // Focus input and select text
+            setTimeout(() => {
+                const input = document.getElementById('river-name-input');
+                input.focus();
+                input.select();
+            }, 100);
+        }
+        
+        function cancelNaming() {
+            document.getElementById('naming-modal').style.display = 'none';
+            currentEditingRiver = null;
+        }
+        
+        function saveRiverName() {
+            const newName = document.getElementById('river-name-input').value.trim();
+            
+            if (!newName) {
+                alert('Please enter a name for the river.');
+                return;
+            }
+            
+            if (currentEditingRiver) {
+                // Save the name in a custom property
+                currentEditingRiver.properties.river_name = newName;
+                currentEditingRiver.properties.manually_named = true;
+                currentEditingRiver.properties.edit_timestamp = new Date().toISOString();
+                
+                // Update the visual styling
+                updateRiverStyling();
+                updateRiverStats();
+                
+                console.log(`Named river: ${newName}`);
+            }
+            
+            cancelNaming();
+        }
+        
+        function updateRiverStyling() {
+            mapGroup.selectAll(".river")
+                .attr("class", function(d) {
+                    let classes = "river";
+                    if (!hasRiverName(d)) {
+                        classes += " unnamed";
+                    } else if (d.properties.manually_named) {
+                        classes += " edited";
+                    }
+                    return classes;
+                });
+        }
+        
+        function exportRivers() {
+            if (!riversData) {
+                alert('No river data available to export.');
+                return;
+            }
+            
+            // Create a deep copy of the data for export
+            const exportData = JSON.parse(JSON.stringify(riversData));
+            
+            // Add metadata
+            exportData.metadata = {
+                exported_at: new Date().toISOString(),
+                manually_named_count: exportData.features.filter(r => r.properties.manually_named).length,
+                total_rivers: exportData.features.length,
+                source: 'Bavaria Rivers with Manual Names'
+            };
+            
+            // Create and download the file
+            const dataStr = JSON.stringify(exportData, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(dataBlob);
+            link.download = `bavaria_rivers_named_${new Date().toISOString().split('T')[0]}.geo.json`;
+            link.click();
+            
+            console.log('Rivers data exported successfully');
+        }
+        
+        // Handle keyboard shortcuts
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && document.getElementById('naming-modal').style.display === 'flex') {
+                cancelNaming();
+            }
+            if (event.key === 'Enter' && document.getElementById('naming-modal').style.display === 'flex') {
+                saveRiverName();
+            }
+        });
+        
+        // ===========================================
+        // ORIGINAL FUNCTIONS (UPDATED)
+        // ===========================================
+        
         // Function to show error message
         function showError(message) {
             d3.select("#loading").remove();
@@ -218,22 +496,41 @@
                 }
                 console.log(`Found ${filteredRiversData.features.length} pre-filtered rivers from ${fileName}`);
                 
+                // Store the data globally for editing and export
+                riversData = filteredRiversData;
+                
                 // Add river paths to the map group (before cities so they appear under)
                 mapGroup.selectAll(".river")
                     .data(filteredRiversData.features)
                     .enter()
                     .append("path")
-                    .attr("class", "river")
+                    .attr("class", function(d) {
+                        let classes = "river";
+                        if (!hasRiverName(d)) {
+                            classes += " unnamed";
+                        } else if (d.properties.manually_named) {
+                            classes += " edited";
+                        }
+                        return classes;
+                    })
                     .attr("d", path)
                     .on("mouseover", function(event, d) {
                         tooltip.transition()
                             .duration(200)
                             .style("opacity", .9);
                         
-                        const riverName = d.properties.name || d.properties.NAME || d.properties.waterway || "Unknown River";
-                        const riverType = d.properties.waterway || "River";
+                        const riverName = getRiverName(d) || "Unknown River";
+                        const isUnnamed = !hasRiverName(d);
+                        const isManuallyNamed = d.properties.manually_named;
                         
-                        tooltip.html(`<strong>${riverName}</strong>`)
+                        let tooltipContent = `<strong>${riverName}</strong>`;
+                        if (isUnnamed) {
+                            tooltipContent += '<br/><em style="color: #ffcdd2;">Click to name this river</em>';
+                        } else if (isManuallyNamed) {
+                            tooltipContent += '<br/><em style="color: #c8e6c9;">Manually named</em>';
+                        }
+                        
+                        tooltip.html(tooltipContent)
                             .style("left", (event.pageX + 10) + "px")
                             .style("top", (event.pageY - 28) + "px");
                     })
@@ -241,7 +538,17 @@
                         tooltip.transition()
                             .duration(500)
                             .style("opacity", 0);
+                    })
+                    .on("click", function(event, d) {
+                        // Only allow naming if the river doesn't have a name
+                        if (!hasRiverName(d)) {
+                            event.stopPropagation(); // Prevent zoom behavior
+                            showNamingModal(d);
+                        }
                     });
+                
+                // Update statistics
+                updateRiverStats();
                 
                 console.log("Pre-filtered rivers added to map");
                 
@@ -368,6 +675,10 @@
         window.resetView = resetView;
         window.zoomIn = zoomIn;
         window.zoomOut = zoomOut;
+        window.exportRivers = exportRivers;
+        window.showNamingModal = showNamingModal;
+        window.cancelNaming = cancelNaming;
+        window.saveRiverName = saveRiverName;
         
         // Initialize the map
         initMap();

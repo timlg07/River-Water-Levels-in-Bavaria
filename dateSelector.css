@@ -1,0 +1,249 @@
+/* Date Selector Styles */
+.date-selector-container {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 30px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    overflow: visible;
+}
+
+.controls-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 25px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.control-group label {
+    font-weight: 600;
+    font-size: 14px;
+    color: #24292e;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.control-group select,
+.control-group input[type="date"] {
+    padding: 10px 14px;
+    border: 2px solid #e1e4e8;
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: white;
+    min-width: 150px;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.control-group select:focus,
+.control-group input[type="date"]:focus {
+    outline: none;
+    border-color: #007acc;
+    box-shadow: 0 0 0 3px rgba(0, 122, 204, 0.15), 0 2px 8px rgba(0, 0, 0, 0.15);
+    transform: translateY(-1px);
+}
+
+.control-group select:hover,
+.control-group input[type="date"]:hover {
+    border-color: #b3d9ff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+/* Calendar Grid Styles */
+.calendar-container {
+    margin-top: 20px;
+    background: white;
+    padding: 25px 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    overflow: visible;
+}
+
+.calendar-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #24292e;
+    text-align: center;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(53, 12px);
+    grid-template-rows: repeat(7, 12px);
+    gap: 2px;
+    background-color: #fafbfc;
+    padding: 15px;
+    border-radius: 6px;
+    border: 1px solid #e1e4e8;
+    grid-auto-flow: column;
+}
+
+.calendar-day {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+.calendar-day:hover {
+    border-color: #586069;
+    transform: scale(1.2);
+    z-index: 1;
+    position: relative;
+}
+
+.calendar-day.selected-date {
+    border: 2px solid #007acc;
+    transform: scale(1.1);
+    z-index: 2;
+    position: relative;
+    box-shadow: 0 0 8px rgba(0, 122, 204, 0.3);
+}
+
+/* Water level colors */
+.level-normal {
+    background-color: #2196F3; /* Blue - normal water level */
+}
+
+.level-warning1 {
+    background-color: #FFC107; /* Yellow - reporting level 1 */
+}
+
+.level-warning2 {
+    background-color: #FF9800; /* Orange - reporting level 2 */
+}
+
+.level-critical {
+    background-color: #F44336; /* Red - reporting level 3 */
+}
+
+.level-no-data {
+    background-color: #ebedf0; /* Light gray - no data */
+}
+
+/* Tooltip Styles */
+.tooltip {
+    position: absolute;
+    background-color: rgba(0, 0, 0, 0.9);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    white-space: nowrap;
+}
+
+.tooltip.visible {
+    opacity: 1;
+}
+
+.tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: rgba(0, 0, 0, 0.9) transparent transparent transparent;
+}
+
+/* Legend */
+.legend {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 12px;
+    color: #586069;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 15px;
+    background-color: #f6f8fa;
+    border-radius: 6px;
+}
+
+.legend > span {
+    font-weight: 600;
+    margin-right: 5px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.legend-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+}
+
+/* Month labels */
+.month-labels {
+    display: grid;
+    grid-template-columns: repeat(53, 12px);
+    grid-template-rows: 15px;
+    gap: 2px;
+    margin-bottom: 5px;
+    font-size: 10px;
+    color: #586069;
+}
+
+.month-label {
+    font-size: 10px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+}
+
+/* Weekday labels */
+.weekday-labels {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-right: 8px;
+    font-size: 10px;
+    color: #586069;
+    justify-content: flex-start;
+    height: calc(7 * 12px + 6 * 2px);
+    margin-top: 20px; /* Align with calendar grid which has month labels above it */
+    padding-top: 15px; /* Match the calendar grid padding */
+}
+
+.weekday-labels div {
+    height: 12px;
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+}
+
+.calendar-wrapper {
+    display: flex;
+    align-items: flex-start;
+    margin: 0 auto;
+    width: fit-content;
+    overflow: visible;
+    max-width: 100%;
+}

@@ -230,11 +230,17 @@
                         tooltip.transition()
                             .duration(200)
                             .style("opacity", .9);
+                            
+                        const riverName = (d.properties.name || d.properties.NAME || d.properties.waterway || d.properties.nameText || d.properties.NAM || "Unknown River").toLowerCase()
+                            .replace(/^\w/, c => c.toUpperCase()); // Capitalize first letter
+                        const riverNameMain = riverName.replace(/ von .*|\(.*|;.*| bis .*/, "").trim();
+                        const riverType = d.properties.nameText ? "River" : "Lake";
                         
-                        const riverName = d.properties.name || d.properties.NAME || d.properties.waterway || d.properties.nameText || "Unknown River";
-                        const riverType = d.properties.waterway || "River";
-                        
-                        tooltip.html(`<strong>${riverName}</strong>`)
+                        tooltip.html(`
+                                <strong>${riverNameMain}</strong>
+                                ${riverName !== riverNameMain ? `<br>${riverName}` : ""}
+                                <br><em>${riverType}</em>
+                                `)
                             .style("left", (event.pageX + 10) + "px")
                             .style("top", (event.pageY - 28) + "px");
                     })

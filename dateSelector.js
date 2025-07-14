@@ -70,15 +70,15 @@ class DateSelector {
                         </div>
                         <div class="legend-item">
                             <div class="legend-color level-warning1"></div>
-                            <span>Level 1</span>
+                            <span>Reporting Level 1</span>
                         </div>
                         <div class="legend-item">
                             <div class="legend-color level-warning2"></div>
-                            <span>Level 2</span>
+                            <span>Reporting Level 2</span>
                         </div>
                         <div class="legend-item">
                             <div class="legend-color level-critical"></div>
-                            <span>Critical</span>
+                            <span>Reporting Level 3</span>
                         </div>
                         <div class="legend-item">
                             <div class="legend-color level-no-data"></div>

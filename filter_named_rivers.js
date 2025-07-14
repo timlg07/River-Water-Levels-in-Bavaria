@@ -26,7 +26,7 @@ const OUTPUT_FILE = './eu_hydro_named.geo.json';
 // default parameters for geometry simplification
 let SIMPLIFY = true; // Enable geometry simplification
 let MIN_POINTS = 4; // Minimum points to keep in simplified geometry
-let POINTS_PER_10K = 10; // Points per 10,000 units of Shape_Length
+let POINTS_PER_10K = 5; // Points per 10,000 units of Shape_Length
 
 // Enable grouping of features by name and type
 let ENABLE_GROUPING = true; 
@@ -225,6 +225,7 @@ function filterNamedRivers() {
                     originalPointNumber,
                     targetPointCount,
                     simplifiedPointNumber: getPointCount(simplifiedGeometry),
+                    strahler: feature.properties.STRAHLER,
                 }
             };
             
@@ -234,13 +235,13 @@ function filterNamedRivers() {
         let finalFeatures;
         
         if (ENABLE_GROUPING) {
-            // Group features by name and type, then combine them
+            // Group features by name, type, and strahler if given then combine them
             console.log('🔄 Grouping and combining features by name...');
             
             const featureGroups = new Map();
             
             filteredFeatures.forEach(feature => {
-                const key = `${feature.properties.name}_${feature.properties.featureType}`;
+                const key = `${feature.properties.name}_${feature.properties.featureType}_${feature.properties.strahler || ''}`;
                 
                 if (!featureGroups.has(key)) {
                     featureGroups.set(key, {
@@ -251,7 +252,8 @@ function filterNamedRivers() {
                         segmentCount: 0,
                         originalPointNumber: 0,
                         targetPointCount: 0,
-                        simplifiedPointNumber: 0
+                        simplifiedPointNumber: 0,
+                        strahler: feature.properties.strahler,
                     });
                 }
                 
@@ -276,7 +278,8 @@ function filterNamedRivers() {
                         segmentCount: group.segmentCount,
                         originalPointNumber: group.originalPointNumber,
                         targetPointCount: group.targetPointCount,
-                        simplifiedPointNumber: group.simplifiedPointNumber
+                        simplifiedPointNumber: group.simplifiedPointNumber,
+                        strahler: group.strahler,
                     }
                 };
             });

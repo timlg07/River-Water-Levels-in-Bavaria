@@ -38,10 +38,15 @@ npm run filter
 ### Step 3: Filter Rivers by Name (Recommended)
 Filter out unnamed water features (drainage, etc.) to show only named rivers:
 ```bash
-# Filter to include only named rivers
+# Filter to include only named rivers (keeps segments separate)
 node filter_named_rivers.js
 # or
 npm run filter-named
+
+# Filter and group/combine river segments by name (recommended for performance)
+node filter_named_rivers.js --group
+# or
+npm run filter-grouped
 ```
 
 ### Step 4: Open Your Map
@@ -58,9 +63,11 @@ After filtering completes, open `mapTest.html` in your browser. It will load the
 ### Named Rivers Filtering (`filter_named_rivers.js`):
 - ✅ Loads hydro dataset
 - 🔍 Filters out unnamed water features (drainage, etc.)
-- 💾 Creates `eu_hydro_named.geo.json`
+- ⚡ Applies dynamic geometry simplification (10 points per 1000 length units)
+- � **Optional:** Groups/combines river segments by name (`--group` flag)
+- �💾 Creates `eu_hydro_named.geo.json`
 - 📈 Shows feature reduction and file size savings
-- 🌊 Keeps only actual named rivers
+- 🌊 Keeps only actual named rivers and lakes
 
 ## 🗂️ Output Files
 
@@ -123,6 +130,30 @@ The map visualization includes:
 - `rivers_bavaria_filtered.geo.json` - Optimized rivers for Bavaria (small file)
 
 ## 🔧 Troubleshooting
+
+### ⚡ Grouping Feature
+
+The `filter_named_rivers.js` script supports an optional grouping feature:
+
+**Without grouping** (default):
+- Each river segment remains as a separate feature
+- More detailed, individual river segments
+- Larger file size, more features to render
+
+**With grouping** (`--group` flag):
+- River segments with the same name are combined into single features
+- Cleaner visualization with fewer overlapping segments
+- Smaller file size, better browser performance
+- Combined features include total length and segment count
+
+**Example:**
+```bash
+# Create grouped/combined rivers (recommended)
+npm run filter-grouped
+
+# Or manually:
+node filter_named_rivers.js --group
+```
 
 **"Required file not found" error:**
 - Ensure `bavaria.geo.json` and `more_rivers.geo.json` exist in the project directory

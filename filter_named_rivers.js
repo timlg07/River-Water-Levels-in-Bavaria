@@ -192,59 +192,75 @@ function filterNamedRivers() {
             const simplifiedFeature = {
                 type: feature.type,
                 geometry: simplifyGeometry(feature.geometry, shapeLength),
-                properties: {
+                properties: ENABLE_GROUPING ? {
                     riverNameMain: riverNameMain,
                     featureType: featureType,
                     Shape_Length: shapeLength || 0
+                } : {
+                    // Keep more properties when not grouping for backward compatibility
+                    riverNameMain: riverNameMain,
+                    featureType: featureType,
+                    Shape_Length: shapeLength || 0,
+                    nameText: feature.properties.nameText,
+                    NAM: feature.properties.NAM,
+                    LAKID: feature.properties.LAKID
                 }
             };
             
             return simplifiedFeature;
         });
         
-        // Group features by name and type, then combine them
-        console.log('🔄 Grouping and combining features by name...');
+        let finalFeatures;
         
-        const featureGroups = new Map();
-        
-        filteredFeatures.forEach(feature => {
-            const key = `${feature.properties.riverNameMain}_${feature.properties.featureType}`;
+        if (ENABLE_GROUPING) {
+            // Group features by name and type, then combine them
+            console.log('🔄 Grouping and combining features by name...');
             
-            if (!featureGroups.has(key)) {
-                featureGroups.set(key, {
-                    riverNameMain: feature.properties.riverNameMain,
-                    featureType: feature.properties.featureType,
-                    geometries: [],
-                    totalLength: 0,
-                    segmentCount: 0
-                });
-            }
+            const featureGroups = new Map();
             
-            const group = featureGroups.get(key);
-            group.geometries.push(feature.geometry);
-            group.totalLength += feature.properties.Shape_Length || 0;
-            group.segmentCount += 1;
-        });
-        
-        // Convert groups back to combined features
-        const combinedFeatures = Array.from(featureGroups.values()).map(group => {
-            return {
-                type: "Feature",
-                geometry: combineGeometries(group.geometries),
-                properties: {
-                    riverNameMain: group.riverNameMain,
-                    featureType: group.featureType,
-                    Shape_Length: group.totalLength,
-                    segmentCount: group.segmentCount
+            filteredFeatures.forEach(feature => {
+                const key = `${feature.properties.riverNameMain}_${feature.properties.featureType}`;
+                
+                if (!featureGroups.has(key)) {
+                    featureGroups.set(key, {
+                        riverNameMain: feature.properties.riverNameMain,
+                        featureType: feature.properties.featureType,
+                        geometries: [],
+                        totalLength: 0,
+                        segmentCount: 0
+                    });
                 }
-            };
-        });
+                
+                const group = featureGroups.get(key);
+                group.geometries.push(feature.geometry);
+                group.totalLength += feature.properties.Shape_Length || 0;
+                group.segmentCount += 1;
+            });
+            
+            // Convert groups back to combined features
+            finalFeatures = Array.from(featureGroups.values()).map(group => {
+                return {
+                    type: "Feature",
+                    geometry: combineGeometries(group.geometries),
+                    properties: {
+                        riverNameMain: group.riverNameMain,
+                        featureType: group.featureType,
+                        Shape_Length: group.totalLength,
+                        segmentCount: group.segmentCount
+                    }
+                };
+            });
+            
+            console.log(`   📦 Combined ${filteredFeatures.length} features into ${finalFeatures.length} unique rivers/lakes`);
+        } else {
+            // Use filtered features as-is without grouping
+            finalFeatures = filteredFeatures;
+            console.log('   📄 Keeping features separate (no grouping applied)');
+        }
         
-        console.log(`   📦 Combined ${filteredFeatures.length} features into ${combinedFeatures.length} unique rivers/lakes`);
+        console.log(`🔧 Applied dynamic geometry simplification${ENABLE_GROUPING ? ' and name combination' : ''}`);
         
-        console.log('🔧 Applied dynamic geometry simplification and name combination');
-        
-        // Calculate simplification statistics using combined features
+        // Calculate simplification statistics using final features
         let totalOriginalPoints = 0;
         let totalSimplifiedPoints = 0;
         geoJsonData.features.forEach(feature => {
@@ -257,7 +273,7 @@ function filterNamedRivers() {
             }
         });
         
-        combinedFeatures.forEach(feature => {
+        finalFeatures.forEach(feature => {
             if (feature.geometry && feature.geometry.coordinates) {
                 if (feature.geometry.type === 'LineString') {
                     totalSimplifiedPoints += feature.geometry.coordinates.length;
@@ -272,7 +288,7 @@ function filterNamedRivers() {
         
         console.log(`   📊 Coordinate points: ${totalOriginalPoints} → ${totalSimplifiedPoints} (${pointReduction}% reduction)`);
         
-        const filteredCount = combinedFeatures.length;
+        const filteredCount = finalFeatures.length;
         const removedCount = originalCount - filteredCount;
         const reductionPercent = ((removedCount / originalCount) * 100).toFixed(1);
         
@@ -285,7 +301,7 @@ function filterNamedRivers() {
         // Create output data structure
         const outputData = {
             type: geoJsonData.type,
-            features: combinedFeatures
+            features: finalFeatures
         };
         
         // Preserve any additional properties from the original GeoJSON
@@ -301,12 +317,14 @@ function filterNamedRivers() {
             original_file: INPUT_FILE,
             original_feature_count: originalCount,
             filtered_feature_count: filteredCount,
-            filter_criteria: 'Features with nameText/NAM property, grouped by simplified name',
+            filter_criteria: ENABLE_GROUPING ? 
+                'Features with nameText/NAM property, grouped by simplified name' :
+                'Features with nameText/NAM property only',
             geometry_simplified: true,
             simplification_method: 'Dynamic: 10 points per 1000 Shape_Length units (min 3, max 50)',
             coordinate_reduction_percent: pointReduction,
-            features_combined: true,
-            combination_method: 'Group by riverNameMain and featureType',
+            features_combined: ENABLE_GROUPING,
+            combination_method: ENABLE_GROUPING ? 'Group by riverNameMain and featureType' : 'none',
             properties_cleaned: true,
             processing_script: 'filter_named_rivers.js'
         };
@@ -317,9 +335,9 @@ function filterNamedRivers() {
         const featureLines = [];
         let invalidFeatures = 0;
         
-        for (let i = 0; i < combinedFeatures.length; i++) {
+        for (let i = 0; i < finalFeatures.length; i++) {
             try {
-                const featureJson = JSON.stringify(combinedFeatures[i]);
+                const featureJson = JSON.stringify(finalFeatures[i]);
                 // Validate by parsing it back
                 JSON.parse(featureJson);
                 featureLines.push(featureJson);
@@ -371,7 +389,7 @@ function filterNamedRivers() {
             // Fallback: create minimal valid JSON
             const minimalJson = JSON.stringify({
                 type: outputData.type,
-                features: combinedFeatures.filter(f => {
+                features: finalFeatures.filter(f => {
                     try {
                         JSON.stringify(f);
                         return true;

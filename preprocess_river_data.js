@@ -7,7 +7,7 @@
  * This removes drainage features and other unnamed water features that don't represent
  * actual named rivers.
  * 
- * Usage: node filter_named_rivers.js
+ * Usage: node preprocess_river_data.js
  * 
  * Input file:
  * - eu_hydro.geo.json (or any GeoJSON file with river features)
@@ -21,7 +21,7 @@ const path = require('path');
 
 // Configuration
 const INPUT_FILE = './eu_hydro.geo.json';
-const OUTPUT_FILE = './eu_hydro_named.geo.json';
+let OUTPUT_FILE = './eu_hydro.preprocessed.geo.json';
 
 // default parameters for geometry simplification
 let SIMPLIFY = true; // Enable geometry simplification
@@ -359,7 +359,7 @@ function filterNamedRivers() {
             features_combined: ENABLE_GROUPING,
             combination_method: ENABLE_GROUPING ? 'Group by name and featureType' : 'none',
             properties_cleaned: true,
-            processing_script: 'filter_named_rivers.js'
+            processing_script: 'preprocess_river_data.js'
         };
         
         console.log('\n💾 Writing filtered data (one line per river)...');
@@ -470,7 +470,7 @@ function filterNamedRivers() {
 // Show usage information
 function showUsage() {
     console.log('\n📚 Usage:');
-    console.log('   node filter_named_rivers.js');
+    console.log('   node preprocess_river_data.js');
     console.log('\n📝 This script will:');
     console.log('   1. Read the input GeoJSON file');
     console.log('   2. Filter out features without nameText property');

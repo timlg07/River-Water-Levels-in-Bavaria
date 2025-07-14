@@ -17,7 +17,7 @@
 ### 3. **Further Optimizations** (Optional)
 
 #### A. **More Aggressive Simplification**
-If you want even better performance, modify the simplification in `filter_named_rivers.js`:
+If you want even better performance, modify the simplification in `preprocess_river_data.js`:
 
 ```javascript
 // Keep every 4th or 5th point instead of 3rd

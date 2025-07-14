@@ -15,7 +15,7 @@ Make sure you have these files in your project directory:
 - `cities_bavaria.geo.json` - Bavaria cities
 - `mapTest.html` - Your map visualization
 - `filter_rivers.js` - Geographic river filtering script
-- `filter_named_rivers.js` - Named rivers filtering script
+- `preprocess_river_data.js` - Named rivers filtering script
 - `package.json` - Node.js project configuration
 
 ## 🚀 Setup & Usage
@@ -39,12 +39,12 @@ npm run filter
 Filter out unnamed water features (drainage, etc.) to show only named rivers:
 ```bash
 # Filter to include only named rivers (keeps segments separate)
-node filter_named_rivers.js
+node preprocess_river_data.js
 # or
 npm run filter-named
 
 # Filter and group/combine river segments by name (recommended for performance)
-node filter_named_rivers.js --group
+node preprocess_river_data.js --group
 # or
 npm run filter-grouped
 ```
@@ -60,7 +60,7 @@ After filtering completes, open `mapTest.html` in your browser. It will load the
 - 💾 Creates `more_rivers_bavaria.geo.json`
 - 📈 Shows file size reduction (typically 80-95% smaller)
 
-### Named Rivers Filtering (`filter_named_rivers.js`):
+### Named Rivers Filtering (`preprocess_river_data.js`):
 - ✅ Loads hydro dataset
 - 🔍 Filters out unnamed water features (drainage, etc.)
 - ⚡ Applies dynamic geometry simplification (10 points per 1000 length units)
@@ -133,7 +133,7 @@ The map visualization includes:
 
 ### ⚡ Grouping Feature
 
-The `filter_named_rivers.js` script supports an optional grouping feature:
+The `preprocess_river_data.js` script supports an optional grouping feature:
 
 **Without grouping** (default):
 - Each river segment remains as a separate feature
@@ -152,7 +152,7 @@ The `filter_named_rivers.js` script supports an optional grouping feature:
 npm run filter-grouped
 
 # Or manually:
-node filter_named_rivers.js --group
+node preprocess_river_data.js --group
 ```
 
 **"Required file not found" error:**

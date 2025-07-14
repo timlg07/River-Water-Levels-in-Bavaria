@@ -4,11 +4,8 @@
   "description": "Pre-filter rivers data for Bavaria map visualization",
   "main": "filter_rivers.js",
   "scripts": {
-    "filter": "node filter_rivers.js",
-    "filter-named": "node filter_named_rivers.js",
-    "reaggregate": "node reaggregate_water_data.js",
-    "filter-grouped": "node filter_named_rivers.js --group",
-    "start": "node filter_rivers.js"
+    "filter": "node preprocess_river_data.js -g",
+    "reaggregate": "node reaggregate_water_data.js"
   },
   "keywords": ["geojson", "bavaria", "rivers", "filtering", "d3", "maps"],
   "author": "Generated for Bavaria Map Project",

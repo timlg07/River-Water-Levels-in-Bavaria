@@ -203,11 +203,8 @@
                 
                 let filteredRiversData;
                 
-                // data from https://web.archive.org/web/20180423190124/http://www.vdstech.com/world-data.aspx
-                //  (using dataset: https://web.archive.org/web/20160408043602/http://vdstech.com/mapdata/vmap/Rivers.zip)
-                // converted to GeoJSON format using https://mygeodata.cloud/
-                // Pre-filtered to include only named rivers using filter_named_rivers.js
-                const fileName = 'eu_hydro_named.geo.json';
+                // data from https://land.copernicus.eu/en/map-viewer?dataset=99585ce3333d49d8adf24b13b1337704
+                const fileName = 'eu_hydro.preprocessed.geo.json';
                 const response = await fetch('./' + fileName);
                 if (response.ok) {
                     filteredRiversData = await response.json();
@@ -274,7 +271,7 @@
                 
             } catch (error) {
                 console.error("Error loading filtered rivers data:", error);
-                console.log("Run 'node filter_named_rivers.js' to generate named rivers file first.");
+                console.log("Run 'node preprocess_river_data.js' to generate named rivers file first.");
             }
         }
         

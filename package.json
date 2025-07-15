@@ -10,10 +10,20 @@
     "filter": "node preprocess_river_data.js",
     "reaggregate": "node reaggregate_water_data.js"
   },
-  "keywords": ["geojson", "bavaria", "rivers", "filtering", "d3", "maps"],
+  "keywords": [
+    "geojson",
+    "bavaria",
+    "rivers",
+    "filtering",
+    "d3",
+    "maps"
+  ],
   "author": "Generated for Bavaria Map Project",
   "license": "MIT",
   "engines": {
     "node": ">=12.0.0"
+  },
+  "dependencies": {
+    "puppeteer": "^24.13.0"
   }
 }

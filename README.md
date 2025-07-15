@@ -177,13 +177,29 @@ node preprocess_river_data.js --group
 - Confirm the map is loading `rivers_bavaria_filtered.geo.json` (not the original large file)
 - Check browser console for loading confirmation
 
-## 🎨 Map Features
+## ⚠️ Warning Levels Scraper
 
-After filtering, your map will show:
-- **Bavaria outline** (light blue background)
-- **Filtered rivers** (blue lines, interactive)
-- **Cities** (blue polygons, clickable)
-- **Zoom & pan** controls
-- **Interactive tooltips** for all features
+This project includes a comprehensive scraper for extracting flood warning levels (Meldestufen) from all 544 Bavarian water monitoring stations.
+
+### Quick Start
+```bash
+cd warning_levels
+node test_scraper.js  # Test with 3 sensors
+node scraper.js       # Full scrape (takes hours)
+```
+
+### What It Does
+- Scrapes Meldestufe 1-4 warning thresholds for each station
+- Extracts current water levels and station names
+- Collects flood danger levels (Hochwassergefahrenfläche)
+- Outputs structured JSON data for visualization
+
+### Files
+- `warning_levels/README.md` - Complete documentation
+- `warning_levels/QUICKSTART.md` - Quick usage guide
+- `warning_levels/scraper.js` - Main scraper (all 544 sensors)
+- `warning_levels/test_scraper.js` - Test version (3 sensors)
+
+The scraped data enables color-coded water level visualizations based on official warning thresholds.
 
 Enjoy your fast-loading, interactive Bavaria map! 🗺️✨

@@ -40,7 +40,7 @@ const RESOLUTIONS = {
         minPoints: 4,
         pointsPer10k: 5,
         simplify: true,
-        minLakeSize: 1e3,
+        minLakeSize: 6e3,
         minLakePoints: 12,
         description: 'Medium resolution (balanced)'
     },
@@ -49,7 +49,7 @@ const RESOLUTIONS = {
         minPoints: 6,
         pointsPer10k: 15,
         simplify: true,
-        minLakeSize: 100,
+        minLakeSize: 500,
         minLakePoints: 20,
         description: 'High resolution (detailed)'
     },

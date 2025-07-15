@@ -228,7 +228,7 @@ function processForResolution(geoJsonData, originalCount, resolutionConfig) {
     }).map(feature => {
         const name = extractMainName(feature.properties);
         const featureType = getFeatureType(feature.properties);
-        const shapeSize = feature.properties.Shape_Area || feature.properties.Shape_Length || 0;
+        const shapeSize = feature.properties.AREA_GEO || feature.properties.Shape_Length || 0;
 
         const originalPointNumber = getPointCount(feature.geometry);
         const targetPointCount = calculateTargetPointCount(shapeSize);
@@ -246,7 +246,7 @@ function processForResolution(geoJsonData, originalCount, resolutionConfig) {
                 name, 
                 featureType, 
                 Shape_Length: feature.properties.Shape_Length,
-                Shape_Area: feature.properties.Shape_Area,
+                AREA_GEO: feature.properties.AREA_GEO,
                 originalPointNumber,
                 targetPointCount,
                 simplifiedPointNumber: getPointCount(simplifiedGeometry),
@@ -283,7 +283,7 @@ function processForResolution(geoJsonData, originalCount, resolutionConfig) {
             const group = featureGroups.get(key);
             group.geometries.push(feature.geometry);
             group.totalLength += feature.properties.Shape_Length || 0;
-            group.totalArea += feature.properties.Shape_Area || 0;
+            group.totalArea += feature.properties.AREA_GEO || 0;
             group.segmentCount += 1;
             group.originalPointNumber += feature.properties.originalPointNumber || 0;
             group.targetPointCount += feature.properties.targetPointCount || 0;
@@ -298,7 +298,7 @@ function processForResolution(geoJsonData, originalCount, resolutionConfig) {
                     name: group.name,
                     featureType: group.featureType,
                     Shape_Length: group.totalLength,
-                    Shape_Area: group.totalArea,
+                    AREA_GEO: group.totalArea,
                     segmentCount: group.segmentCount,
                     originalPointNumber: group.originalPointNumber,
                     targetPointCount: group.targetPointCount,

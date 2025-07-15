@@ -31,7 +31,7 @@ const RESOLUTIONS = {
         minPoints: 2,
         pointsPer10k: 0.5,
         simplify: true,
-        minLakeSize: 1e4,
+        minLakeArea: 1e7,
         minLakePoints: 6,
         description: 'Low resolution (fastest loading)'
     },
@@ -40,7 +40,7 @@ const RESOLUTIONS = {
         minPoints: 4,
         pointsPer10k: 5,
         simplify: true,
-        minLakeSize: 6e3,
+        minLakeArea: 1e6,
         minLakePoints: 12,
         description: 'Medium resolution (balanced)'
     },
@@ -49,8 +49,8 @@ const RESOLUTIONS = {
         minPoints: 6,
         pointsPer10k: 15,
         simplify: true,
-        minLakeSize: 500,
-        minLakePoints: 20,
+        minLakeArea: 1e5,
+        minLakePoints: 18,
         description: 'High resolution (detailed)'
     },
     ultra: {
@@ -58,7 +58,7 @@ const RESOLUTIONS = {
         minPoints: 8,
         pointsPer10k: 20,
         simplify: false,
-        minLakeSize: 0,
+        minLakeArea: 0,
         minLakePoints: 30,
         description: 'Ultra resolution (maximum detail, no simplification)'
     }
@@ -158,19 +158,24 @@ function processForResolution(geoJsonData, originalCount, resolutionConfig) {
     console.log(`   Output: ${outputFile}`);
     
     // Helper function to calculate target point count based on Shape_Length
-    function calculateTargetPointCount(shapeLength) {
-        if (!shapeLength || isNaN(shapeLength)) {
+    function calculateTargetPointCount(geometryType, shapeSize) {
+        if (!shapeSize || isNaN(shapeSize)) {
             return 10;
         }
-        const targetPoints = Math.max(minPoints, Math.round((shapeLength / 1e4) * pointsPer10k));
+        let targetPoints;
+        if (geometryType === 'Polygon' || geometryType === 'MultiPolygon') {
+            targetPoints = Math.max(minPoints, Math.round((shapeSize / 1e7) * pointsPer10k));
+        } else {
+            targetPoints = Math.max(minPoints, Math.round((shapeSize / 1e4) * pointsPer10k));
+        }
         return targetPoints;
     }
     
     // Helper function to simplify geometry based on type and Shape_Length
-    function simplifyGeometry(geometry, shapeLength) {
+    function simplifyGeometry(geometry, shapeSize) {
         if (!simplify || !geometry || !geometry.coordinates) return geometry;
 
-        let targetPointCount = calculateTargetPointCount(shapeLength);
+        let targetPointCount = calculateTargetPointCount(geometry.type, shapeSize);
         const originalPointCount = getPointCount(geometry);
         
         if (originalPointCount <= targetPointCount) return geometry;
@@ -178,7 +183,7 @@ function processForResolution(geoJsonData, originalCount, resolutionConfig) {
         const simplified = { ...geometry };
 
         if (['Polygon', 'MultiPolygon'].includes(geometry.type)) {
-            if (shapeLength < resolutionConfig.minLakeSize) {
+            if (shapeSize < resolutionConfig.minLakeArea) {
                 return null;
             } else {
                 // Ensure at least X points for polygons
@@ -223,11 +228,11 @@ function processForResolution(geoJsonData, originalCount, resolutionConfig) {
     }).map(feature => {
         const name = extractMainName(feature.properties);
         const featureType = getFeatureType(feature.properties);
-        const shapeLength = feature.properties.Shape_Length || 0;
+        const shapeSize = feature.properties.Shape_Area || feature.properties.Shape_Length || 0;
 
         const originalPointNumber = getPointCount(feature.geometry);
-        const targetPointCount = calculateTargetPointCount(shapeLength);
-        const simplifiedGeometry = simplifyGeometry(feature.geometry, shapeLength);
+        const targetPointCount = calculateTargetPointCount(shapeSize);
+        const simplifiedGeometry = simplifyGeometry(feature.geometry, shapeSize);
 
         if (!simplifiedGeometry) {
             // remove feature
@@ -240,7 +245,8 @@ function processForResolution(geoJsonData, originalCount, resolutionConfig) {
             properties: {
                 name, 
                 featureType, 
-                Shape_Length: shapeLength,
+                Shape_Length: feature.properties.Shape_Length,
+                Shape_Area: feature.properties.Shape_Area,
                 originalPointNumber,
                 targetPointCount,
                 simplifiedPointNumber: getPointCount(simplifiedGeometry),
@@ -265,6 +271,7 @@ function processForResolution(geoJsonData, originalCount, resolutionConfig) {
                     featureType: feature.properties.featureType,
                     geometries: [],
                     totalLength: 0,
+                    totalArea: 0,
                     segmentCount: 0,
                     originalPointNumber: 0,
                     targetPointCount: 0,
@@ -276,6 +283,7 @@ function processForResolution(geoJsonData, originalCount, resolutionConfig) {
             const group = featureGroups.get(key);
             group.geometries.push(feature.geometry);
             group.totalLength += feature.properties.Shape_Length || 0;
+            group.totalArea += feature.properties.Shape_Area || 0;
             group.segmentCount += 1;
             group.originalPointNumber += feature.properties.originalPointNumber || 0;
             group.targetPointCount += feature.properties.targetPointCount || 0;
@@ -290,6 +298,7 @@ function processForResolution(geoJsonData, originalCount, resolutionConfig) {
                     name: group.name,
                     featureType: group.featureType,
                     Shape_Length: group.totalLength,
+                    Shape_Area: group.totalArea,
                     segmentCount: group.segmentCount,
                     originalPointNumber: group.originalPointNumber,
                     targetPointCount: group.targetPointCount,

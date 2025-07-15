@@ -340,7 +340,7 @@
                         const featureType = d.properties.featureType || "unknown";
                         const coordinateAmount = d.geometry.coordinates ? 
                             (Array.isArray(d.geometry.coordinates[0]) ? d.geometry.coordinates.length : 1) : 0;
-                        const riverLength = d.properties.Shape_Length || "Unknown length";
+                        const riverLength = d.properties.Shape_Length || -1;
                         const segmentCount = d.properties.segmentCount || 1;
                         
                         const debugInfo = `
@@ -356,6 +356,7 @@
                         tooltip.html(`
                                 <strong>${name}</strong>
                                 <br><em>${featureType}</em>
+                                <br>length: ${riverLength.toFixed(0)}
                                 ${window.debug ? debugInfo : ''}
                                 `)
                             .style("left", (event.pageX + 10) + "px")
@@ -402,12 +403,11 @@
                         const featureType = d.properties.featureType || "unknown";
                         const coordinateAmount = d.geometry.coordinates ? 
                             (Array.isArray(d.geometry.coordinates[0]) ? d.geometry.coordinates.length : 1) : 0;
-                        const lakeLength = d.properties.Shape_Length || "Unknown length";
+                        const lakeArea = d.properties.Shape_Area || -1;
                         const segmentCount = d.properties.segmentCount || 1;
                         
                         const debugInfo = `
                                 <br>Coordinates: ${coordinateAmount}
-                                <br>Area/Perimeter: ${typeof lakeLength === 'number' ? lakeLength.toFixed(0) : lakeLength}
                                 ${segmentCount > 1 ? `<br>Combined from ${segmentCount} segments` : ''}
                                 <br>Original Points: ${d.properties.originalPointNumber || 0}
                                 <br>Target Points: ${d.properties.targetPointCount || 0}
@@ -417,6 +417,7 @@
                         tooltip.html(`
                                 <strong>${name}</strong>
                                 <br><em>${featureType}</em>
+                                <br>Area: ${lakeArea.toFixed(0)}
                                 ${window.debug ? debugInfo : ''}
                                 `)
                             .style("left", (event.pageX + 10) + "px")

@@ -102,6 +102,85 @@ function getFeatureType(properties) {
     return properties.nameText ? "River" : "Lake";
 }
 
+// Helper function to check if two coordinates are the same
+function coordinatesEqual(coord1, coord2, tolerance = 1e-8) {
+    return Math.abs(coord1[0] - coord2[0]) < tolerance && 
+           Math.abs(coord1[1] - coord2[1]) < tolerance;
+}
+
+// Helper function to merge touching line segments
+function mergeConnectedLines(lineStrings) {
+    if (lineStrings.length <= 1) return lineStrings;
+    
+    const originalCount = lineStrings.length;
+    const merged = [];
+    const used = new Set();
+    
+    for (let i = 0; i < lineStrings.length; i++) {
+        if (used.has(i)) continue;
+        
+        let currentLine = [...lineStrings[i]];
+        used.add(i);
+        let foundConnection = true;
+        let connectionsFound = 0;
+        
+        // Keep looking for connections until no more are found
+        while (foundConnection) {
+            foundConnection = false;
+            
+            for (let j = 0; j < lineStrings.length; j++) {
+                if (used.has(j)) continue;
+                
+                const otherLine = lineStrings[j];
+                const currentStart = currentLine[0];
+                const currentEnd = currentLine[currentLine.length - 1];
+                const otherStart = otherLine[0];
+                const otherEnd = otherLine[otherLine.length - 1];
+                
+                // Check if lines connect at their endpoints
+                if (coordinatesEqual(currentEnd, otherStart)) {
+                    // Connect end of current to start of other
+                    currentLine = [...currentLine, ...otherLine.slice(1)];
+                    used.add(j);
+                    foundConnection = true;
+                    connectionsFound++;
+                    break;
+                } else if (coordinatesEqual(currentEnd, otherEnd)) {
+                    // Connect end of current to end of other (reverse other)
+                    currentLine = [...currentLine, ...otherLine.slice(0, -1).reverse()];
+                    used.add(j);
+                    foundConnection = true;
+                    connectionsFound++;
+                    break;
+                } else if (coordinatesEqual(currentStart, otherEnd)) {
+                    // Connect start of current to end of other
+                    currentLine = [...otherLine, ...currentLine.slice(1)];
+                    used.add(j);
+                    foundConnection = true;
+                    connectionsFound++;
+                    break;
+                } else if (coordinatesEqual(currentStart, otherStart)) {
+                    // Connect start of current to start of other (reverse other)
+                    currentLine = [...otherLine.slice(1).reverse(), ...currentLine];
+                    used.add(j);
+                    foundConnection = true;
+                    connectionsFound++;
+                    break;
+                }
+            }
+        }
+        
+        merged.push(currentLine);
+    }
+    
+    // Log merging statistics if merging occurred
+    if (merged.length < originalCount) {
+        // console.log(`     🔗 Merged ${originalCount} line segments into ${merged.length} connected lines`);
+    }
+    
+    return merged;
+}
+
 // Helper function to combine geometries of the same type
 function combineGeometries(geometries) {
     if (geometries.length === 1) {
@@ -118,10 +197,17 @@ function combineGeometries(geometries) {
         }
     });
     
-    if (lineStrings.length === 1) {
-        return { type: 'LineString', coordinates: lineStrings[0] };
-    } else if (lineStrings.length > 1) {
-        return { type: 'MultiLineString', coordinates: lineStrings };
+    if (lineStrings.length === 0) {
+        return geometries[0];
+    }
+    
+    // Merge connected line segments
+    const mergedLines = mergeConnectedLines(lineStrings);
+    
+    if (mergedLines.length === 1) {
+        return { type: 'LineString', coordinates: mergedLines[0] };
+    } else if (mergedLines.length > 1) {
+        return { type: 'MultiLineString', coordinates: mergedLines };
     }
     
     return geometries[0];

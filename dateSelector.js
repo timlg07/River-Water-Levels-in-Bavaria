@@ -26,6 +26,7 @@ class DateSelector {
     
     init() {
         this.createHTML();
+        this.createGraphContainer();
         this.loadWaterDataForYear(this.selectedDate.getFullYear());
         this.createTooltip();
         this.bindEvents();
@@ -102,6 +103,42 @@ class DateSelector {
         `;
     }
     
+    createGraphContainer() {
+        const graphContainer = document.getElementById('water-level-graph');
+        if (graphContainer) {
+            graphContainer.innerHTML = `
+                <div class="water-level-graph-container">
+                    <div class="graph-header">
+                        <h2 class="graph-title" id="graph-title">Water Level Trends</h2>
+                        <p class="graph-subtitle" id="graph-subtitle">Select a measuring station to view annual water level data</p>
+                    </div>
+                    <div class="graph-content" id="graph-content">
+                        <div class="graph-loading" id="graph-loading">Loading water level data...</div>
+                        <div class="water-level-graph" id="water-level-graph-svg" style="display: none;"></div>
+                        <div class="graph-stats" id="graph-stats" style="display: none;">
+                            <div class="stat-item">
+                                <span class="stat-value" id="stat-min">--</span>
+                                <span class="stat-label">Minimum (cm)</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value" id="stat-avg">--</span>
+                                <span class="stat-label">Average (cm)</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value" id="stat-max">--</span>
+                                <span class="stat-label">Maximum (cm)</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value" id="stat-measurements">--</span>
+                                <span class="stat-label">Measurements</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+    }
+    
     async loadWaterDataForYear(year) {
         console.log(`Loading water data for year: ${year}`);
         const dataIndicator = document.getElementById('data-indicator');
@@ -159,6 +196,11 @@ class DateSelector {
         }
         
         this.createCalendar();
+        
+        // Update the graph for the new year's data
+        if (this.selectedSensor) {
+            this.createWaterLevelGraph();
+        }
     }
     
     extractSensorInformation(year) {
@@ -374,6 +416,9 @@ class DateSelector {
         }
         
         console.log(`Final result for ${sensorName}:`, Object.keys(this.waterLevels).length, 'data points processed');
+        
+        // Update the graph after processing sensor data
+        this.createWaterLevelGraph();
     }
     
     processWaterData(year) {
@@ -423,6 +468,9 @@ class DateSelector {
                 this.waterLevels[dateKey] = { level, value };
             }
         }
+        
+        // Update the graph after generating sample data
+        this.createWaterLevelGraph();
     }
     
     createCalendar() {
@@ -762,6 +810,299 @@ class DateSelector {
         this.processWaterDataForSensor(sensorId);
         this.createCalendar();
         // Add your custom measuring point change logic here
+    }
+    
+    createWaterLevelGraph() {
+        if (!this.selectedSensor || Object.keys(this.waterLevels).length === 0) {
+            this.showGraphNoData();
+            return;
+        }
+        
+        const year = this.selectedDate.getFullYear();
+        const sensorInfo = this.availableSensors.find(s => s.id === this.selectedSensor);
+        const sensorName = sensorInfo ? sensorInfo.displayName : this.selectedSensor;
+        
+        // Update graph title
+        const graphTitle = document.getElementById('graph-title');
+        const graphSubtitle = document.getElementById('graph-subtitle');
+        if (graphTitle) graphTitle.textContent = `Water Level Trends - ${year}`;
+        if (graphSubtitle) graphSubtitle.textContent = sensorName;
+        
+        // Prepare data for visualization
+        const data = this.prepareGraphData();
+        if (data.length === 0) {
+            this.showGraphNoData();
+            return;
+        }
+        
+        // Update statistics
+        this.updateGraphStats(data);
+        
+        // Create the D3 visualization
+        this.renderGraph(data, sensorName, year);
+        
+        // Show graph and hide loading
+        document.getElementById('graph-loading').style.display = 'none';
+        document.getElementById('water-level-graph-svg').style.display = 'block';
+        document.getElementById('graph-stats').style.display = 'flex';
+    }
+    
+    prepareGraphData() {
+        const data = [];
+        const year = this.selectedDate.getFullYear();
+        
+        // Convert waterLevels object to array suitable for D3
+        Object.entries(this.waterLevels).forEach(([dateStr, levelData]) => {
+            let value;
+            
+            // Handle different data formats
+            if (typeof levelData === 'object' && levelData !== null) {
+                value = levelData.value;
+            } else {
+                value = levelData;
+            }
+            
+            if (value !== null && value !== undefined && !isNaN(value)) {
+                data.push({
+                    date: new Date(dateStr),
+                    value: parseFloat(value),
+                    dateStr: dateStr
+                });
+            }
+        });
+        
+        // Sort by date
+        data.sort((a, b) => a.date - b.date);
+        
+        return data;
+    }
+    
+    updateGraphStats(data) {
+        if (data.length === 0) return;
+        
+        const values = data.map(d => d.value);
+        const min = Math.min(...values);
+        const max = Math.max(...values);
+        const avg = values.reduce((a, b) => a + b, 0) / values.length;
+        
+        document.getElementById('stat-min').textContent = min.toFixed(1);
+        document.getElementById('stat-avg').textContent = avg.toFixed(1);
+        document.getElementById('stat-max').textContent = max.toFixed(1);
+        document.getElementById('stat-measurements').textContent = data.length;
+    }
+    
+    renderGraph(data, sensorName, year) {
+        const container = document.getElementById('water-level-graph-svg');
+        container.innerHTML = ''; // Clear previous graph
+        
+        // Set up dimensions
+        const margin = { top: 20, right: 30, bottom: 60, left: 80 };
+        const containerWidth = container.offsetWidth || 800;
+        const width = containerWidth - margin.left - margin.right;
+        const height = 400 - margin.top - margin.bottom;
+        
+        // Create SVG
+        const svg = d3.select(container)
+            .append('svg')
+            .attr('width', containerWidth)
+            .attr('height', 400);
+            
+        const g = svg.append('g')
+            .attr('transform', `translate(${margin.left},${margin.top})`);
+        
+        // Create scales
+        const xScale = d3.scaleTime()
+            .domain(d3.extent(data, d => d.date))
+            .range([0, width]);
+            
+        const yScale = d3.scaleLinear()
+            .domain(d3.extent(data, d => d.value))
+            .nice()
+            .range([height, 0]);
+        
+        // Create gradient for area fill
+        const gradient = svg.append('defs')
+            .append('linearGradient')
+            .attr('id', 'waterGradient')
+            .attr('gradientUnits', 'userSpaceOnUse')
+            .attr('x1', 0).attr('y1', height)
+            .attr('x2', 0).attr('y2', 0);
+            
+        gradient.append('stop')
+            .attr('offset', '0%')
+            .attr('stop-color', '#0366d6')
+            .attr('stop-opacity', 0.1);
+            
+        gradient.append('stop')
+            .attr('offset', '100%')
+            .attr('stop-color', '#0366d6')
+            .attr('stop-opacity', 0.6);
+        
+        // Create line generator
+        const line = d3.line()
+            .x(d => xScale(d.date))
+            .y(d => yScale(d.value))
+            .curve(d3.curveMonotoneX);
+            
+        // Create area generator
+        const area = d3.area()
+            .x(d => xScale(d.date))
+            .y0(height)
+            .y1(d => yScale(d.value))
+            .curve(d3.curveMonotoneX);
+        
+        // Add grid lines
+        g.selectAll('.grid-line-x')
+            .data(xScale.ticks(6))
+            .enter()
+            .append('line')
+            .attr('class', 'grid-line')
+            .attr('x1', d => xScale(d))
+            .attr('x2', d => xScale(d))
+            .attr('y1', 0)
+            .attr('y2', height);
+            
+        g.selectAll('.grid-line-y')
+            .data(yScale.ticks(6))
+            .enter()
+            .append('line')
+            .attr('class', 'grid-line')
+            .attr('x1', 0)
+            .attr('x2', width)
+            .attr('y1', d => yScale(d))
+            .attr('y2', d => yScale(d));
+        
+        // Add area
+        g.append('path')
+            .datum(data)
+            .attr('class', 'water-level-area')
+            .attr('d', area);
+        
+        // Add line
+        g.append('path')
+            .datum(data)
+            .attr('class', 'water-level-line')
+            .attr('d', line);
+        
+        // Add dots
+        const dots = g.append('g')
+            .attr('class', 'water-level-dots')
+            .selectAll('.dot')
+            .data(data)
+            .enter()
+            .append('circle')
+            .attr('class', 'dot')
+            .attr('cx', d => xScale(d.date))
+            .attr('cy', d => yScale(d.value))
+            .attr('r', 4);
+        
+        // Add tooltip interactions to dots
+        const graphTooltip = this.createGraphTooltip();
+        
+        dots.on('mouseover', (event, d) => {
+                this.showGraphTooltip(event, d, graphTooltip);
+            })
+            .on('mousemove', (event, d) => {
+                this.updateGraphTooltipPosition(event, graphTooltip);
+            })
+            .on('mouseout', () => {
+                this.hideGraphTooltip(graphTooltip);
+            });
+        
+        // Add axes
+        g.append('g')
+            .attr('class', 'axis')
+            .attr('transform', `translate(0,${height})`)
+            .call(d3.axisBottom(xScale)
+                .tickFormat(d3.timeFormat('%b %d')));
+        
+        g.append('g')
+            .attr('class', 'axis')
+            .call(d3.axisLeft(yScale));
+        
+        // Add axis labels
+        g.append('text')
+            .attr('class', 'axis-label')
+            .attr('transform', 'rotate(-90)')
+            .attr('y', 0 - margin.left)
+            .attr('x', 0 - (height / 2))
+            .attr('dy', '1em')
+            .style('text-anchor', 'middle')
+            .text('Water Level (cm)');
+        
+        g.append('text')
+            .attr('class', 'axis-label')
+            .attr('transform', `translate(${width / 2}, ${height + margin.bottom - 10})`)
+            .style('text-anchor', 'middle')
+            .text(`Date (${year})`);
+    }
+    
+    createGraphTooltip() {
+        let tooltip = document.querySelector('.graph-tooltip');
+        if (!tooltip) {
+            tooltip = document.createElement('div');
+            tooltip.className = 'graph-tooltip';
+            document.body.appendChild(tooltip);
+        }
+        return tooltip;
+    }
+    
+    showGraphTooltip(event, data, tooltip) {
+        const formattedDate = data.date.toLocaleDateString('en-US', {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+        
+        tooltip.innerHTML = `
+            <strong>${formattedDate}</strong>
+            Water Level: ${data.value.toFixed(1)} cm
+        `;
+        
+        tooltip.classList.add('visible');
+        this.updateGraphTooltipPosition(event, tooltip);
+    }
+    
+    updateGraphTooltipPosition(event, tooltip) {
+        const rect = tooltip.getBoundingClientRect();
+        
+        let left = event.pageX - rect.width / 2;
+        let top = event.pageY - rect.height - 10;
+        
+        // Keep tooltip within viewport
+        if (left < 5) left = 5;
+        if (left + rect.width > window.innerWidth - 5) {
+            left = window.innerWidth - rect.width - 5;
+        }
+        if (top < 5) top = event.pageY + 10;
+        
+        tooltip.style.left = left + 'px';
+        tooltip.style.top = top + 'px';
+    }
+    
+    hideGraphTooltip(tooltip) {
+        tooltip.classList.remove('visible');
+    }
+    
+    showGraphNoData() {
+        const loadingElement = document.getElementById('graph-loading');
+        const graphElement = document.getElementById('water-level-graph-svg');
+        const statsElement = document.getElementById('graph-stats');
+        
+        if (loadingElement) {
+            loadingElement.innerHTML = `
+                <div class="graph-no-data">
+                    <div class="graph-no-data-icon">📊</div>
+                    <div>No water level data available</div>
+                    <div style="font-size: 14px; opacity: 0.7;">Select a measuring station with available data</div>
+                </div>
+            `;
+            loadingElement.style.display = 'flex';
+        }
+        
+        if (graphElement) graphElement.style.display = 'none';
+        if (statsElement) statsElement.style.display = 'none';
     }
 }
 

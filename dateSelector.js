@@ -21,12 +21,14 @@ class DateSelector {
         this.selectedSensor = null;
         this.waterLevels = {};
         this.rawWaterData = {};
+        this.dailyAveragesData = {};
         this.init();
     }
     
     init() {
         this.createHTML();
         this.createGraphContainer();
+        this.loadDailyAverages();
         this.loadWaterDataForYear(this.selectedDate.getFullYear());
         this.createTooltip();
         this.bindEvents();
@@ -139,6 +141,26 @@ class DateSelector {
         }
     }
     
+    
+    async loadDailyAverages() {
+        console.log('Loading daily averages data...');
+        try {
+            const response = await fetch('./data/daily_averages_per_station.json');
+            if (response.ok) {
+                this.dailyAveragesData = await response.json();
+                const stationCount = this.dailyAveragesData.stations ? Object.keys(this.dailyAveragesData.stations).length : 0;
+                console.log('Daily averages loaded successfully:', stationCount, 'stations');
+                console.log('Sample stations:', this.dailyAveragesData.stations ? Object.keys(this.dailyAveragesData.stations).slice(0, 3) : 'none');
+            } else {
+                console.warn('Could not load daily averages data');
+                this.dailyAveragesData = {};
+            }
+        } catch (error) {
+            console.error('Error loading daily averages:', error);
+            this.dailyAveragesData = {};
+        }
+    }
+    
     async loadWaterDataForYear(year) {
         console.log(`Loading water data for year: ${year}`);
         const dataIndicator = document.getElementById('data-indicator');
@@ -153,7 +175,7 @@ class DateSelector {
         
         try {
             const fileName = `water_levels_${year}.json`;
-            const filePath = `./aggregated-water-data/${fileName}`;
+            const filePath = `./data/aggregated-water-data/${fileName}`;
             console.log(`Attempting to fetch: ${filePath}`);
             
             const response = await fetch(filePath);
@@ -829,17 +851,21 @@ class DateSelector {
         if (graphSubtitle) graphSubtitle.textContent = sensorName;
         
         // Prepare data for visualization
-        const data = this.prepareGraphData();
-        if (data.length === 0) {
+        const currentYearData = this.prepareGraphData();
+        const yearlyAverageData = this.prepareYearlyAverageData();
+        
+        if (currentYearData.length === 0 && yearlyAverageData.length === 0) {
             this.showGraphNoData();
             return;
         }
         
-        // Update statistics
-        this.updateGraphStats(data);
+        // Update statistics (based on current year data)
+        if (currentYearData.length > 0) {
+            this.updateGraphStats(currentYearData);
+        }
         
         // Create the D3 visualization
-        this.renderGraph(data, sensorName, year);
+        this.renderGraph(currentYearData, yearlyAverageData, sensorName, year);
         
         // Show graph and hide loading
         document.getElementById('graph-loading').style.display = 'none';
@@ -866,7 +892,8 @@ class DateSelector {
                 data.push({
                     date: new Date(dateStr),
                     value: parseFloat(value),
-                    dateStr: dateStr
+                    dateStr: dateStr,
+                    type: 'current'
                 });
             }
         });
@@ -874,6 +901,46 @@ class DateSelector {
         // Sort by date
         data.sort((a, b) => a.date - b.date);
         
+        return data;
+    }
+    
+    prepareYearlyAverageData() {
+        const data = [];
+        const year = this.selectedDate.getFullYear();
+        
+        console.log('=== DEBUG: Yearly averages processing ===');
+        console.log('Selected sensor:', this.selectedSensor);
+        console.log('Has dailyAveragesData:', !!this.dailyAveragesData);
+        console.log('Has stations:', !!this.dailyAveragesData.stations);
+        
+        if (!this.selectedSensor || !this.dailyAveragesData.stations || !this.dailyAveragesData.stations[this.selectedSensor]) {
+            console.log('No daily averages data available for sensor:', this.selectedSensor);
+            console.log('Available stations:', this.dailyAveragesData.stations ? Object.keys(this.dailyAveragesData.stations).slice(0, 5) : 'none');
+            console.log('Exact sensor match check:', this.dailyAveragesData.stations ? this.selectedSensor in this.dailyAveragesData.stations : 'no stations data');
+            return data;
+        }
+        
+        const sensorAverages = this.dailyAveragesData.stations[this.selectedSensor].dailyAverages;
+        console.log(`Loading daily averages for sensor ${this.selectedSensor}:`, Object.keys(sensorAverages).length, 'days');
+        
+        // Convert daily averages to full year dates
+        Object.entries(sensorAverages).forEach(([monthDay, avgData]) => {
+            const [month, day] = monthDay.split('-').map(num => parseInt(num, 10));
+            const date = new Date(year, month - 1, day); // month is 0-indexed in Date constructor
+            
+            if (!isNaN(date) && avgData && typeof avgData.average === 'number') {
+                data.push({
+                    date: date,
+                    value: avgData.average,
+                    type: 'average'
+                });
+            }
+        });
+        
+        // Sort by date
+        data.sort((a, b) => a.date - b.date);
+        
+        console.log(`Prepared ${data.length} daily average data points for visualization`);
         return data;
     }
     
@@ -891,12 +958,12 @@ class DateSelector {
         document.getElementById('stat-measurements').textContent = data.length;
     }
     
-    renderGraph(data, sensorName, year) {
+    renderGraph(currentYearData, yearlyAverageData, sensorName, year) {
         const container = document.getElementById('water-level-graph-svg');
         container.innerHTML = ''; // Clear previous graph
         
         // Set up dimensions
-        const margin = { top: 20, right: 30, bottom: 60, left: 80 };
+        const margin = { top: 20, right: 120, bottom: 60, left: 80 };
         const containerWidth = container.offsetWidth || 800;
         const width = containerWidth - margin.left - margin.right;
         const height = 400 - margin.top - margin.bottom;
@@ -910,45 +977,23 @@ class DateSelector {
         const g = svg.append('g')
             .attr('transform', `translate(${margin.left},${margin.top})`);
         
+        // Combine data for scales
+        const allData = [...currentYearData, ...yearlyAverageData];
+        
         // Create scales
         const xScale = d3.scaleTime()
-            .domain(d3.extent(data, d => d.date))
+            .domain(d3.extent(allData, d => d.date))
             .range([0, width]);
             
         const yScale = d3.scaleLinear()
-            .domain(d3.extent(data, d => d.value))
+            .domain(d3.extent(allData, d => d.value))
             .nice()
             .range([height, 0]);
         
-        // Create gradient for area fill
-        const gradient = svg.append('defs')
-            .append('linearGradient')
-            .attr('id', 'waterGradient')
-            .attr('gradientUnits', 'userSpaceOnUse')
-            .attr('x1', 0).attr('y1', height)
-            .attr('x2', 0).attr('y2', 0);
-            
-        gradient.append('stop')
-            .attr('offset', '0%')
-            .attr('stop-color', '#0366d6')
-            .attr('stop-opacity', 0.1);
-            
-        gradient.append('stop')
-            .attr('offset', '100%')
-            .attr('stop-color', '#0366d6')
-            .attr('stop-opacity', 0.6);
-        
-        // Create line generator
+        // Create line generators
         const line = d3.line()
             .x(d => xScale(d.date))
             .y(d => yScale(d.value))
-            .curve(d3.curveMonotoneX);
-            
-        // Create area generator
-        const area = d3.area()
-            .x(d => xScale(d.date))
-            .y0(height)
-            .y1(d => yScale(d.value))
             .curve(d3.curveMonotoneX);
         
         // Add grid lines
@@ -960,7 +1005,9 @@ class DateSelector {
             .attr('x1', d => xScale(d))
             .attr('x2', d => xScale(d))
             .attr('y1', 0)
-            .attr('y2', height);
+            .attr('y2', height)
+            .style('stroke', '#e1e5e9')
+            .style('stroke-width', '1px');
             
         g.selectAll('.grid-line-y')
             .data(yScale.ticks(6))
@@ -970,42 +1017,76 @@ class DateSelector {
             .attr('x1', 0)
             .attr('x2', width)
             .attr('y1', d => yScale(d))
-            .attr('y2', d => yScale(d));
+            .attr('y2', d => yScale(d))
+            .style('stroke', '#e1e5e9')
+            .style('stroke-width', '1px');
         
-        // Add area
-        g.append('path')
-            .datum(data)
-            .attr('class', 'water-level-area')
-            .attr('d', area);
+        // Add yearly average line (if data exists)
+        if (yearlyAverageData.length > 0) {
+            g.append('path')
+                .datum(yearlyAverageData)
+                .attr('class', 'yearly-average-line')
+                .attr('d', line)
+                .style('fill', 'none')
+                .style('stroke', '#86909c')
+                .style('stroke-width', '2px')
+                .style('stroke-dasharray', '5,5');
+        }
         
-        // Add line
-        g.append('path')
-            .datum(data)
-            .attr('class', 'water-level-line')
-            .attr('d', line);
+        // Add current year line (if data exists)
+        if (currentYearData.length > 0) {
+            g.append('path')
+                .datum(currentYearData)
+                .attr('class', 'current-year-line')
+                .attr('d', line)
+                .style('fill', 'none')
+                .style('stroke', '#0366d6')
+                .style('stroke-width', '3px');
+        }
         
-        // Add dots
-        const dots = g.append('g')
-            .attr('class', 'water-level-dots')
-            .selectAll('.dot')
-            .data(data)
-            .enter()
-            .append('circle')
-            .attr('class', 'dot')
-            .attr('cx', d => xScale(d.date))
-            .attr('cy', d => yScale(d.value))
-            .attr('r', 4);
+        // Add tooltip interactions - invisible overlay points for both lines
+        const allInteractionPoints = [];
         
-        // Add tooltip interactions to dots
+        // Add interaction points for current year data
+        currentYearData.forEach(d => {
+            allInteractionPoints.push({
+                ...d,
+                dataType: 'Current Year',
+                color: '#0366d6'
+            });
+        });
+        
+        // Add interaction points for yearly average data
+        yearlyAverageData.forEach(d => {
+            allInteractionPoints.push({
+                ...d,
+                dataType: 'Long-term Average',
+                color: '#86909c'
+            });
+        });
+        
+        // Create invisible circles for tooltip interactions
         const graphTooltip = this.createGraphTooltip();
         
-        dots.on('mouseover', (event, d) => {
+        g.selectAll('.interaction-point')
+            .data(allInteractionPoints)
+            .enter()
+            .append('circle')
+            .attr('class', 'interaction-point')
+            .attr('cx', d => xScale(d.date))
+            .attr('cy', d => yScale(d.value))
+            .attr('r', 3)
+            .style('fill', 'transparent')
+            .style('cursor', 'pointer')
+            .on('mouseover', (event, d) => {
+                // Don't highlight the point visually - keep it invisible
                 this.showGraphTooltip(event, d, graphTooltip);
             })
             .on('mousemove', (event, d) => {
                 this.updateGraphTooltipPosition(event, graphTooltip);
             })
-            .on('mouseout', () => {
+            .on('mouseout', (event, d) => {
+                // Remove highlight
                 this.hideGraphTooltip(graphTooltip);
             });
         
@@ -1014,11 +1095,15 @@ class DateSelector {
             .attr('class', 'axis')
             .attr('transform', `translate(0,${height})`)
             .call(d3.axisBottom(xScale)
-                .tickFormat(d3.timeFormat('%b %d')));
+                .tickFormat(d3.timeFormat('%b %d')))
+            .selectAll('text')
+            .style('font-size', '12px');
         
         g.append('g')
             .attr('class', 'axis')
-            .call(d3.axisLeft(yScale));
+            .call(d3.axisLeft(yScale))
+            .selectAll('text')
+            .style('font-size', '12px');
         
         // Add axis labels
         g.append('text')
@@ -1028,13 +1113,65 @@ class DateSelector {
             .attr('x', 0 - (height / 2))
             .attr('dy', '1em')
             .style('text-anchor', 'middle')
+            .style('font-size', '14px')
+            .style('fill', '#24292f')
             .text('Water Level (cm)');
         
         g.append('text')
             .attr('class', 'axis-label')
             .attr('transform', `translate(${width / 2}, ${height + margin.bottom - 10})`)
             .style('text-anchor', 'middle')
+            .style('font-size', '14px')
+            .style('fill', '#24292f')
             .text(`Date (${year})`);
+        
+        // Add legend
+        const legend = g.append('g')
+            .attr('class', 'legend')
+            .attr('transform', `translate(${width + 10}, 20)`);
+        
+        if (currentYearData.length > 0) {
+            const currentYearLegend = legend.append('g')
+                .attr('transform', 'translate(0, 0)');
+            
+            currentYearLegend.append('line')
+                .attr('x1', 0)
+                .attr('x2', 20)
+                .attr('y1', 0)
+                .attr('y2', 0)
+                .style('stroke', '#0366d6')
+                .style('stroke-width', '3px');
+            
+            currentYearLegend.append('text')
+                .attr('x', 25)
+                .attr('y', 0)
+                .attr('dy', '0.35em')
+                .style('font-size', '12px')
+                .style('fill', '#24292f')
+                .text(`${year} Data`);
+        }
+        
+        if (yearlyAverageData.length > 0) {
+            const averageLegend = legend.append('g')
+                .attr('transform', 'translate(0, 20)');
+            
+            averageLegend.append('line')
+                .attr('x1', 0)
+                .attr('x2', 20)
+                .attr('y1', 0)
+                .attr('y2', 0)
+                .style('stroke', '#86909c')
+                .style('stroke-width', '2px')
+                .style('stroke-dasharray', '5,5');
+            
+            averageLegend.append('text')
+                .attr('x', 25)
+                .attr('y', 0)
+                .attr('dy', '0.35em')
+                .style('font-size', '12px')
+                .style('fill', '#24292f')
+                .text('Long-term Average');
+        }
     }
     
     createGraphTooltip() {
@@ -1055,8 +1192,10 @@ class DateSelector {
             day: 'numeric'
         });
         
+        const dataTypeInfo = data.dataType ? `<br><span style="color: ${data.color}; font-weight: bold;">${data.dataType}</span>` : '';
+        
         tooltip.innerHTML = `
-            <strong>${formattedDate}</strong>
+            <strong>${formattedDate}</strong>${dataTypeInfo}<br>
             Water Level: ${data.value.toFixed(1)} cm
         `;
         

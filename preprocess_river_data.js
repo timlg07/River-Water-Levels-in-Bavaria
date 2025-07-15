@@ -337,9 +337,23 @@ function processForResolution(geoJsonData, originalCount, resolutionConfig) {
         processing_script: 'preprocess_river_data.js'
     };
     
-    // Write output file
-    const outputJson = JSON.stringify(outputData);
-    fs.writeFileSync(outputFile, outputJson, 'utf8');
+    // Write output file with each feature on its own line
+    let outputContent = `{"type":"${outputData.type}","features":[\n`;
+    
+    // Write each feature on its own line
+    finalFeatures.forEach((feature, index) => {
+        const featureJson = JSON.stringify(feature);
+        if (index === finalFeatures.length - 1) {
+            outputContent += featureJson + '\n';
+        } else {
+            outputContent += featureJson + ',\n';
+        }
+    });
+    
+    // Add metadata and close
+    outputContent += `],"metadata":${JSON.stringify(outputData.metadata)}}`;
+    
+    fs.writeFileSync(outputFile, outputContent, 'utf8');
     
     // Show file size information
     const filteredStats = fs.statSync(outputFile);

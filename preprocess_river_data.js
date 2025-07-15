@@ -29,10 +29,10 @@ const RESOLUTIONS = {
     low: {
         suffix: 'low',
         minPoints: 2,
-        pointsPer10k: 0.5,
+        pointsPer10k: 2,
         simplify: true,
         minLakeArea: 1e7,
-        minLakePoints: 6,
+        minLakePoints: 8,
         description: 'Low resolution (fastest loading)'
     },
     medium: {
@@ -50,7 +50,7 @@ const RESOLUTIONS = {
         pointsPer10k: 15,
         simplify: true,
         minLakeArea: 1e5,
-        minLakePoints: 18,
+        minLakePoints: 14,
         description: 'High resolution (detailed)'
     },
     ultra: {
@@ -59,7 +59,7 @@ const RESOLUTIONS = {
         pointsPer10k: 20,
         simplify: false,
         minLakeArea: 0,
-        minLakePoints: 30,
+        minLakePoints: 20,
         description: 'Ultra resolution (maximum detail, no simplification)'
     }
 };
@@ -245,6 +245,25 @@ function processForResolution(geoJsonData, originalCount, resolutionConfig) {
     console.log(`   Min points: ${minPoints}, Points per 10k: ${pointsPer10k}, Simplify: ${simplify}`);
     console.log(`   Grouping: ${ENABLE_GROUPING ? 'ENABLED' : 'DISABLED'}`);
     console.log(`   Output: ${outputFile}`);
+
+    function getPolygonArea(polygon) {
+        if (!polygon || !Array.isArray(polygon) || polygon.length === 0) return 0;
+
+        // from https://stackoverflow.com/a/33670691/6336728
+        let area = 0;
+
+        for (let i = 0, l = polygon.length; i < l; i++) {
+            const addX = polygon[i].x;
+            const addY = polygon[i == polygon.length - 1 ? 0 : i + 1].y;
+            const subX = polygon[i == polygon.length - 1 ? 0 : i + 1].x;
+            const subY = polygon[i].y;
+
+            area += addX * addY / 2;
+            area -= subX * subY / 2;
+        }
+
+        return Math.abs(area);
+    }
     
     // Helper function to calculate target point count based on Shape_Length
     function calculateTargetPointCount(geometryType, shapeSize) {
@@ -253,7 +272,7 @@ function processForResolution(geoJsonData, originalCount, resolutionConfig) {
         }
         let targetPoints;
         if (geometryType === 'Polygon' || geometryType === 'MultiPolygon') {
-            targetPoints = Math.max(minPoints, Math.round((shapeSize / 1e7) * pointsPer10k));
+            targetPoints = Math.max(minPoints, Math.round((shapeSize / 5e6) * pointsPer10k));
         } else {
             targetPoints = Math.max(minPoints, Math.round((shapeSize / 1e4) * pointsPer10k));
         }
@@ -265,34 +284,47 @@ function processForResolution(geoJsonData, originalCount, resolutionConfig) {
         if (!simplify || !geometry || !geometry.coordinates) return geometry;
 
         let targetPointCount = calculateTargetPointCount(geometry.type, shapeSize);
-        const originalPointCount = getPointCount(geometry);
+        let originalPointCount = getPointCount(geometry);
         
         if (originalPointCount <= targetPointCount) return geometry;
-
-        const simplified = { ...geometry };
 
         if (['Polygon', 'MultiPolygon'].includes(geometry.type)) {
             if (shapeSize < resolutionConfig.minLakeArea) {
                 return null;
-            } else {
-                // Ensure at least X points for polygons
-                targetPointCount = Math.max(targetPointCount, resolutionConfig.minLakePoints);
             }
+
+            // Ensure at least X points for polygons
+            targetPointCount = Math.max(targetPointCount, resolutionConfig.minLakePoints);
+
+            if (geometry.type === 'MultiPolygon') {
+                // make every MultiPolygon to a polygon, keeping the largest polygon
+                const largestPolygon = geometry.coordinates.reduce((largest, current) => {
+                    const areaLargest = getPolygonArea(largest);
+                    const areaCurrent = getPolygonArea(current);
+                    return areaLargest > areaCurrent ? largest : current;
+                });
+                geometry.coordinates = largestPolygon;
+                geometry.type = 'Polygon';
+            }
+            
+            // only keep the first ring of the polygon
+            geometry.coordinates = [geometry.coordinates[0]]; 
+            originalPointCount = getPointCount(geometry);
+            if (originalPointCount <= targetPointCount) return geometry;
         }
         
+        const simplified = { ...geometry };
+        const step = Math.max(1, Math.floor((originalPointCount - 2) / (targetPointCount - 2)));
+
         if (geometry.type === 'LineString') {
-            const step = Math.max(1, Math.floor((originalPointCount - 2) / (targetPointCount - 2)));
             simplified.coordinates = simplifyCoordinateCountByStepSize(geometry.coordinates, step);
-        } else if (geometry.type === 'MultiLineString' || geometry.type === 'Polygon') {
-            const step = Math.max(1, Math.floor((originalPointCount - 2) / (targetPointCount - 2)));
+        } else if (geometry.type === 'MultiLineString') {
             simplified.coordinates = geometry.coordinates.map(lineString => 
                 simplifyCoordinateCountByStepSize(lineString, step)
             );
-        } else if (geometry.type === 'MultiPolygon') {
-            const step = Math.max(1, Math.floor((originalPointCount - 2) / (targetPointCount - 2)));
-            simplified.coordinates = geometry.coordinates.map(polygon =>
-                polygon.map(ring => simplifyCoordinateCountByStepSize(ring, step))
-            );
+        } else if (geometry.type === 'Polygon') {
+            // only keep the first ring and simplify it
+            simplified.coordinates = [simplifyCoordinateCountByStepSize(geometry.coordinates[0], step)];
         }
         
         return simplified;

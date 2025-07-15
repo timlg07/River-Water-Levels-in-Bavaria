@@ -87,14 +87,17 @@ function simplifyCoordinateCountByStepSize(coordinates, step) {
     return simplified;
 }
 
+function toNormalCase(name) {
+    if (!name || typeof name !== 'string') return "Unknown River";
+    return name.charAt(0).toUpperCase() + name.slice(1).toLowerCase();
+}
+
 // Helper function to extract and simplify names
 function extractMainName(properties) {
     let riverName = properties.name || properties.NAME || properties.waterway || 
                    properties.nameText || properties.NAM || "Unknown River";
-    
-    riverName = riverName.toLowerCase().replace(/^\w/, c => c.toUpperCase());
-    const name = riverName.replace(/ von .*|\(.*|;.*| bis .*/, "").trim();
-    return name;
+    const name = riverName.toLowerCase().replace(/ von .*|\(.*|;.*| unterhalb .*| oh\. .*| ab .*| i(m|n) .*| bis .*|^gewässer\:| abschnitt\:.*/, "").trim().replace(/,$/, '');
+    return toNormalCase(name);
 }
 
 // Helper function to determine feature type

@@ -398,6 +398,17 @@ async function addWaterLevelStations() {
         mapGroup.selectAll(".station").remove();
         mapGroup.selectAll(".station-label").remove();
         
+        // Add stations as circles with warning level colors
+        // Stations are colored based on their current warning level:
+        // - Blue: Normal water level
+        // - Yellow: Meldestufe 1 (Warning Level 1)
+        // - Orange: Meldestufe 2 (Warning Level 2) 
+        // - Deep Orange: Meldestufe 3 (Warning Level 3)
+        // - Red: Meldestufe 4+ (Warning Level 4+)
+        // - Gray: No data available
+        // - White: On hover (temporary)
+        // - Orange: When selected (temporary)
+        
         // Add stations as circles
         mapGroup.selectAll(".station")
             .data(stationData)
@@ -407,26 +418,43 @@ async function addWaterLevelStations() {
             .attr("cx", d => d.x)
             .attr("cy", d => d.y)
             .attr("r", window.currentStationSizes.base)
-            .style("fill", "#2196F3")
+            .style("fill", d => {
+                const warningLevel = getCurrentStationWarningLevel(d.id);
+                return getWarningLevelColor(warningLevel);
+            })
             .style("stroke", "#fff")
             .style("stroke-width", window.currentStationSizes.strokeWidth)
             .style("cursor", "pointer")
+            .attr("data-warning-level", d => getCurrentStationWarningLevel(d.id))
             .on("mouseover", function(event, d) {
-                // Highlight the station
+                // Highlight the station with white color on hover
                 const sizes = window.currentStationSizes || { hover: 3, hoverStrokeWidth: 0.75 };
                 d3.select(this)
-                    .style("fill", "#FF6B35")
+                    .style("fill", "#000")
                     .attr("r", sizes.hover)
                     .style("stroke-width", sizes.hoverStrokeWidth);
                 
                 tooltip.transition()
                     .duration(200)
                     .style("opacity", .9);
+                
+                // Get warning level for tooltip
+                const warningLevel = getCurrentStationWarningLevel(d.id);
+                let warningText = 'Unknown';
+                switch(warningLevel) {
+                    case 'normal': warningText = 'Normal'; break;
+                    case 'warning1': warningText = 'Meldestufe 1'; break;
+                    case 'warning2': warningText = 'Meldestufe 2'; break;
+                    case 'warning3': warningText = 'Meldestufe 3'; break;
+                    case 'warning4': warningText = 'Meldestufe 4+'; break;
+                    case 'no-data': warningText = 'No Data'; break;
+                }
                     
                 tooltip.html(`
                         <strong>${d.name}</strong>
                         <br><em>${d.river}</em>
                         <br>Station ID: ${d.id}
+                        <br>Warning Level: ${warningText}
                         <br>Coordinates: ${d.lat.toFixed(4)}°N, ${d.lon.toFixed(4)}°E
                         <br><em>Click to select this station</em>
                         `)
@@ -434,10 +462,11 @@ async function addWaterLevelStations() {
                     .style("top", (event.pageY - 28) + "px");
             })
             .on("mouseout", function(d) {
-                // Reset station appearance
+                // Reset station appearance to original warning level color
                 const sizes = window.currentStationSizes || { base: 2, strokeWidth: 0.5 };
+                const warningLevel = this.dataset.warningLevel || getCurrentStationWarningLevel(d.id);
                 d3.select(this)
-                    .style("fill", "#2196F3")
+                    .style("fill", getWarningLevelColor(warningLevel))
                     .attr("r", sizes.base)
                     .style("stroke-width", sizes.strokeWidth);
                 
@@ -499,9 +528,12 @@ function updateStationSelection(selectedSensorId) {
         hoverStrokeWidth: 0.75 
     };
     
-    // Reset all stations to normal appearance
+    // Reset all stations to normal appearance with their warning level colors
     mapGroup.selectAll(".station")
-        .style("fill", "#2196F3")
+        .style("fill", function(d) {
+            const warningLevel = getCurrentStationWarningLevel(d.id);
+            return getWarningLevelColor(warningLevel);
+        })
         .attr("r", sizes.base)
         .style("stroke-width", sizes.strokeWidth);
     
@@ -511,7 +543,7 @@ function updateStationSelection(selectedSensorId) {
     
     if (!selectedStation.empty()) {
         selectedStation
-            .style("fill", "#FF6B35")
+            .style("fill", "#fff")
             .attr("r", sizes.selected)
             .style("stroke-width", sizes.hoverStrokeWidth);
 
@@ -586,6 +618,8 @@ window.resetView = resetView;
 window.zoomIn = zoomIn;
 window.zoomOut = zoomOut;
 window.changeLevelOfDetail = changeLevelOfDetail;
+window.updateStationSelection = updateStationSelection;
+window.refreshWaterLevelStations = refreshWaterLevelStations;
 
 // Initialize LOD info on page load
 document.addEventListener('DOMContentLoaded', function() {
@@ -610,12 +644,23 @@ function updateStationSizes(zoomScale) {
     const adjustedHoverSize = Math.max(1.5, hoverSize * scaleFactor);
     const adjustedSelectedSize = Math.max(1.5, selectedSize * scaleFactor);
     
-    // Update all station circles with smooth transitions
+    // Update all station circles with smooth transitions, preserving their warning level colors
     mapGroup.selectAll(".station")
         .transition()
         .duration(200)
         .attr("r", adjustedBaseSize)
-        .style("stroke-width", Math.max(0.2, 0.5 * scaleFactor));
+        .style("stroke-width", Math.max(0.2, 0.5 * scaleFactor))
+        .style("fill", function(d) {
+            // Preserve warning level colors unless station is selected
+            const currentFill = d3.select(this).style("fill");
+            if (currentFill === "rgb(0, 0, 0)") {
+                return "#000";
+            } else {
+                // Normal station - use warning level color
+                const warningLevel = getCurrentStationWarningLevel(d.id);
+                return getWarningLevelColor(warningLevel);
+            }
+        });
     
     // Update any currently selected stations to maintain their highlighting
     const selectedStations = mapGroup.selectAll(".station")
@@ -645,3 +690,87 @@ function updateStationSizes(zoomScale) {
         console.log(`Zoom: ${zoomScale.toFixed(2)}, Scale Factor: ${scaleFactor.toFixed(2)}, Base Size: ${adjustedBaseSize.toFixed(2)}`);
     }
 }
+
+// Function to get color based on warning level
+function getWarningLevelColor(warningLevel) {
+    switch (warningLevel) {
+        case 'warning1':
+            return '#FFC107'; // Yellow for Meldestufe 1 (rgba(255, 193, 7))
+        case 'warning2':
+            return '#FF9800'; // Orange for Meldestufe 2 (rgba(255, 152, 0))
+        case 'warning3':
+            return '#FF5722'; // Deep Orange for Meldestufe 3 (rgba(255, 87, 34))
+        case 'warning4':
+            return '#F44336'; // Red for Meldestufe 4+ (rgba(244, 67, 54))
+        case 'no-data':
+        case 'normal':
+        default:
+            return '#2196F3'; // Blue for normal (rgba(33, 150, 243))
+    }
+}
+
+// Function to get current water level and warning level for a station
+function getCurrentStationWarningLevel(stationId) {
+    if (!window.dateSelector) return 'no-data';
+    
+    // Get current date or selected date
+    const currentDate = window.dateSelector.selectedDate || new Date();
+    const year = currentDate.getFullYear();
+    
+    // Format date key as used in dateSelector (YYYY-MM-DD)
+    const dateKey = currentDate.toISOString().split('T')[0];
+    
+    // Check if this station is currently selected and has water level data
+    if (window.dateSelector.selectedSensor === stationId && window.dateSelector.waterLevels) {
+        const waterLevelData = window.dateSelector.waterLevels[dateKey];
+        if (waterLevelData && waterLevelData.level) {
+            return waterLevelData.level;
+        }
+    }
+    
+    // If no specific data available, try to get warning level from raw data
+    const rawData = window.dateSelector.rawWaterData[year];
+    if (rawData && rawData.sensors && rawData.sensors[stationId]) {
+        const stationData = rawData.sensors[stationId];
+        if (stationData.measurements && Array.isArray(stationData.measurements)) {
+            // Find measurement for current date
+            const measurement = stationData.measurements.find(m => {
+                if (m.datum) {
+                    const measurementDate = new Date(m.datum).toISOString().split('T')[0];
+                    return measurementDate === dateKey;
+                }
+                return false;
+            });
+            
+            if (measurement && measurement.mittelwert && !isNaN(measurement.mittelwert)) {
+                return window.dateSelector.getWarningLevel(measurement.mittelwert, stationId);
+            }
+        }
+    }
+    
+    return 'no-data';
+}
+
+// Function to update station colors based on current warning levels
+function updateStationColors() {
+    mapGroup.selectAll(".station")
+        .style("fill", function(d) {
+            // Don't change color if station is currently being hovered or selected
+            const currentFill = d3.select(this).style("fill");
+            if (currentFill === "rgb(0, 0, 0)") {
+                return currentFill;
+            }
+            
+            // Update to current warning level color
+            const warningLevel = getCurrentStationWarningLevel(d.id);
+            return getWarningLevelColor(warningLevel);
+        })
+        .attr("data-warning-level", d => getCurrentStationWarningLevel(d.id));
+    
+    if (window.debug) {
+        console.log('Station colors updated based on current warning levels');
+    }
+}
+
+// Make the function globally available for external calls
+window.updateStationColors = updateStationColors;

@@ -964,6 +964,12 @@ class DateSelector {
         console.log('Date selected:', date);
         // Update the graph marker for the selected date
         this.updateSelectedDateMarker();
+        
+        // Update station colors on the map when date changes
+        if (window.updateStationColors) {
+            window.updateStationColors();
+        }
+        
         // Add your custom date selection logic here
     }
     
@@ -981,6 +987,11 @@ class DateSelector {
         // Update map station highlighting if map functions are available
         if (window.updateStationSelection) {
             window.updateStationSelection(sensorId);
+        }
+        
+        // Update station colors on the map when sensor changes
+        if (window.updateStationColors) {
+            setTimeout(() => window.updateStationColors(), 200);
         }
         
         // Add your custom measuring point change logic here

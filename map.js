@@ -17,11 +17,11 @@ const tooltip = d3.select("#map-tooltip");
 
 // Initialize station sizes for dynamic scaling
 window.currentStationSizes = {
-    base: 3.5,
-    hover: 4,
-    selected: 3,
-    strokeWidth: 0.5,
-    hoverStrokeWidth: 0.75
+    base: 3,
+    hover: 3.25,
+    selected: 6,
+    strokeWidth: 1,
+    hoverStrokeWidth: 1
 };
 
 // Projection for Germany/Bavaria
@@ -426,12 +426,15 @@ async function addWaterLevelStations() {
             .style("stroke-width", window.currentStationSizes.strokeWidth)
             .style("cursor", "pointer")
             .attr("data-warning-level", d => getCurrentStationWarningLevel(d.id))
+            .attr("data-selected", false)
             .on("mouseover", function(event, d) {
                 // Highlight the station with white color on hover
-                const sizes = window.currentStationSizes || { hover: 3, hoverStrokeWidth: 0.75 };
+                const sizes = window.currentStationSizes;
                 d3.select(this)
                     .style("fill", "#000")
-                    .attr("r", sizes.hover)
+                    .attr("r", function() {
+                        return this.dataset.selected === 'true' ? sizes.selected : sizes.hover;
+                    })
                     .style("stroke-width", sizes.hoverStrokeWidth);
                 
                 tooltip.transition()
@@ -463,11 +466,13 @@ async function addWaterLevelStations() {
             })
             .on("mouseout", function(d) {
                 // Reset station appearance to original warning level color
-                const sizes = window.currentStationSizes || { base: 2, strokeWidth: 0.5 };
-                const warningLevel = this.dataset.warningLevel || getCurrentStationWarningLevel(d.id);
+                const sizes = window.currentStationSizes;
+                const warningLevel = this.dataset.warningLevel;
                 d3.select(this)
-                    .style("fill", getWarningLevelColor(warningLevel))
-                    .attr("r", sizes.base)
+                    .style("fill", this.dataset.selected === 'true' ? '#000' : getWarningLevelColor(warningLevel))
+                    .attr("r", function() {
+                        return this.dataset.selected === 'true' ? sizes.selected : sizes.base;
+                    })
                     .style("stroke-width", sizes.strokeWidth);
                 
                 tooltip.transition()
@@ -521,15 +526,11 @@ function updateStationCount(count) {
 function updateStationSelection(selectedSensorId) {
     if (!selectedSensorId) return;
     
-    const sizes = window.currentStationSizes || { 
-        base: 2, 
-        selected: 3, 
-        strokeWidth: 0.5, 
-        hoverStrokeWidth: 0.75 
-    };
+    const sizes = window.currentStationSizes;
     
     // Reset all stations to normal appearance with their warning level colors
     mapGroup.selectAll(".station")
+        .attr("data-selected", false)
         .style("fill", function(d) {
             const warningLevel = getCurrentStationWarningLevel(d.id);
             return getWarningLevelColor(warningLevel);
@@ -543,14 +544,15 @@ function updateStationSelection(selectedSensorId) {
     
     if (!selectedStation.empty()) {
         selectedStation
-            .style("fill", "#fff")
+            .attr("data-selected", true)
+            .style("fill", "#000")
             .attr("r", sizes.selected)
             .style("stroke-width", sizes.hoverStrokeWidth);
 
         // Zoom to the selected station
         const stationData = selectedStation.datum();
         if (stationData && stationData.x !== undefined && stationData.y !== undefined) {
-            const scale = 4; // Zoom level for focusing on station
+            const scale = 7; // Zoom level for focusing on station
             const translate = [width / 2 - scale * stationData.x, height / 2 - scale * stationData.y];
 
             svg.transition()
@@ -583,10 +585,8 @@ async function initMap() {
     const bavaria = await loadMap();
     if (bavaria) {
         drawMap(bavaria);
-        // Add rivers first so they appear under cities
-        await addRiversFromGeoJSON(bavaria);
-        await addCitiesFromGeoJSON(bavaria);
-        // Add water level stations
+        await addCitiesFromGeoJSON();
+        await addRiversFromGeoJSON();
         await addWaterLevelStations();
     } else {
         showError("Failed to load Bavaria map data. Please check your internet connection or try again later.");
@@ -633,39 +633,28 @@ initMap();
 function updateStationSizes(zoomScale) {
     // Calculate size inversely proportional to zoom level
     // Base size is 2, but it scales down as we zoom in
-    const baseSize = 2;
-    const hoverSize = 3;
-    const selectedSize = 3;
+    const baseSize = 3;
+    const hoverSize = 3.25;
+    const selectedSize = 6;
     
     // Scale factor - as zoom increases, size decreases
     // Using a smoother curve for better visual experience
-    const scaleFactor = Math.max(0.2, Math.min(2, 1 / Math.pow(zoomScale, 0.6)));
-    const adjustedBaseSize = Math.max(1, baseSize * scaleFactor);
-    const adjustedHoverSize = Math.max(1.5, hoverSize * scaleFactor);
-    const adjustedSelectedSize = Math.max(1.5, selectedSize * scaleFactor);
+    const scaleFactor = Math.max(0.05, Math.min(4, 1 / Math.pow(zoomScale, 0.5)));
+    const adjustedBaseSize = Math.max(.5, baseSize * scaleFactor);
+    const adjustedHoverSize = Math.max(.55, hoverSize * scaleFactor);
+    const adjustedSelectedSize = Math.max(.8, selectedSize * scaleFactor);
     
     // Update all station circles with smooth transitions, preserving their warning level colors
     mapGroup.selectAll(".station")
         .transition()
         .duration(200)
         .attr("r", adjustedBaseSize)
-        .style("stroke-width", Math.max(0.2, 0.5 * scaleFactor))
-        .style("fill", function(d) {
-            // Preserve warning level colors unless station is selected
-            const currentFill = d3.select(this).style("fill");
-            if (currentFill === "rgb(0, 0, 0)") {
-                return "#000";
-            } else {
-                // Normal station - use warning level color
-                const warningLevel = getCurrentStationWarningLevel(d.id);
-                return getWarningLevelColor(warningLevel);
-            }
-        });
+        .style("stroke-width", Math.max(0.2, 0.5 * scaleFactor));
     
     // Update any currently selected stations to maintain their highlighting
     const selectedStations = mapGroup.selectAll(".station")
         .filter(function() { 
-            return d3.select(this).style("fill") === "rgb(255, 107, 53)"; // #FF6B35 in RGB
+            return this.dataset.selected === 'true';
         });
     
     if (!selectedStations.empty()) {

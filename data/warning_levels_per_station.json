@@ -1,0 +1,5873 @@
+{
+  "metadata": {
+    "scrapedAt": "2025-07-16T15:10:41.822Z",
+    "totalSensors": 544,
+    "successfullyProcessed": 537,
+    "failed": 7,
+    "source": "https://www.hnd.bayern.de/"
+  },
+  "sensors": {
+    "10032009": {
+      "sensorId": "10032009",
+      "warningLevels": {
+        "meldestufe1": 260,
+        "meldestufe2": 290,
+        "meldestufe3": 330,
+        "meldestufe4": 420
+      },
+      "lastMeasurement": {
+        "value": 110,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 110 cm"
+      },
+      "hochwassergefahrflaeche": 370
+    },
+    "10035801": {
+      "sensorId": "10035801",
+      "warningLevels": {
+        "meldestufe1": 500,
+        "meldestufe2": 560,
+        "meldestufe3": 620
+      },
+      "lastMeasurement": {
+        "value": 257,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 257 cm"
+      },
+      "hochwassergefahrflaeche": 560
+    },
+    "10039802": {
+      "sensorId": "10039802",
+      "warningLevels": {
+        "meldestufe1": 340,
+        "meldestufe2": 460,
+        "meldestufe3": 500,
+        "meldestufe4": 540
+      },
+      "lastMeasurement": {
+        "value": 40,
+        "rawText": "Letzter Messwert vom 16.07.25 16:45 Uhr: 40 cm"
+      },
+      "hochwassergefahrflaeche": 580
+    },
+    "10043708": {
+      "sensorId": "10043708",
+      "warningLevels": {
+        "meldestufe1": 380,
+        "meldestufe2": 410,
+        "meldestufe3": 460,
+        "meldestufe4": 600
+      },
+      "lastMeasurement": {
+        "value": 181,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 181 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "10046105": {
+      "sensorId": "10046105",
+      "warningLevels": {
+        "meldestufe1": 440,
+        "meldestufe3": 550,
+        "meldestufe4": 620
+      },
+      "lastMeasurement": {
+        "value": 155,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 155 cm"
+      },
+      "hochwassergefahrflaeche": 660
+    },
+    "10049001": {
+      "sensorId": "10049001",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 130,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 130 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "10051105": {
+      "sensorId": "10051105",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 286,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 286 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "10053009": {
+      "sensorId": "10053009",
+      "warningLevels": {
+        "meldestufe1": 460,
+        "meldestufe2": 490,
+        "meldestufe3": 540,
+        "meldestufe4": 600
+      },
+      "lastMeasurement": {
+        "value": 237,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 237 cm"
+      },
+      "hochwassergefahrflaeche": 680
+    },
+    "10054500": {
+      "sensorId": "10054500",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 263,
+        "rawText": "Letzter Messwert vom 16.07.25 16:45 Uhr: 263 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "10056302": {
+      "sensorId": "10056302",
+      "warningLevels": {
+        "meldestufe1": 450,
+        "meldestufe2": 480,
+        "meldestufe3": 550,
+        "meldestufe4": 610
+      },
+      "lastMeasurement": {
+        "value": 168,
+        "rawText": "Letzter Messwert vom 16.07.25 16:45 Uhr: 168 cm"
+      },
+      "hochwassergefahrflaeche": 640
+    },
+    "10062000": {
+      "sensorId": "10062000",
+      "warningLevels": {
+        "meldestufe1": 440,
+        "meldestufe2": 470,
+        "meldestufe3": 530,
+        "meldestufe4": 570
+      },
+      "lastMeasurement": {
+        "value": 291,
+        "rawText": "Letzter Messwert vom 16.07.25 16:45 Uhr: 291 cm"
+      },
+      "hochwassergefahrflaeche": 740
+    },
+    "10068006": {
+      "sensorId": "10068006",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 317,
+        "rawText": "Letzter Messwert vom 16.07.25 16:45 Uhr: 317 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "10074009": {
+      "sensorId": "10074009",
+      "warningLevels": {
+        "meldestufe1": 470,
+        "meldestufe2": 490,
+        "meldestufe3": 580,
+        "meldestufe4": 630
+      },
+      "lastMeasurement": {
+        "value": 146,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 146 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "10078000": {
+      "sensorId": "10078000",
+      "warningLevels": {
+        "meldestufe1": 580,
+        "meldestufe2": 600,
+        "meldestufe3": 730,
+        "meldestufe4": 780
+      },
+      "lastMeasurement": {
+        "value": 285,
+        "rawText": "Letzter Messwert vom 16.07.25 16:45 Uhr: 285 cm"
+      },
+      "hochwassergefahrflaeche": 920
+    },
+    "10088003": {
+      "sensorId": "10088003",
+      "warningLevels": {
+        "meldestufe1": 480,
+        "meldestufe2": 510,
+        "meldestufe3": 550,
+        "meldestufe4": 610
+      },
+      "lastMeasurement": {
+        "value": 208,
+        "rawText": "Letzter Messwert vom 16.07.25 16:45 Uhr: 208 cm"
+      },
+      "hochwassergefahrflaeche": 790
+    },
+    "10089006": {
+      "sensorId": "10089006",
+      "warningLevels": {
+        "meldestufe1": 460,
+        "meldestufe2": 470,
+        "meldestufe3": 540,
+        "meldestufe4": 590
+      },
+      "lastMeasurement": {
+        "value": 303,
+        "rawText": "Letzter Messwert vom 16.07.25 16:45 Uhr: 303 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "10091008": {
+      "sensorId": "10091008",
+      "warningLevels": {
+        "meldestufe1": 700,
+        "meldestufe2": 740,
+        "meldestufe3": 770,
+        "meldestufe4": 850
+      },
+      "lastMeasurement": {
+        "value": 441,
+        "rawText": "Letzter Messwert vom 16.07.25 16:45 Uhr: 441 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "10092000": {
+      "sensorId": "10092000",
+      "warningLevels": {
+        "meldestufe1": 700,
+        "meldestufe2": 740,
+        "meldestufe3": 770,
+        "meldestufe4": 850
+      },
+      "lastMeasurement": {
+        "value": 458,
+        "rawText": "Letzter Messwert vom 16.07.25 16:45 Uhr: 458 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "11400505": {
+      "sensorId": "11400505",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 61,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 61 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "11401009": {
+      "sensorId": "11401009",
+      "warningLevels": {
+        "meldestufe1": 200,
+        "meldestufe2": 240,
+        "meldestufe3": 260,
+        "meldestufe4": 300
+      },
+      "lastMeasurement": {
+        "value": 72,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 72 cm"
+      },
+      "hochwassergefahrflaeche": 320
+    },
+    "11402001": {
+      "sensorId": "11402001",
+      "warningLevels": {
+        "meldestufe1": 350,
+        "meldestufe2": 400,
+        "meldestufe3": 450,
+        "meldestufe4": 550
+      },
+      "lastMeasurement": {
+        "value": 112,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 112 cm"
+      },
+      "hochwassergefahrflaeche": 570
+    },
+    "11405000": {
+      "sensorId": "11405000",
+      "warningLevels": {
+        "meldestufe1": 500,
+        "meldestufe2": 525,
+        "meldestufe3": 630
+      },
+      "lastMeasurement": {
+        "value": 256,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 256 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "11411104": {
+      "sensorId": "11411104",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 15,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 15 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "11412107": {
+      "sensorId": "11412107",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 45,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 45 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "11415003": {
+      "sensorId": "11415003",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 0,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 0 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "11416006": {
+      "sensorId": "11416006",
+      "warningLevels": {},
+      "lastMeasurement": null,
+      "hochwassergefahrflaeche": null
+    },
+    "11417100": {
+      "sensorId": "11417100",
+      "warningLevels": {},
+      "lastMeasurement": null,
+      "hochwassergefahrflaeche": null
+    },
+    "11418250": {
+      "sensorId": "11418250",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 23,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 23 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "11419004": {
+      "sensorId": "11419004",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 11,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 11 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "11425200": {
+      "sensorId": "11425200",
+      "warningLevels": {
+        "meldestufe1": 120,
+        "meldestufe2": 160,
+        "meldestufe3": 190,
+        "meldestufe4": 230
+      },
+      "lastMeasurement": {
+        "value": 36,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 36 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "11427603": {
+      "sensorId": "11427603",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 104,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 104 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "11432002": {
+      "sensorId": "11432002",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 38,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 38 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "11434008": {
+      "sensorId": "11434008",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 8,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 8 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "11438015": {
+      "sensorId": "11438015",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 35,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 35 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "11443009": {
+      "sensorId": "11443009",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 14,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 14 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "11445004": {
+      "sensorId": "11445004",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 13,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 13 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "11455201": {
+      "sensorId": "11455201",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 10,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 10 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "11465001": {
+      "sensorId": "11465001",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 18,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 18 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "11495002": {
+      "sensorId": "11495002",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 69,
+        "rawText": "Letzter Messwert vom 16.07.25 16:45 Uhr: 69 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "11498000": {
+      "sensorId": "11498000",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 259,
+        "rawText": "Letzter Messwert vom 16.07.25 11:00 Uhr: 259 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "11548007": {
+      "sensorId": "11548007",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 74,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 74 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "11582300": {
+      "sensorId": "11582300",
+      "warningLevels": {
+        "meldestufe1": 200,
+        "meldestufe2": 230,
+        "meldestufe3": 250,
+        "meldestufe4": 270
+      },
+      "lastMeasurement": {
+        "value": 105,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 105 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "11583303": {
+      "sensorId": "11583303",
+      "warningLevels": {
+        "meldestufe1": 140,
+        "meldestufe2": 190,
+        "meldestufe3": 220,
+        "meldestufe4": 250
+      },
+      "lastMeasurement": {
+        "value": 54,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 54 cm"
+      },
+      "hochwassergefahrflaeche": 240
+    },
+    "11584000": {
+      "sensorId": "11584000",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 56,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 56 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "11605009": {
+      "sensorId": "11605009",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 29,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 29 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "11605202": {
+      "sensorId": "11605202",
+      "warningLevels": {
+        "meldestufe1": 120,
+        "meldestufe2": 140,
+        "meldestufe3": 160,
+        "meldestufe4": 180
+      },
+      "lastMeasurement": {
+        "value": 24,
+        "rawText": "Letzter Messwert vom 16.07.25 16:45 Uhr: 24 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "11609000": {
+      "sensorId": "11609000",
+      "warningLevels": {
+        "meldestufe1": 360,
+        "meldestufe2": 400,
+        "meldestufe3": 430,
+        "meldestufe4": 490
+      },
+      "lastMeasurement": {
+        "value": 198,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 198 cm"
+      },
+      "hochwassergefahrflaeche": 440
+    },
+    "11649004": {
+      "sensorId": "11649004",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 33,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 33 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "11689508": {
+      "sensorId": "11689508",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 49,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 49 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "11723504": {
+      "sensorId": "11723504",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 66,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 66 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "11744005": {
+      "sensorId": "11744005",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 60,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 60 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "11802509": {
+      "sensorId": "11802509",
+      "warningLevels": {
+        "meldestufe1": 90,
+        "meldestufe2": 120,
+        "meldestufe3": 160,
+        "meldestufe4": 190
+      },
+      "lastMeasurement": {
+        "value": 28,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 28 cm"
+      },
+      "hochwassergefahrflaeche": 180
+    },
+    "11805008": {
+      "sensorId": "11805008",
+      "warningLevels": {
+        "meldestufe1": 240,
+        "meldestufe2": 290,
+        "meldestufe3": 340,
+        "meldestufe4": 370
+      },
+      "lastMeasurement": {
+        "value": 103,
+        "rawText": "Letzter Messwert vom 16.07.25 16:15 Uhr: 103 cm"
+      },
+      "hochwassergefahrflaeche": 380
+    },
+    "11808006": {
+      "sensorId": "11808006",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 58,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 58 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "11809009": {
+      "sensorId": "11809009",
+      "warningLevels": {
+        "meldestufe1": 300,
+        "meldestufe2": 350,
+        "meldestufe3": 400,
+        "meldestufe4": 480
+      },
+      "lastMeasurement": {
+        "value": 119,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 119 cm"
+      },
+      "hochwassergefahrflaeche": 500
+    },
+    "11840508": {
+      "sensorId": "11840508",
+      "warningLevels": {
+        "meldestufe1": 140,
+        "meldestufe2": 160,
+        "meldestufe3": 180,
+        "meldestufe4": 200
+      },
+      "lastMeasurement": {
+        "value": 6,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 6 cm"
+      },
+      "hochwassergefahrflaeche": 210
+    },
+    "11864007": {
+      "sensorId": "11864007",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 49,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 49 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "11921701": {
+      "sensorId": "11921701",
+      "warningLevels": {
+        "meldestufe1": 85,
+        "meldestufe2": 115,
+        "meldestufe3": 150,
+        "meldestufe4": 170
+      },
+      "lastMeasurement": {
+        "value": 25,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 25 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "11924007": {
+      "sensorId": "11924007",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 79,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 79 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "11942009": {
+      "sensorId": "11942009",
+      "warningLevels": {
+        "meldestufe1": 150,
+        "meldestufe2": 200,
+        "meldestufe3": 230,
+        "meldestufe4": 260
+      },
+      "lastMeasurement": {
+        "value": 60,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 60 cm"
+      },
+      "hochwassergefahrflaeche": 310
+    },
+    "11944004": {
+      "sensorId": "11944004",
+      "warningLevels": {
+        "meldestufe1": 85,
+        "meldestufe2": 110,
+        "meldestufe3": 120,
+        "meldestufe4": 130
+      },
+      "lastMeasurement": {
+        "value": 26,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 26 cm"
+      },
+      "hochwassergefahrflaeche": 160
+    },
+    "11946000": {
+      "sensorId": "11946000",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 47,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 47 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "12001006": {
+      "sensorId": "12001006",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 108,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 108 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "12002009": {
+      "sensorId": "12002009",
+      "warningLevels": {
+        "meldestufe1": 310,
+        "meldestufe2": 430,
+        "meldestufe4": 490
+      },
+      "lastMeasurement": {
+        "value": 139,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 139 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "12003001": {
+      "sensorId": "12003001",
+      "warningLevels": {
+        "meldestufe1": 260,
+        "meldestufe3": 430
+      },
+      "lastMeasurement": {
+        "value": 128,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 128 cm"
+      },
+      "hochwassergefahrflaeche": 280
+    },
+    "12003500": {
+      "sensorId": "12003500",
+      "warningLevels": {
+        "meldestufe1": 250,
+        "meldestufe2": 350,
+        "meldestufe3": 420,
+        "meldestufe4": 500
+      },
+      "lastMeasurement": {
+        "value": 131,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 131 cm"
+      },
+      "hochwassergefahrflaeche": 300
+    },
+    "12006000": {
+      "sensorId": "12006000",
+      "warningLevels": {
+        "meldestufe1": 370,
+        "meldestufe2": 470,
+        "meldestufe3": 490,
+        "meldestufe4": 550
+      },
+      "lastMeasurement": {
+        "value": 71,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 71 cm"
+      },
+      "hochwassergefahrflaeche": 360
+    },
+    "12183005": {
+      "sensorId": "12183005",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 117,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 117 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "12313009": {
+      "sensorId": "12313009",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 53,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 53 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "12314001": {
+      "sensorId": "12314001",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 16,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 16 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "12321007": {
+      "sensorId": "12321007",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 57,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 57 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "12327003": {
+      "sensorId": "12327003",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 24,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 24 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "12335001": {
+      "sensorId": "12335001",
+      "warningLevels": {
+        "meldestufe1": 140,
+        "meldestufe3": 170
+      },
+      "lastMeasurement": {
+        "value": 47,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 47 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "12393201": {
+      "sensorId": "12393201",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 109,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 109 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "12401004": {
+      "sensorId": "12401004",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 20,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 20 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "12402007": {
+      "sensorId": "12402007",
+      "warningLevels": {
+        "meldestufe1": 130
+      },
+      "lastMeasurement": {
+        "value": 36,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 36 cm"
+      },
+      "hochwassergefahrflaeche": 200
+    },
+    "12404002": {
+      "sensorId": "12404002",
+      "warningLevels": {
+        "meldestufe1": 170,
+        "meldestufe2": 200,
+        "meldestufe3": 250,
+        "meldestufe4": 300
+      },
+      "lastMeasurement": {
+        "value": 67,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 67 cm"
+      },
+      "hochwassergefahrflaeche": 250
+    },
+    "12404705": {
+      "sensorId": "12404705",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 37,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 37 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "12405005": {
+      "sensorId": "12405005",
+      "warningLevels": {
+        "meldestufe1": 230,
+        "meldestufe2": 280,
+        "meldestufe3": 350
+      },
+      "lastMeasurement": {
+        "value": 81,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 81 cm"
+      },
+      "hochwassergefahrflaeche": 340
+    },
+    "12406008": {
+      "sensorId": "12406008",
+      "warningLevels": {
+        "meldestufe1": 200,
+        "meldestufe2": 350,
+        "meldestufe3": 420
+      },
+      "lastMeasurement": {
+        "value": 64,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 64 cm"
+      },
+      "hochwassergefahrflaeche": 280
+    },
+    "12407000": {
+      "sensorId": "12407000",
+      "warningLevels": {
+        "meldestufe1": 250,
+        "meldestufe2": 350,
+        "meldestufe3": 450,
+        "meldestufe4": 520
+      },
+      "lastMeasurement": {
+        "value": 55,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 55 cm"
+      },
+      "hochwassergefahrflaeche": 440
+    },
+    "12412000": {
+      "sensorId": "12412000",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 8,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 8 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "12418007": {
+      "sensorId": "12418007",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 45,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 45 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "12425002": {
+      "sensorId": "12425002",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 53,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 53 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "12433102": {
+      "sensorId": "12433102",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 29,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 29 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "12445000": {
+      "sensorId": "12445000",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 38,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 38 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "12465007": {
+      "sensorId": "12465007",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 24,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 24 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "12483009": {
+      "sensorId": "12483009",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 60,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 60 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "12483100": {
+      "sensorId": "12483100",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 9,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 9 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "13191030": {
+      "sensorId": "13191030",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 41,
+        "rawText": "Letzter Messwert vom 16.07.25 16:45 Uhr: 41 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "13201000": {
+      "sensorId": "13201000",
+      "warningLevels": {
+        "meldestufe1": 90,
+        "meldestufe2": 120,
+        "meldestufe3": 140,
+        "meldestufe4": 180
+      },
+      "lastMeasurement": {
+        "value": 35,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 35 cm"
+      },
+      "hochwassergefahrflaeche": 210
+    },
+    "13202003": {
+      "sensorId": "13202003",
+      "warningLevels": {
+        "meldestufe1": 120,
+        "meldestufe2": 160,
+        "meldestufe3": 200,
+        "meldestufe4": 260
+      },
+      "lastMeasurement": {
+        "value": 46,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 46 cm"
+      },
+      "hochwassergefahrflaeche": 240
+    },
+    "13204555": {
+      "sensorId": "13204555",
+      "warningLevels": {
+        "meldestufe1": 135,
+        "meldestufe2": 155,
+        "meldestufe3": 200,
+        "meldestufe4": 265
+      },
+      "lastMeasurement": {
+        "value": 53,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 53 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "13206004": {
+      "sensorId": "13206004",
+      "warningLevels": {
+        "meldestufe1": 240,
+        "meldestufe2": 260,
+        "meldestufe3": 310,
+        "meldestufe4": 330
+      },
+      "lastMeasurement": {
+        "value": 111,
+        "rawText": "Letzter Messwert vom 16.07.25 16:45 Uhr: 111 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "13208000": {
+      "sensorId": "13208000",
+      "warningLevels": {
+        "meldestufe1": 130,
+        "meldestufe2": 170,
+        "meldestufe3": 190,
+        "meldestufe4": 250
+      },
+      "lastMeasurement": {
+        "value": 67,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 67 cm"
+      },
+      "hochwassergefahrflaeche": 190
+    },
+    "13208509": {
+      "sensorId": "13208509",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 148,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 148 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "13217000": {
+      "sensorId": "13217000",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 59,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 59 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "13227000": {
+      "sensorId": "13227000",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 30,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 30 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "13242008": {
+      "sensorId": "13242008",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 36,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 36 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "13242507": {
+      "sensorId": "13242507",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 51,
+        "rawText": "Letzter Messwert vom 16.07.25 16:15 Uhr: 51 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "13321002": {
+      "sensorId": "13321002",
+      "warningLevels": {
+        "meldestufe1": 120,
+        "meldestufe3": 160,
+        "meldestufe4": 210
+      },
+      "lastMeasurement": {
+        "value": 20,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 20 cm"
+      },
+      "hochwassergefahrflaeche": 350
+    },
+    "13322005": {
+      "sensorId": "13322005",
+      "warningLevels": {
+        "meldestufe1": 210,
+        "meldestufe2": 265,
+        "meldestufe3": 300,
+        "meldestufe4": 320
+      },
+      "lastMeasurement": {
+        "value": 128,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 128 cm"
+      },
+      "hochwassergefahrflaeche": 360
+    },
+    "13323955": {
+      "sensorId": "13323955",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 14,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 14 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "13325207": {
+      "sensorId": "13325207",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 16,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 16 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "13325502": {
+      "sensorId": "13325502",
+      "warningLevels": {
+        "meldestufe1": 230,
+        "meldestufe2": 260,
+        "meldestufe4": 280
+      },
+      "lastMeasurement": {
+        "value": 110,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 110 cm"
+      },
+      "hochwassergefahrflaeche": 280
+    },
+    "13327655": {
+      "sensorId": "13327655",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 23,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 23 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "13327855": {
+      "sensorId": "13327855",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 24,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 24 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "13400903": {
+      "sensorId": "13400903",
+      "warningLevels": {
+        "meldestufe1": 120,
+        "meldestufe2": 160,
+        "meldestufe3": 190,
+        "meldestufe4": 210
+      },
+      "lastMeasurement": {
+        "value": 26,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 26 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "13402807": {
+      "sensorId": "13402807",
+      "warningLevels": {
+        "meldestufe1": 220,
+        "meldestufe2": 260,
+        "meldestufe3": 320,
+        "meldestufe4": 340
+      },
+      "lastMeasurement": {
+        "value": 106,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 106 cm"
+      },
+      "hochwassergefahrflaeche": 350
+    },
+    "13405408": {
+      "sensorId": "13405408",
+      "warningLevels": {
+        "meldestufe1": 270,
+        "meldestufe2": 310,
+        "meldestufe3": 360,
+        "meldestufe4": 390
+      },
+      "lastMeasurement": {
+        "value": 140,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 140 cm"
+      },
+      "hochwassergefahrflaeche": 390
+    },
+    "13406105": {
+      "sensorId": "13406105",
+      "warningLevels": {
+        "meldestufe1": 220,
+        "meldestufe2": 280,
+        "meldestufe3": 320,
+        "meldestufe4": 360
+      },
+      "lastMeasurement": {
+        "value": 75,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 75 cm"
+      },
+      "hochwassergefahrflaeche": 370
+    },
+    "13406555": {
+      "sensorId": "13406555",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 38,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 38 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "13407200": {
+      "sensorId": "13407200",
+      "warningLevels": {
+        "meldestufe1": 230,
+        "meldestufe2": 280,
+        "meldestufe3": 360,
+        "meldestufe4": 390
+      },
+      "lastMeasurement": {
+        "value": 115,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 115 cm"
+      },
+      "hochwassergefahrflaeche": 370
+    },
+    "13407902": {
+      "sensorId": "13407902",
+      "warningLevels": {
+        "meldestufe1": 180,
+        "meldestufe2": 210,
+        "meldestufe3": 250,
+        "meldestufe4": 290
+      },
+      "lastMeasurement": {
+        "value": 31,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 31 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "13424901": {
+      "sensorId": "13424901",
+      "warningLevels": {
+        "meldestufe1": 80,
+        "meldestufe2": 120,
+        "meldestufe3": 140,
+        "meldestufe4": 170
+      },
+      "lastMeasurement": {
+        "value": 16,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 16 cm"
+      },
+      "hochwassergefahrflaeche": 160
+    },
+    "13450300": {
+      "sensorId": "13450300",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 9,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 9 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "13455020": {
+      "sensorId": "13455020",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 11,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 11 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "13465002": {
+      "sensorId": "13465002",
+      "warningLevels": {
+        "meldestufe1": 190,
+        "meldestufe2": 230,
+        "meldestufe3": 280
+      },
+      "lastMeasurement": {
+        "value": 15,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 15 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "13483004": {
+      "sensorId": "13483004",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 22,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 22 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "13922002": {
+      "sensorId": "13922002",
+      "warningLevels": {
+        "meldestufe1": 100,
+        "meldestufe2": 160,
+        "meldestufe3": 200,
+        "meldestufe4": 260
+      },
+      "lastMeasurement": {
+        "value": 51,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 51 cm"
+      },
+      "hochwassergefahrflaeche": 250
+    },
+    "13926207": {
+      "sensorId": "13926207",
+      "warningLevels": {
+        "meldestufe1": 210,
+        "meldestufe2": 250,
+        "meldestufe3": 300,
+        "meldestufe4": 420
+      },
+      "lastMeasurement": {
+        "value": 75,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 75 cm"
+      },
+      "hochwassergefahrflaeche": 380
+    },
+    "14002305": {
+      "sensorId": "14002305",
+      "warningLevels": {
+        "meldestufe1": 225,
+        "meldestufe2": 280,
+        "meldestufe3": 335,
+        "meldestufe4": 370
+      },
+      "lastMeasurement": {
+        "value": 110,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 110 cm"
+      },
+      "hochwassergefahrflaeche": 380
+    },
+    "14006000": {
+      "sensorId": "14006000",
+      "warningLevels": {
+        "meldestufe1": 240,
+        "meldestufe2": 290,
+        "meldestufe3": 330,
+        "meldestufe4": 360
+      },
+      "lastMeasurement": {
+        "value": 63,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 63 cm"
+      },
+      "hochwassergefahrflaeche": 450
+    },
+    "14008006": {
+      "sensorId": "14008006",
+      "warningLevels": {
+        "meldestufe1": 270,
+        "meldestufe2": 320,
+        "meldestufe3": 420,
+        "meldestufe4": 520
+      },
+      "lastMeasurement": {
+        "value": 49,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 49 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "14101205": {
+      "sensorId": "14101205",
+      "warningLevels": {
+        "meldestufe1": 200,
+        "meldestufe2": 230,
+        "meldestufe3": 275,
+        "meldestufe4": 310
+      },
+      "lastMeasurement": {
+        "value": 55,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 55 cm"
+      },
+      "hochwassergefahrflaeche": 390
+    },
+    "14106504": {
+      "sensorId": "14106504",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 212,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 212 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "14107008": {
+      "sensorId": "14107008",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 19,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 19 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "14108000": {
+      "sensorId": "14108000",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 36,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 36 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "14114003": {
+      "sensorId": "14114003",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 57,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 57 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "14116009": {
+      "sensorId": "14116009",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 21,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 21 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "14124007": {
+      "sensorId": "14124007",
+      "warningLevels": {
+        "meldestufe1": 280,
+        "meldestufe2": 310,
+        "meldestufe3": 380,
+        "meldestufe4": 400
+      },
+      "lastMeasurement": {
+        "value": 66,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 66 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "14198105": {
+      "sensorId": "14198105",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 5,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 5 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "14198309": {
+      "sensorId": "14198309",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 60,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 60 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "14201006": {
+      "sensorId": "14201006",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 121,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 121 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "14201108": {
+      "sensorId": "14201108",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 49,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 49 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "14209008": {
+      "sensorId": "14209008",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 30,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 30 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "14244803": {
+      "sensorId": "14244803",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 34,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 34 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "14361206": {
+      "sensorId": "14361206",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 124,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 124 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "14362005": {
+      "sensorId": "14362005",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 17,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 17 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "14364000": {
+      "sensorId": "14364000",
+      "warningLevels": {
+        "meldestufe1": 155,
+        "meldestufe2": 180,
+        "meldestufe3": 205,
+        "meldestufe4": 225
+      },
+      "lastMeasurement": {
+        "value": 47,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 47 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "14368500": {
+      "sensorId": "14368500",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 20,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 20 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "14402008": {
+      "sensorId": "14402008",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 28,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 28 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "14402507": {
+      "sensorId": "14402507",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 33,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 33 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "14405200": {
+      "sensorId": "14405200",
+      "warningLevels": {
+        "meldestufe1": 80,
+        "meldestufe2": 95,
+        "meldestufe3": 160,
+        "meldestufe4": 180
+      },
+      "lastMeasurement": {
+        "value": 23,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 23 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "14406508": {
+      "sensorId": "14406508",
+      "warningLevels": {
+        "meldestufe1": 175,
+        "meldestufe2": 190
+      },
+      "lastMeasurement": {
+        "value": 64,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 64 cm"
+      },
+      "hochwassergefahrflaeche": 220
+    },
+    "14408004": {
+      "sensorId": "14408004",
+      "warningLevels": {
+        "meldestufe1": 200,
+        "meldestufe2": 250,
+        "meldestufe3": 275,
+        "meldestufe4": 300
+      },
+      "lastMeasurement": {
+        "value": 56,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 56 cm"
+      },
+      "hochwassergefahrflaeche": 330
+    },
+    "14425003": {
+      "sensorId": "14425003",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 13,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 13 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "14426006": {
+      "sensorId": "14426006",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 31,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 31 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "14465008": {
+      "sensorId": "14465008",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 106,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 106 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "14486008": {
+      "sensorId": "14486008",
+      "warningLevels": {
+        "meldestufe1": 220,
+        "meldestufe2": 250,
+        "meldestufe3": 275,
+        "meldestufe4": 300
+      },
+      "lastMeasurement": {
+        "value": 74,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 74 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "14602007": {
+      "sensorId": "14602007",
+      "warningLevels": {
+        "meldestufe1": 150,
+        "meldestufe2": 200,
+        "meldestufe3": 250,
+        "meldestufe4": 300
+      },
+      "lastMeasurement": {
+        "value": 92,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 92 cm"
+      },
+      "hochwassergefahrflaeche": 340
+    },
+    "14604002": {
+      "sensorId": "14604002",
+      "warningLevels": {
+        "meldestufe1": 120,
+        "meldestufe2": 150,
+        "meldestufe3": 180,
+        "meldestufe4": 210
+      },
+      "lastMeasurement": {
+        "value": 51,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 51 cm"
+      },
+      "hochwassergefahrflaeche": 360
+    },
+    "14606008": {
+      "sensorId": "14606008",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 60,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 60 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "14608003": {
+      "sensorId": "14608003",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 81,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 81 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "14644801": {
+      "sensorId": "14644801",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 23,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 23 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "14685004": {
+      "sensorId": "14685004",
+      "warningLevels": {
+        "meldestufe1": 130,
+        "meldestufe2": 150,
+        "meldestufe3": 170,
+        "meldestufe4": 190
+      },
+      "lastMeasurement": {
+        "value": 62,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 62 cm"
+      },
+      "hochwassergefahrflaeche": 300
+    },
+    "15202300": {
+      "sensorId": "15202300",
+      "warningLevels": {
+        "meldestufe1": 400,
+        "meldestufe2": 450,
+        "meldestufe3": 500,
+        "meldestufe4": 600
+      },
+      "lastMeasurement": {
+        "value": 194,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 194 cm"
+      },
+      "hochwassergefahrflaeche": 610
+    },
+    "15205501": {
+      "sensorId": "15205501",
+      "warningLevels": {
+        "meldestufe1": 180,
+        "meldestufe2": 290,
+        "meldestufe3": 350,
+        "meldestufe4": 450
+      },
+      "lastMeasurement": {
+        "value": 65,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 65 cm"
+      },
+      "hochwassergefahrflaeche": 550
+    },
+    "15207055": {
+      "sensorId": "15207055",
+      "warningLevels": {
+        "meldestufe1": 200,
+        "meldestufe2": 240,
+        "meldestufe3": 330,
+        "meldestufe4": 380
+      },
+      "lastMeasurement": {
+        "value": 61,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 61 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "15207507": {
+      "sensorId": "15207507",
+      "warningLevels": {
+        "meldestufe1": 375,
+        "meldestufe2": 400,
+        "meldestufe3": 500,
+        "meldestufe4": 625
+      },
+      "lastMeasurement": {
+        "value": 233,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 233 cm"
+      },
+      "hochwassergefahrflaeche": 670
+    },
+    "15210206": {
+      "sensorId": "15210206",
+      "warningLevels": {
+        "meldestufe1": 130,
+        "meldestufe2": 180,
+        "meldestufe3": 200,
+        "meldestufe4": 220
+      },
+      "lastMeasurement": {
+        "value": 34,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 34 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "15212008": {
+      "sensorId": "15212008",
+      "warningLevels": {
+        "meldestufe1": 130,
+        "meldestufe2": 180,
+        "meldestufe3": 230,
+        "meldestufe4": 250
+      },
+      "lastMeasurement": {
+        "value": 33,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 33 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "15212700": {
+      "sensorId": "15212700",
+      "warningLevels": {
+        "meldestufe1": 200,
+        "meldestufe2": 240,
+        "meldestufe3": 260,
+        "meldestufe4": 300
+      },
+      "lastMeasurement": {
+        "value": 67,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 67 cm"
+      },
+      "hochwassergefahrflaeche": 300
+    },
+    "15213500": {
+      "sensorId": "15213500",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 38,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 38 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "15214003": {
+      "sensorId": "15214003",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 34,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 34 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "15214604": {
+      "sensorId": "15214604",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 16,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 16 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "15216009": {
+      "sensorId": "15216009",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 24,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 24 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "15217908": {
+      "sensorId": "15217908",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 20,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 20 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "15221009": {
+      "sensorId": "15221009",
+      "warningLevels": {
+        "meldestufe1": 60,
+        "meldestufe2": 80,
+        "meldestufe3": 100
+      },
+      "lastMeasurement": {
+        "value": 22,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 22 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "15228008": {
+      "sensorId": "15228008",
+      "warningLevels": {
+        "meldestufe1": 150,
+        "meldestufe2": 170,
+        "meldestufe3": 240,
+        "meldestufe4": 310
+      },
+      "lastMeasurement": {
+        "value": 46,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 46 cm"
+      },
+      "hochwassergefahrflaeche": 290
+    },
+    "15241006": {
+      "sensorId": "15241006",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 35,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 35 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "15242304": {
+      "sensorId": "15242304",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 72,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 72 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "15242508": {
+      "sensorId": "15242508",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 75,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 75 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "15243001": {
+      "sensorId": "15243001",
+      "warningLevels": {
+        "meldestufe1": 230,
+        "meldestufe2": 290,
+        "meldestufe3": 320,
+        "meldestufe4": 360
+      },
+      "lastMeasurement": {
+        "value": 137,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 137 cm"
+      },
+      "hochwassergefahrflaeche": 360
+    },
+    "15246000": {
+      "sensorId": "15246000",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 64,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 64 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "15247002": {
+      "sensorId": "15247002",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 67,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 67 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "15247501": {
+      "sensorId": "15247501",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 28,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 28 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "15314008": {
+      "sensorId": "15314008",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 8,
+        "rawText": "Letzter Messwert vom 16.07.25 15:30 Uhr: 8 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "15315000": {
+      "sensorId": "15315000",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 78,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 78 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "15325004": {
+      "sensorId": "15325004",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 64,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 64 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "15403006": {
+      "sensorId": "15403006",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 23,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 23 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "15408000": {
+      "sensorId": "15408000",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 1,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: -1 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "15422500": {
+      "sensorId": "15422500",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 86,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 86 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "15916000": {
+      "sensorId": "15916000",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 29,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 29 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "15935504": {
+      "sensorId": "15935504",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 27,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 27 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "15993001": {
+      "sensorId": "15993001",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 15,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 15 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16000708": {
+      "sensorId": "16000708",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 89,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 89 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16001303": {
+      "sensorId": "16001303",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 25,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 25 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16002500": {
+      "sensorId": "16002500",
+      "warningLevels": {
+        "meldestufe1": 380,
+        "meldestufe3": 400,
+        "meldestufe4": 430
+      },
+      "lastMeasurement": {
+        "value": 246,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 246 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16003003": {
+      "sensorId": "16003003",
+      "warningLevels": {
+        "meldestufe1": 220,
+        "meldestufe3": 310
+      },
+      "lastMeasurement": {
+        "value": 105,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 105 cm"
+      },
+      "hochwassergefahrflaeche": 390
+    },
+    "16003207": {
+      "sensorId": "16003207",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 168,
+        "rawText": "Letzter Messwert vom 16.07.25 15:45 Uhr: 168 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16003502": {
+      "sensorId": "16003502",
+      "warningLevels": {
+        "meldestufe1": 200,
+        "meldestufe2": 250,
+        "meldestufe4": 270
+      },
+      "lastMeasurement": {
+        "value": 26,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 26 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16004403": {
+      "sensorId": "16004403",
+      "warningLevels": {
+        "meldestufe1": 280,
+        "meldestufe2": 350,
+        "meldestufe3": 450,
+        "meldestufe4": 500
+      },
+      "lastMeasurement": {
+        "value": 134,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 134 cm"
+      },
+      "hochwassergefahrflaeche": 430
+    },
+    "16005701": {
+      "sensorId": "16005701",
+      "warningLevels": {
+        "meldestufe1": 240,
+        "meldestufe2": 300,
+        "meldestufe3": 380,
+        "meldestufe4": 520
+      },
+      "lastMeasurement": {
+        "value": 114,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 114 cm"
+      },
+      "hochwassergefahrflaeche": 510
+    },
+    "16006500": {
+      "sensorId": "16006500",
+      "warningLevels": {
+        "meldestufe1": 230,
+        "meldestufe2": 280,
+        "meldestufe3": 360,
+        "meldestufe4": 400
+      },
+      "lastMeasurement": {
+        "value": 35,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 35 cm"
+      },
+      "hochwassergefahrflaeche": 470
+    },
+    "16006613": {
+      "sensorId": "16006613",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 57,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 57 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16007004": {
+      "sensorId": "16007004",
+      "warningLevels": {
+        "meldestufe1": 225,
+        "meldestufe3": 310,
+        "meldestufe4": 380
+      },
+      "lastMeasurement": {
+        "value": 104,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 104 cm"
+      },
+      "hochwassergefahrflaeche": 380
+    },
+    "16007106": {
+      "sensorId": "16007106",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 89,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 89 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16008007": {
+      "sensorId": "16008007",
+      "warningLevels": {
+        "meldestufe1": 365,
+        "meldestufe2": 380,
+        "meldestufe3": 440,
+        "meldestufe4": 500
+      },
+      "lastMeasurement": {
+        "value": 103,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 103 cm"
+      },
+      "hochwassergefahrflaeche": 520
+    },
+    "16008506": {
+      "sensorId": "16008506",
+      "warningLevels": {
+        "meldestufe1": 290,
+        "meldestufe2": 310,
+        "meldestufe3": 330,
+        "meldestufe4": 350
+      },
+      "lastMeasurement": {
+        "value": 156,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 156 cm"
+      },
+      "hochwassergefahrflaeche": 390
+    },
+    "16124950": {
+      "sensorId": "16124950",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 61,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 61 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16145008": {
+      "sensorId": "16145008",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 113,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 113 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16163000": {
+      "sensorId": "16163000",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 183,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 183 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16166008": {
+      "sensorId": "16166008",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 39,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 39 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16312008": {
+      "sensorId": "16312008",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 25,
+        "rawText": "Letzter Messwert vom 16.07.25 15:45 Uhr: 25 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16326002": {
+      "sensorId": "16326002",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 158,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 158 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16345007": {
+      "sensorId": "16345007",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 28,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 28 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16391004": {
+      "sensorId": "16391004",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 53,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 53 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16395005": {
+      "sensorId": "16395005",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 23,
+        "rawText": "Letzter Messwert vom 16.07.25 15:45 Uhr: 23 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16401006": {
+      "sensorId": "16401006",
+      "warningLevels": {
+        "meldestufe1": 180,
+        "meldestufe4": 260
+      },
+      "lastMeasurement": {
+        "value": 94,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 94 cm"
+      },
+      "hochwassergefahrflaeche": 330
+    },
+    "16402009": {
+      "sensorId": "16402009",
+      "warningLevels": {
+        "meldestufe1": 250,
+        "meldestufe2": 280,
+        "meldestufe4": 320
+      },
+      "lastMeasurement": {
+        "value": 119,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 119 cm"
+      },
+      "hochwassergefahrflaeche": 360
+    },
+    "16403001": {
+      "sensorId": "16403001",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 21,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 21 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16404106": {
+      "sensorId": "16404106",
+      "warningLevels": {
+        "meldestufe3": 280,
+        "meldestufe4": 410
+      },
+      "lastMeasurement": {
+        "value": 135,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 135 cm"
+      },
+      "hochwassergefahrflaeche": 370
+    },
+    "16404900": {
+      "sensorId": "16404900",
+      "warningLevels": {
+        "meldestufe1": 280,
+        "meldestufe2": 440,
+        "meldestufe4": 540
+      },
+      "lastMeasurement": {
+        "value": 97,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 97 cm"
+      },
+      "hochwassergefahrflaeche": 450
+    },
+    "16407002": {
+      "sensorId": "16407002",
+      "warningLevels": {
+        "meldestufe1": 250,
+        "meldestufe3": 350,
+        "meldestufe4": 370
+      },
+      "lastMeasurement": {
+        "value": 57,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 57 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16408504": {
+      "sensorId": "16408504",
+      "warningLevels": {
+        "meldestufe1": 450,
+        "meldestufe3": 500
+      },
+      "lastMeasurement": {
+        "value": 312,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 312 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16425003": {
+      "sensorId": "16425003",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 51,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 51 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16425300": {
+      "sensorId": "16425300",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 100,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 100 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16455005": {
+      "sensorId": "16455005",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 12,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 12 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16495000": {
+      "sensorId": "16495000",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 118,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 118 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16515005": {
+      "sensorId": "16515005",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 145,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 145 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16516008": {
+      "sensorId": "16516008",
+      "warningLevels": {},
+      "lastMeasurement": null,
+      "hochwassergefahrflaeche": null
+    },
+    "16518502": {
+      "sensorId": "16518502",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 57,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 57 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16518808": {
+      "sensorId": "16518808",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 42,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 42 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16527503": {
+      "sensorId": "16527503",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 37,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 37 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16602303": {
+      "sensorId": "16602303",
+      "warningLevels": {
+        "meldestufe1": 200,
+        "meldestufe2": 240,
+        "meldestufe3": 260,
+        "meldestufe4": 300
+      },
+      "lastMeasurement": {
+        "value": 88,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 88 cm"
+      },
+      "hochwassergefahrflaeche": 280
+    },
+    "16603000": {
+      "sensorId": "16603000",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 64,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 64 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16605006": {
+      "sensorId": "16605006",
+      "warningLevels": {
+        "meldestufe1": 170,
+        "meldestufe2": 210,
+        "meldestufe3": 220,
+        "meldestufe4": 250
+      },
+      "lastMeasurement": {
+        "value": 26,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 26 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16606009": {
+      "sensorId": "16606009",
+      "warningLevels": {
+        "meldestufe1": 300
+      },
+      "lastMeasurement": {
+        "value": 141,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 141 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16607001": {
+      "sensorId": "16607001",
+      "warningLevels": {
+        "meldestufe1": 220,
+        "meldestufe2": 270,
+        "meldestufe3": 340,
+        "meldestufe4": 390
+      },
+      "lastMeasurement": {
+        "value": 46,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 46 cm"
+      },
+      "hochwassergefahrflaeche": 310
+    },
+    "16609109": {
+      "sensorId": "16609109",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 49,
+        "rawText": "Letzter Messwert vom 16.07.25 14:00 Uhr: 49 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16610709": {
+      "sensorId": "16610709",
+      "warningLevels": {
+        "meldestufe4": 300
+      },
+      "lastMeasurement": {
+        "value": 41,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 41 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16612001": {
+      "sensorId": "16612001",
+      "warningLevels": {
+        "meldestufe1": 195,
+        "meldestufe2": 220,
+        "meldestufe3": 250,
+        "meldestufe4": 340
+      },
+      "lastMeasurement": {
+        "value": 70,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 70 cm"
+      },
+      "hochwassergefahrflaeche": 350
+    },
+    "16613004": {
+      "sensorId": "16613004",
+      "warningLevels": {
+        "meldestufe1": 230,
+        "meldestufe3": 370,
+        "meldestufe4": 420
+      },
+      "lastMeasurement": {
+        "value": 46,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 46 cm"
+      },
+      "hochwassergefahrflaeche": 490
+    },
+    "16615203": {
+      "sensorId": "16615203",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 22,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 22 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16616002": {
+      "sensorId": "16616002",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 13,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 13 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16618008": {
+      "sensorId": "16618008",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 26,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 26 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16625003": {
+      "sensorId": "16625003",
+      "warningLevels": {
+        "meldestufe1": 195,
+        "meldestufe2": 210,
+        "meldestufe3": 250,
+        "meldestufe4": 290
+      },
+      "lastMeasurement": {
+        "value": 29,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 29 cm"
+      },
+      "hochwassergefahrflaeche": 340
+    },
+    "16642002": {
+      "sensorId": "16642002",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 13,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 13 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16644050": {
+      "sensorId": "16644050",
+      "warningLevels": {
+        "meldestufe1": 115,
+        "meldestufe2": 125
+      },
+      "lastMeasurement": {
+        "value": 13,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 13 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16646400": {
+      "sensorId": "16646400",
+      "warningLevels": {
+        "meldestufe1": 200,
+        "meldestufe3": 240
+      },
+      "lastMeasurement": {
+        "value": 57,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 57 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16647458": {
+      "sensorId": "16647458",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 5,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 5 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16658002": {
+      "sensorId": "16658002",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 48,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 48 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16665008": {
+      "sensorId": "16665008",
+      "warningLevels": {
+        "meldestufe1": 165,
+        "meldestufe2": 170,
+        "meldestufe3": 180,
+        "meldestufe4": 195
+      },
+      "lastMeasurement": {
+        "value": 107,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 107 cm"
+      },
+      "hochwassergefahrflaeche": 180
+    },
+    "16666000": {
+      "sensorId": "16666000",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 34,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 34 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16667604": {
+      "sensorId": "16667604",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 16,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 16 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16668403": {
+      "sensorId": "16668403",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 3,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 3 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16668800": {
+      "sensorId": "16668800",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 20,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 20 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16669009": {
+      "sensorId": "16669009",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 20,
+        "rawText": "Letzter Messwert vom 16.07.25 17:00 Uhr: 20 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16683010": {
+      "sensorId": "16683010",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 92,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 92 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16686008": {
+      "sensorId": "16686008",
+      "warningLevels": {
+        "meldestufe1": 200,
+        "meldestufe2": 250,
+        "meldestufe3": 300,
+        "meldestufe4": 340
+      },
+      "lastMeasurement": {
+        "value": 39,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 39 cm"
+      },
+      "hochwassergefahrflaeche": 350
+    },
+    "16802007": {
+      "sensorId": "16802007",
+      "warningLevels": {
+        "meldestufe1": 130,
+        "meldestufe3": 150
+      },
+      "lastMeasurement": {
+        "value": 56,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 56 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16805005": {
+      "sensorId": "16805005",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 77,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 77 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16806008": {
+      "sensorId": "16806008",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 65,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 65 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16825002": {
+      "sensorId": "16825002",
+      "warningLevels": {
+        "meldestufe1": 110,
+        "meldestufe2": 140,
+        "meldestufe3": 190,
+        "meldestufe4": 250
+      },
+      "lastMeasurement": {
+        "value": 39,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 39 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16827008": {
+      "sensorId": "16827008",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 18,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 18 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16899009": {
+      "sensorId": "16899009",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 7,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 7 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16924707": {
+      "sensorId": "16924707",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 18,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 18 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "16965001": {
+      "sensorId": "16965001",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 74,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 74 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "17125006": {
+      "sensorId": "17125006",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 51,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 51 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "17201501": {
+      "sensorId": "17201501",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 33,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 33 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "17204204": {
+      "sensorId": "17204204",
+      "warningLevels": {
+        "meldestufe1": 160,
+        "meldestufe2": 200,
+        "meldestufe3": 220,
+        "meldestufe4": 240
+      },
+      "lastMeasurement": {
+        "value": 59,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 59 cm"
+      },
+      "hochwassergefahrflaeche": 320
+    },
+    "17207508": {
+      "sensorId": "17207508",
+      "warningLevels": {
+        "meldestufe1": 280,
+        "meldestufe2": 400,
+        "meldestufe3": 500,
+        "meldestufe4": 700
+      },
+      "lastMeasurement": {
+        "value": 94,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 94 cm"
+      },
+      "hochwassergefahrflaeche": 630
+    },
+    "17215007": {
+      "sensorId": "17215007",
+      "warningLevels": {
+        "meldestufe1": 150,
+        "meldestufe2": 170,
+        "meldestufe3": 190,
+        "meldestufe4": 210
+      },
+      "lastMeasurement": {
+        "value": 51,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 51 cm"
+      },
+      "hochwassergefahrflaeche": 250
+    },
+    "17225000": {
+      "sensorId": "17225000",
+      "warningLevels": {
+        "meldestufe1": 140,
+        "meldestufe2": 160,
+        "meldestufe3": 180,
+        "meldestufe4": 200
+      },
+      "lastMeasurement": {
+        "value": 34,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 34 cm"
+      },
+      "hochwassergefahrflaeche": 260
+    },
+    "17242000": {
+      "sensorId": "17242000",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 14,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 14 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "17245507": {
+      "sensorId": "17245507",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 72,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 72 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "17245609": {
+      "sensorId": "17245609",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 58,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 58 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "17325005": {
+      "sensorId": "17325005",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 38,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 38 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "17345002": {
+      "sensorId": "17345002",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 39,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 39 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "17404000": {
+      "sensorId": "17404000",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 46,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 46 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "17406005": {
+      "sensorId": "17406005",
+      "warningLevels": {
+        "meldestufe1": 280,
+        "meldestufe2": 300,
+        "meldestufe3": 320,
+        "meldestufe4": 380
+      },
+      "lastMeasurement": {
+        "value": 69,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 69 cm"
+      },
+      "hochwassergefahrflaeche": 330
+    },
+    "17413000": {
+      "sensorId": "17413000",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 27,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 27 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "17415006": {
+      "sensorId": "17415006",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 36,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 36 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "17418004": {
+      "sensorId": "17418004",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 37,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 37 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "17425000": {
+      "sensorId": "17425000",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 56,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 56 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "17445007": {
+      "sensorId": "17445007",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 47,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 47 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "17464001": {
+      "sensorId": "17464001",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 47,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 47 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "17466007": {
+      "sensorId": "17466007",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 43,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 43 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "17467000": {
+      "sensorId": "17467000",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 67,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 67 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "17468002": {
+      "sensorId": "17468002",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 42,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 42 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18000403": {
+      "sensorId": "18000403",
+      "warningLevels": {
+        "meldestufe1": 250,
+        "meldestufe4": 670
+      },
+      "lastMeasurement": {
+        "value": 41,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 41 cm"
+      },
+      "hochwassergefahrflaeche": 440
+    },
+    "18001508": {
+      "sensorId": "18001508",
+      "warningLevels": {
+        "meldestufe1": 350,
+        "meldestufe2": 400,
+        "meldestufe3": 500
+      },
+      "lastMeasurement": {
+        "value": 184,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 184 cm"
+      },
+      "hochwassergefahrflaeche": 570
+    },
+    "18002001": {
+      "sensorId": "18002001",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 173,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 173 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18003004": {
+      "sensorId": "18003004",
+      "warningLevels": {
+        "meldestufe1": 420,
+        "meldestufe2": 500,
+        "meldestufe3": 550,
+        "meldestufe4": 600
+      },
+      "lastMeasurement": {
+        "value": 208,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 208 cm"
+      },
+      "hochwassergefahrflaeche": 700
+    },
+    "18004007": {
+      "sensorId": "18004007",
+      "warningLevels": {
+        "meldestufe1": 500,
+        "meldestufe3": 600,
+        "meldestufe4": 800
+      },
+      "lastMeasurement": {
+        "value": 126,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 126 cm"
+      },
+      "hochwassergefahrflaeche": 790
+    },
+    "18004506": {
+      "sensorId": "18004506",
+      "warningLevels": {
+        "meldestufe1": 500,
+        "meldestufe2": 550,
+        "meldestufe3": 600,
+        "meldestufe4": 780
+      },
+      "lastMeasurement": {
+        "value": 59,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 59 cm"
+      },
+      "hochwassergefahrflaeche": 800
+    },
+    "18005000": {
+      "sensorId": "18005000",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 545,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 545 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18008008": {
+      "sensorId": "18008008",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 253,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 253 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18182005": {
+      "sensorId": "18182005",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 117,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 117 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18193001": {
+      "sensorId": "18193001",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 105,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 105 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18194503": {
+      "sensorId": "18194503",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 18,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 18 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18196000": {
+      "sensorId": "18196000",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 25,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 25 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18199008": {
+      "sensorId": "18199008",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 20,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 20 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18202000": {
+      "sensorId": "18202000",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 100,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 100 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18203003": {
+      "sensorId": "18203003",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 52,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 52 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18204006": {
+      "sensorId": "18204006",
+      "warningLevels": {
+        "meldestufe1": 150,
+        "meldestufe2": 200,
+        "meldestufe3": 220,
+        "meldestufe4": 245
+      },
+      "lastMeasurement": {
+        "value": 45,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 45 cm"
+      },
+      "hochwassergefahrflaeche": 390
+    },
+    "18205985": {
+      "sensorId": "18205985",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 39,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 39 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18209000": {
+      "sensorId": "18209000",
+      "warningLevels": {
+        "meldestufe1": 200,
+        "meldestufe3": 400,
+        "meldestufe4": 500
+      },
+      "lastMeasurement": {
+        "value": 66,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 66 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18212004": {
+      "sensorId": "18212004",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 158,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 158 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18214000": {
+      "sensorId": "18214000",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 40,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 40 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18216005": {
+      "sensorId": "18216005",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 113,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 113 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18218000": {
+      "sensorId": "18218000",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 17,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 17 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18218306": {
+      "sensorId": "18218306",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 16,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 16 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18226009": {
+      "sensorId": "18226009",
+      "warningLevels": {
+        "meldestufe1": 110,
+        "meldestufe2": 150,
+        "meldestufe3": 180,
+        "meldestufe4": 225
+      },
+      "lastMeasurement": {
+        "value": 43,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 43 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18242005": {
+      "sensorId": "18242005",
+      "warningLevels": {
+        "meldestufe1": 110,
+        "meldestufe2": 170,
+        "meldestufe4": 195
+      },
+      "lastMeasurement": {
+        "value": 32,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 32 cm"
+      },
+      "hochwassergefahrflaeche": 190
+    },
+    "18246006": {
+      "sensorId": "18246006",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 32,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 32 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18261000": {
+      "sensorId": "18261000",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 67,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 67 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18262002": {
+      "sensorId": "18262002",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 65,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 65 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18263005": {
+      "sensorId": "18263005",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 55,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 55 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18269001": {
+      "sensorId": "18269001",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 180,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 180 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18284504": {
+      "sensorId": "18284504",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 46,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 46 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18284606": {
+      "sensorId": "18284606",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 18,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 18 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18285507": {
+      "sensorId": "18285507",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 32,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 32 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18286000": {
+      "sensorId": "18286000",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 17,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 17 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18312009": {
+      "sensorId": "18312009",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 173,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 173 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18322002": {
+      "sensorId": "18322002",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 28,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 28 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18343002": {
+      "sensorId": "18343002",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 21,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 21 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18346000": {
+      "sensorId": "18346000",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 92,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 92 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18381500": {
+      "sensorId": "18381500",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 73,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 73 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18384509": {
+      "sensorId": "18384509",
+      "warningLevels": {
+        "meldestufe1": 300,
+        "meldestufe2": 330,
+        "meldestufe3": 350,
+        "meldestufe4": 450
+      },
+      "lastMeasurement": {
+        "value": 82,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 82 cm"
+      },
+      "hochwassergefahrflaeche": 420
+    },
+    "18387008": {
+      "sensorId": "18387008",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 103,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 103 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18403002": {
+      "sensorId": "18403002",
+      "warningLevels": {
+        "meldestufe1": 150,
+        "meldestufe2": 180,
+        "meldestufe3": 220,
+        "meldestufe4": 240
+      },
+      "lastMeasurement": {
+        "value": 64,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 64 cm"
+      },
+      "hochwassergefahrflaeche": 260
+    },
+    "18405008": {
+      "sensorId": "18405008",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 30,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 30 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18407003": {
+      "sensorId": "18407003",
+      "warningLevels": {
+        "meldestufe1": 320,
+        "meldestufe2": 380,
+        "meldestufe3": 450,
+        "meldestufe4": 500
+      },
+      "lastMeasurement": {
+        "value": 81,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 81 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18408200": {
+      "sensorId": "18408200",
+      "warningLevels": {
+        "meldestufe1": 260,
+        "meldestufe2": 290,
+        "meldestufe3": 340,
+        "meldestufe4": 390
+      },
+      "lastMeasurement": {
+        "value": 19,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 19 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18409009": {
+      "sensorId": "18409009",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 66,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 66 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18409508": {
+      "sensorId": "18409508",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 113,
+        "rawText": "Letzter Messwert vom 16.07.25 06:15 Uhr: 113 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18454003": {
+      "sensorId": "18454003",
+      "warningLevels": {
+        "meldestufe1": 380,
+        "meldestufe2": 400,
+        "meldestufe3": 500,
+        "meldestufe4": 550
+      },
+      "lastMeasurement": {
+        "value": 171,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 171 cm"
+      },
+      "hochwassergefahrflaeche": 650
+    },
+    "18458503": {
+      "sensorId": "18458503",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 46,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 46 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18460403": {
+      "sensorId": "18460403",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 16,
+        "rawText": "Letzter Messwert vom 16.07.25 16:00 Uhr: 16 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18461257": {
+      "sensorId": "18461257",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 41,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 41 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18462205": {
+      "sensorId": "18462205",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 26,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 26 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18463004": {
+      "sensorId": "18463004",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 89,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 89 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18465000": {
+      "sensorId": "18465000",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 143,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 143 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18465600": {
+      "sensorId": "18465600",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 22,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 22 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18481006": {
+      "sensorId": "18481006",
+      "warningLevels": {
+        "meldestufe1": 180,
+        "meldestufe2": 220,
+        "meldestufe3": 250,
+        "meldestufe4": 300
+      },
+      "lastMeasurement": {
+        "value": 11,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 11 cm"
+      },
+      "hochwassergefahrflaeche": 330
+    },
+    "18483500": {
+      "sensorId": "18483500",
+      "warningLevels": {
+        "meldestufe1": 230,
+        "meldestufe2": 280,
+        "meldestufe3": 320,
+        "meldestufe4": 370
+      },
+      "lastMeasurement": {
+        "value": 54,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 54 cm"
+      },
+      "hochwassergefahrflaeche": 360
+    },
+    "18484503": {
+      "sensorId": "18484503",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 29,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 29 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18486000": {
+      "sensorId": "18486000",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 25,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 25 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18487501": {
+      "sensorId": "18487501",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 6,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 6 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18602009": {
+      "sensorId": "18602009",
+      "warningLevels": {
+        "meldestufe1": 600,
+        "meldestufe2": 700,
+        "meldestufe3": 750,
+        "meldestufe4": 850
+      },
+      "lastMeasurement": {
+        "value": 160,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 160 cm"
+      },
+      "hochwassergefahrflaeche": 800
+    },
+    "18606000": {
+      "sensorId": "18606000",
+      "warningLevels": {
+        "meldestufe1": 500,
+        "meldestufe2": 580,
+        "meldestufe3": 630,
+        "meldestufe4": 750
+      },
+      "lastMeasurement": {
+        "value": 206,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 206 cm"
+      },
+      "hochwassergefahrflaeche": 790
+    },
+    "18620500": {
+      "sensorId": "18620500",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 77,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 77 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18622006": {
+      "sensorId": "18622006",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 54,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 54 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18624003": {
+      "sensorId": "18624003",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 14,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 14 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18625004": {
+      "sensorId": "18625004",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 59,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 59 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18642003": {
+      "sensorId": "18642003",
+      "warningLevels": {
+        "meldestufe1": 200,
+        "meldestufe2": 250,
+        "meldestufe3": 300,
+        "meldestufe4": 350
+      },
+      "lastMeasurement": {
+        "value": 44,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 44 cm"
+      },
+      "hochwassergefahrflaeche": 430
+    },
+    "18643006": {
+      "sensorId": "18643006",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 91,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 91 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18646809": {
+      "sensorId": "18646809",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 20,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 20 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18662000": {
+      "sensorId": "18662000",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 26,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 26 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18663003": {
+      "sensorId": "18663003",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 29,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 29 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18666001": {
+      "sensorId": "18666001",
+      "warningLevels": {
+        "meldestufe1": 180
+      },
+      "lastMeasurement": {
+        "value": 67,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 67 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18668007": {
+      "sensorId": "18668007",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 17,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 17 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18669000": {
+      "sensorId": "18669000",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 23,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 23 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18683000": {
+      "sensorId": "18683000",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 36,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 36 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18719006": {
+      "sensorId": "18719006",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 20,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 20 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18801005": {
+      "sensorId": "18801005",
+      "warningLevels": {
+        "meldestufe1": 190,
+        "meldestufe2": 240,
+        "meldestufe3": 280
+      },
+      "lastMeasurement": {
+        "value": 14,
+        "rawText": "Letzter Messwert vom 16.07.25 10:00 Uhr: 14 cm"
+      },
+      "hochwassergefahrflaeche": 330
+    },
+    "18803805": {
+      "sensorId": "18803805",
+      "warningLevels": {
+        "meldestufe1": 250,
+        "meldestufe2": 280,
+        "meldestufe3": 330,
+        "meldestufe4": 350
+      },
+      "lastMeasurement": {
+        "value": 54,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 54 cm"
+      },
+      "hochwassergefahrflaeche": 400
+    },
+    "18804706": {
+      "sensorId": "18804706",
+      "warningLevels": {
+        "meldestufe1": 240,
+        "meldestufe2": 280,
+        "meldestufe3": 320,
+        "meldestufe4": 370
+      },
+      "lastMeasurement": {
+        "value": 62,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 62 cm"
+      },
+      "hochwassergefahrflaeche": 460
+    },
+    "18806406": {
+      "sensorId": "18806406",
+      "warningLevels": {
+        "meldestufe1": 265,
+        "meldestufe2": 275,
+        "meldestufe3": 325,
+        "meldestufe4": 390
+      },
+      "lastMeasurement": {
+        "value": 106,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 106 cm"
+      },
+      "hochwassergefahrflaeche": 450
+    },
+    "18808004": {
+      "sensorId": "18808004",
+      "warningLevels": {
+        "meldestufe1": 210,
+        "meldestufe2": 235,
+        "meldestufe3": 280,
+        "meldestufe4": 350
+      },
+      "lastMeasurement": {
+        "value": 38,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 38 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18825003": {
+      "sensorId": "18825003",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 11,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 11 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18835007": {
+      "sensorId": "18835007",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 19,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 19 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18838005": {
+      "sensorId": "18838005",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 118,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 118 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18855004": {
+      "sensorId": "18855004",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 19,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 19 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "18859005": {
+      "sensorId": "18859005",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 60,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 60 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "19145208": {
+      "sensorId": "19145208",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 57,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 57 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "19168000": {
+      "sensorId": "19168000",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 20,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 20 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "21516505": {
+      "sensorId": "21516505",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 30,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 30 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "21627008": {
+      "sensorId": "21627008",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 24,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 24 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "21643004": {
+      "sensorId": "21643004",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 40,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 40 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "21645000": {
+      "sensorId": "21645000",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 18,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 18 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24003009": {
+      "sensorId": "24003009",
+      "warningLevels": {
+        "meldestufe1": 220,
+        "meldestufe2": 290,
+        "meldestufe3": 320,
+        "meldestufe4": 400
+      },
+      "lastMeasurement": {
+        "value": 137,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 137 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24006007": {
+      "sensorId": "24006007",
+      "warningLevels": {
+        "meldestufe1": 350,
+        "meldestufe2": 400,
+        "meldestufe3": 450,
+        "meldestufe4": 530
+      },
+      "lastMeasurement": {
+        "value": 146,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 146 cm"
+      },
+      "hochwassergefahrflaeche": 580
+    },
+    "24010004": {
+      "sensorId": "24010004",
+      "warningLevels": {
+        "meldestufe1": 420,
+        "meldestufe2": 480,
+        "meldestufe3": 570,
+        "meldestufe4": 700
+      },
+      "lastMeasurement": {
+        "value": 207,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 207 cm"
+      },
+      "hochwassergefahrflaeche": 750
+    },
+    "24012203": {
+      "sensorId": "24012203",
+      "warningLevels": {
+        "meldestufe1": 400,
+        "meldestufe2": 450,
+        "meldestufe3": 600,
+        "meldestufe4": 700
+      },
+      "lastMeasurement": {
+        "value": 155,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 155 cm"
+      },
+      "hochwassergefahrflaeche": 790
+    },
+    "24022003": {
+      "sensorId": "24022003",
+      "warningLevels": {
+        "meldestufe1": 400,
+        "meldestufe2": 450,
+        "meldestufe3": 560,
+        "meldestufe4": 660
+      },
+      "lastMeasurement": {
+        "value": 204,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 204 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24042000": {
+      "sensorId": "24042000",
+      "warningLevels": {
+        "meldestufe1": 340,
+        "meldestufe2": 400,
+        "meldestufe3": 510,
+        "meldestufe4": 600
+      },
+      "lastMeasurement": {
+        "value": 149,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 149 cm"
+      },
+      "hochwassergefahrflaeche": 820
+    },
+    "24050009": {
+      "sensorId": "24050009",
+      "warningLevels": {
+        "meldestufe1": 400,
+        "meldestufe2": 430,
+        "meldestufe3": 530,
+        "meldestufe4": 620
+      },
+      "lastMeasurement": {
+        "value": 124,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 124 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24064003": {
+      "sensorId": "24064003",
+      "warningLevels": {
+        "meldestufe1": 380,
+        "meldestufe2": 430,
+        "meldestufe3": 530,
+        "meldestufe4": 580
+      },
+      "lastMeasurement": {
+        "value": 109,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 109 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24110508": {
+      "sensorId": "24110508",
+      "warningLevels": {
+        "meldestufe1": 160,
+        "meldestufe3": 180,
+        "meldestufe4": 200
+      },
+      "lastMeasurement": {
+        "value": 116,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 116 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24113459": {
+      "sensorId": "24113459",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 142,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 142 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24114000": {
+      "sensorId": "24114000",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 128,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 128 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24115002": {
+      "sensorId": "24115002",
+      "warningLevels": {
+        "meldestufe1": 160,
+        "meldestufe2": 200,
+        "meldestufe3": 240,
+        "meldestufe4": 260
+      },
+      "lastMeasurement": {
+        "value": 119,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 119 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24116005": {
+      "sensorId": "24116005",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 147,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 147 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24117008": {
+      "sensorId": "24117008",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 132,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 132 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24118000": {
+      "sensorId": "24118000",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 128,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 128 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24118355": {
+      "sensorId": "24118355",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 109,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 109 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24118500": {
+      "sensorId": "24118500",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 132,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 132 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24118703": {
+      "sensorId": "24118703",
+      "warningLevels": {
+        "meldestufe1": 190,
+        "meldestufe2": 230,
+        "meldestufe3": 260,
+        "meldestufe4": 300
+      },
+      "lastMeasurement": {
+        "value": 121,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 121 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24121005": {
+      "sensorId": "24121005",
+      "warningLevels": {
+        "meldestufe2": 300,
+        "meldestufe3": 325
+      },
+      "lastMeasurement": {
+        "value": 137,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 137 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24122008": {
+      "sensorId": "24122008",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 118,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 118 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24123000": {
+      "sensorId": "24123000",
+      "warningLevels": {
+        "meldestufe1": 200,
+        "meldestufe2": 220,
+        "meldestufe3": 280,
+        "meldestufe4": 320
+      },
+      "lastMeasurement": {
+        "value": 123,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 123 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24125006": {
+      "sensorId": "24125006",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 119,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 119 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24126009": {
+      "sensorId": "24126009",
+      "warningLevels": {
+        "meldestufe1": 250,
+        "meldestufe2": 325,
+        "meldestufe3": 335,
+        "meldestufe4": 370
+      },
+      "lastMeasurement": {
+        "value": 133,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 133 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24128004": {
+      "sensorId": "24128004",
+      "warningLevels": {
+        "meldestufe1": 200,
+        "meldestufe2": 220,
+        "meldestufe3": 250
+      },
+      "lastMeasurement": {
+        "value": 121,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 121 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24134007": {
+      "sensorId": "24134007",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 182,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 182 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24140509": {
+      "sensorId": "24140509",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 108,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 108 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24141206": {
+      "sensorId": "24141206",
+      "warningLevels": {
+        "meldestufe1": 210,
+        "meldestufe2": 230,
+        "meldestufe3": 245,
+        "meldestufe4": 260
+      },
+      "lastMeasurement": {
+        "value": 139,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 139 cm"
+      },
+      "hochwassergefahrflaeche": 350
+    },
+    "24141501": {
+      "sensorId": "24141501",
+      "warningLevels": {
+        "meldestufe1": 220,
+        "meldestufe2": 240,
+        "meldestufe3": 270,
+        "meldestufe4": 300
+      },
+      "lastMeasurement": {
+        "value": 118,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 118 cm"
+      },
+      "hochwassergefahrflaeche": 310
+    },
+    "24142855": {
+      "sensorId": "24142855",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 101,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 101 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24143008": {
+      "sensorId": "24143008",
+      "warningLevels": {
+        "meldestufe1": 300,
+        "meldestufe2": 350,
+        "meldestufe3": 370,
+        "meldestufe4": 400
+      },
+      "lastMeasurement": {
+        "value": 111,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 111 cm"
+      },
+      "hochwassergefahrflaeche": 480
+    },
+    "24143507": {
+      "sensorId": "24143507",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 107,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 107 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24144500": {
+      "sensorId": "24144500",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 104,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 104 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24145003": {
+      "sensorId": "24145003",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 108,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 108 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24145502": {
+      "sensorId": "24145502",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 119,
+        "rawText": "Letzter Messwert vom 16.07.25 15:00 Uhr: 119 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24145808": {
+      "sensorId": "24145808",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 104,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 104 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24146505": {
+      "sensorId": "24146505",
+      "warningLevels": {
+        "meldestufe1": 220,
+        "meldestufe2": 250,
+        "meldestufe3": 290,
+        "meldestufe4": 350
+      },
+      "lastMeasurement": {
+        "value": 108,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 108 cm"
+      },
+      "hochwassergefahrflaeche": 370
+    },
+    "24147600": {
+      "sensorId": "24147600",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 117,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 117 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24148001": {
+      "sensorId": "24148001",
+      "warningLevels": {
+        "meldestufe1": 210,
+        "meldestufe2": 240,
+        "meldestufe3": 250,
+        "meldestufe4": 270
+      },
+      "lastMeasurement": {
+        "value": 108,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 108 cm"
+      },
+      "hochwassergefahrflaeche": 320
+    },
+    "24148500": {
+      "sensorId": "24148500",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 109,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 109 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24149208": {
+      "sensorId": "24149208",
+      "warningLevels": {
+        "meldestufe1": 210,
+        "meldestufe2": 230,
+        "meldestufe3": 250,
+        "meldestufe4": 310
+      },
+      "lastMeasurement": {
+        "value": 95,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 95 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24160903": {
+      "sensorId": "24160903",
+      "warningLevels": {
+        "meldestufe1": 270,
+        "meldestufe2": 330,
+        "meldestufe3": 400,
+        "meldestufe4": 410
+      },
+      "lastMeasurement": {
+        "value": 121,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 121 cm"
+      },
+      "hochwassergefahrflaeche": 350
+    },
+    "24162206": {
+      "sensorId": "24162206",
+      "warningLevels": {
+        "meldestufe1": 290,
+        "meldestufe2": 350,
+        "meldestufe3": 400,
+        "meldestufe4": 430
+      },
+      "lastMeasurement": {
+        "value": 183,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 183 cm"
+      },
+      "hochwassergefahrflaeche": 520
+    },
+    "24163005": {
+      "sensorId": "24163005",
+      "warningLevels": {
+        "meldestufe1": 350,
+        "meldestufe2": 370,
+        "meldestufe3": 410,
+        "meldestufe4": 470
+      },
+      "lastMeasurement": {
+        "value": 142,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 142 cm"
+      },
+      "hochwassergefahrflaeche": 510
+    },
+    "24165102": {
+      "sensorId": "24165102",
+      "warningLevels": {
+        "meldestufe1": 220,
+        "meldestufe2": 230,
+        "meldestufe3": 245,
+        "meldestufe4": 260
+      },
+      "lastMeasurement": {
+        "value": 108,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 108 cm"
+      },
+      "hochwassergefahrflaeche": 310
+    },
+    "24165204": {
+      "sensorId": "24165204",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 105,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 105 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24165306": {
+      "sensorId": "24165306",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 119,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 119 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24165805": {
+      "sensorId": "24165805",
+      "warningLevels": {
+        "meldestufe1": 275,
+        "meldestufe2": 290,
+        "meldestufe3": 300,
+        "meldestufe4": 310
+      },
+      "lastMeasurement": {
+        "value": 106,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 106 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24165907": {
+      "sensorId": "24165907",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 118,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 118 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24167006": {
+      "sensorId": "24167006",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 120,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 120 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24168009": {
+      "sensorId": "24168009",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 128,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 128 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24169001": {
+      "sensorId": "24169001",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 103,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 103 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24183002": {
+      "sensorId": "24183002",
+      "warningLevels": {
+        "meldestufe1": 250,
+        "meldestufe2": 300,
+        "meldestufe3": 330,
+        "meldestufe4": 350
+      },
+      "lastMeasurement": {
+        "value": 114,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 114 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24186000": {
+      "sensorId": "24186000",
+      "warningLevels": {
+        "meldestufe1": 240,
+        "meldestufe2": 320,
+        "meldestufe3": 340,
+        "meldestufe4": 370
+      },
+      "lastMeasurement": {
+        "value": 124,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 124 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24187502": {
+      "sensorId": "24187502",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 141,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 141 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24201501": {
+      "sensorId": "24201501",
+      "warningLevels": {
+        "meldestufe1": 320,
+        "meldestufe2": 340,
+        "meldestufe3": 440,
+        "meldestufe4": 480
+      },
+      "lastMeasurement": {
+        "value": 191,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 191 cm"
+      },
+      "hochwassergefahrflaeche": 470
+    },
+    "24208806": {
+      "sensorId": "24208806",
+      "warningLevels": {
+        "meldestufe1": 370,
+        "meldestufe2": 430,
+        "meldestufe3": 510,
+        "meldestufe4": 570
+      },
+      "lastMeasurement": {
+        "value": 149,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 149 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24210309": {
+      "sensorId": "24210309",
+      "warningLevels": {
+        "meldestufe1": 310,
+        "meldestufe2": 350,
+        "meldestufe3": 440,
+        "meldestufe4": 480
+      },
+      "lastMeasurement": {
+        "value": 201,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 201 cm"
+      },
+      "hochwassergefahrflaeche": 560
+    },
+    "24211200": {
+      "sensorId": "24211200",
+      "warningLevels": {
+        "meldestufe1": 310,
+        "meldestufe2": 350,
+        "meldestufe3": 420,
+        "meldestufe4": 470
+      },
+      "lastMeasurement": {
+        "value": 180,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 180 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24211414": {
+      "sensorId": "24211414",
+      "warningLevels": {
+        "meldestufe1": 150,
+        "meldestufe2": 180,
+        "meldestufe3": 220,
+        "meldestufe4": 250
+      },
+      "lastMeasurement": {
+        "value": 103,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 103 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24211505": {
+      "sensorId": "24211505",
+      "warningLevels": {
+        "meldestufe1": 170,
+        "meldestufe2": 230,
+        "meldestufe3": 290,
+        "meldestufe4": 330
+      },
+      "lastMeasurement": {
+        "value": 127,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 127 cm"
+      },
+      "hochwassergefahrflaeche": 330
+    },
+    "24211651": {
+      "sensorId": "24211651",
+      "warningLevels": {
+        "meldestufe1": 220,
+        "meldestufe2": 280,
+        "meldestufe3": 340,
+        "meldestufe4": 400
+      },
+      "lastMeasurement": {
+        "value": 126,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 126 cm"
+      },
+      "hochwassergefahrflaeche": 470
+    },
+    "24212450": {
+      "sensorId": "24212450",
+      "warningLevels": {
+        "meldestufe1": 210,
+        "meldestufe2": 230,
+        "meldestufe3": 395
+      },
+      "lastMeasurement": {
+        "value": 126,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 126 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24213101": {
+      "sensorId": "24213101",
+      "warningLevels": {
+        "meldestufe1": 150,
+        "meldestufe2": 180,
+        "meldestufe3": 210,
+        "meldestufe4": 240
+      },
+      "lastMeasurement": {
+        "value": 109,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 109 cm"
+      },
+      "hochwassergefahrflaeche": 260
+    },
+    "24213602": {
+      "sensorId": "24213602",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 108,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 108 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24213806": {
+      "sensorId": "24213806",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 143,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 143 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24214004": {
+      "sensorId": "24214004",
+      "warningLevels": {
+        "meldestufe1": 280,
+        "meldestufe2": 300,
+        "meldestufe3": 310,
+        "meldestufe4": 330
+      },
+      "lastMeasurement": {
+        "value": 166,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 166 cm"
+      },
+      "hochwassergefahrflaeche": 350
+    },
+    "24214300": {
+      "sensorId": "24214300",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 105,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 105 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24214900": {
+      "sensorId": "24214900",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 171,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 171 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24215903": {
+      "sensorId": "24215903",
+      "warningLevels": {},
+      "lastMeasurement": null,
+      "hochwassergefahrflaeche": null
+    },
+    "24217104": {
+      "sensorId": "24217104",
+      "warningLevels": {
+        "meldestufe1": 250,
+        "meldestufe2": 280,
+        "meldestufe3": 330,
+        "meldestufe4": 400
+      },
+      "lastMeasurement": {
+        "value": 172,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 172 cm"
+      },
+      "hochwassergefahrflaeche": 430
+    },
+    "24217400": {
+      "sensorId": "24217400",
+      "warningLevels": {
+        "meldestufe1": 370,
+        "meldestufe2": 400,
+        "meldestufe3": 450,
+        "meldestufe4": 490
+      },
+      "lastMeasurement": {
+        "value": 196,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 196 cm"
+      },
+      "hochwassergefahrflaeche": 530
+    },
+    "24217603": {
+      "sensorId": "24217603",
+      "warningLevels": {
+        "meldestufe1": 210,
+        "meldestufe2": 230,
+        "meldestufe3": 250,
+        "meldestufe4": 270
+      },
+      "lastMeasurement": {
+        "value": 157,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 157 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24218504": {
+      "sensorId": "24218504",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 126,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 126 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24218800": {
+      "sensorId": "24218800",
+      "warningLevels": {
+        "meldestufe1": 320,
+        "meldestufe2": 360,
+        "meldestufe3": 420
+      },
+      "lastMeasurement": {
+        "value": 170,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 170 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24219008": {
+      "sensorId": "24219008",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 134,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 134 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24220506": {
+      "sensorId": "24220506",
+      "warningLevels": {
+        "meldestufe1": 200,
+        "meldestufe2": 220,
+        "meldestufe3": 250,
+        "meldestufe4": 290
+      },
+      "lastMeasurement": {
+        "value": 112,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 112 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24222002": {
+      "sensorId": "24222002",
+      "warningLevels": {
+        "meldestufe1": 170,
+        "meldestufe2": 200,
+        "meldestufe3": 230,
+        "meldestufe4": 260
+      },
+      "lastMeasurement": {
+        "value": 135,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 135 cm"
+      },
+      "hochwassergefahrflaeche": 330
+    },
+    "24223005": {
+      "sensorId": "24223005",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 138,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 138 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24224008": {
+      "sensorId": "24224008",
+      "warningLevels": {
+        "meldestufe1": 420,
+        "meldestufe2": 480,
+        "meldestufe3": 520,
+        "meldestufe4": 580
+      },
+      "lastMeasurement": {
+        "value": 184,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 184 cm"
+      },
+      "hochwassergefahrflaeche": 660
+    },
+    "24225000": {
+      "sensorId": "24225000",
+      "warningLevels": {
+        "meldestufe1": 260,
+        "meldestufe2": 300,
+        "meldestufe3": 380,
+        "meldestufe4": 420
+      },
+      "lastMeasurement": {
+        "value": 170,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 170 cm"
+      },
+      "hochwassergefahrflaeche": 490
+    },
+    "24227006": {
+      "sensorId": "24227006",
+      "warningLevels": {
+        "meldestufe1": 200,
+        "meldestufe2": 220,
+        "meldestufe3": 240,
+        "meldestufe4": 300
+      },
+      "lastMeasurement": {
+        "value": 158,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 158 cm"
+      },
+      "hochwassergefahrflaeche": 310
+    },
+    "24228009": {
+      "sensorId": "24228009",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 129,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 129 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24228905": {
+      "sensorId": "24228905",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 130,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 130 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24231309": {
+      "sensorId": "24231309",
+      "warningLevels": {
+        "meldestufe1": 230,
+        "meldestufe2": 290,
+        "meldestufe3": 340,
+        "meldestufe4": 380
+      },
+      "lastMeasurement": {
+        "value": 118,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 118 cm"
+      },
+      "hochwassergefahrflaeche": 370
+    },
+    "24232006": {
+      "sensorId": "24232006",
+      "warningLevels": {
+        "meldestufe1": 260,
+        "meldestufe2": 280,
+        "meldestufe3": 350,
+        "meldestufe4": 400
+      },
+      "lastMeasurement": {
+        "value": 142,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 142 cm"
+      },
+      "hochwassergefahrflaeche": 360
+    },
+    "24232301": {
+      "sensorId": "24232301",
+      "warningLevels": {
+        "meldestufe1": 260,
+        "meldestufe2": 300,
+        "meldestufe3": 350,
+        "meldestufe4": 380
+      },
+      "lastMeasurement": {
+        "value": 156,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 156 cm"
+      },
+      "hochwassergefahrflaeche": 360
+    },
+    "24235208": {
+      "sensorId": "24235208",
+      "warningLevels": {
+        "meldestufe1": 180,
+        "meldestufe2": 200,
+        "meldestufe3": 250
+      },
+      "lastMeasurement": {
+        "value": 112,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 112 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24236007": {
+      "sensorId": "24236007",
+      "warningLevels": {
+        "meldestufe1": 240,
+        "meldestufe2": 270,
+        "meldestufe3": 290,
+        "meldestufe4": 330
+      },
+      "lastMeasurement": {
+        "value": 117,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 117 cm"
+      },
+      "hochwassergefahrflaeche": 340
+    },
+    "24237509": {
+      "sensorId": "24237509",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 141,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 141 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24238002": {
+      "sensorId": "24238002",
+      "warningLevels": {
+        "meldestufe1": 230,
+        "meldestufe2": 280,
+        "meldestufe3": 330,
+        "meldestufe4": 370
+      },
+      "lastMeasurement": {
+        "value": 157,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 157 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24238501": {
+      "sensorId": "24238501",
+      "warningLevels": {
+        "meldestufe1": 300,
+        "meldestufe2": 330,
+        "meldestufe3": 400,
+        "meldestufe4": 440
+      },
+      "lastMeasurement": {
+        "value": 132,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 132 cm"
+      },
+      "hochwassergefahrflaeche": 470
+    },
+    "24240503": {
+      "sensorId": "24240503",
+      "warningLevels": {
+        "meldestufe1": 170,
+        "meldestufe2": 190,
+        "meldestufe3": 250,
+        "meldestufe4": 280
+      },
+      "lastMeasurement": {
+        "value": 133,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 133 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24241710": {
+      "sensorId": "24241710",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 139,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 139 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24242000": {
+      "sensorId": "24242000",
+      "warningLevels": {
+        "meldestufe1": 200,
+        "meldestufe3": 240,
+        "meldestufe4": 310
+      },
+      "lastMeasurement": {
+        "value": 119,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 119 cm"
+      },
+      "hochwassergefahrflaeche": 310
+    },
+    "24244504": {
+      "sensorId": "24244504",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 120,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 120 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24246000": {
+      "sensorId": "24246000",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 168,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 168 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24248403": {
+      "sensorId": "24248403",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 131,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 131 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24249009": {
+      "sensorId": "24249009",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 139,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 139 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24260500": {
+      "sensorId": "24260500",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 108,
+        "rawText": "Letzter Messwert vom 16.07.25 13:15 Uhr: 108 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24261106": {
+      "sensorId": "24261106",
+      "warningLevels": {
+        "meldestufe1": 220,
+        "meldestufe2": 250,
+        "meldestufe3": 280,
+        "meldestufe4": 310
+      },
+      "lastMeasurement": {
+        "value": 120,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 120 cm"
+      },
+      "hochwassergefahrflaeche": 290
+    },
+    "24262007": {
+      "sensorId": "24262007",
+      "warningLevels": {
+        "meldestufe1": 390,
+        "meldestufe2": 440,
+        "meldestufe3": 480,
+        "meldestufe4": 510
+      },
+      "lastMeasurement": {
+        "value": 222,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 222 cm"
+      },
+      "hochwassergefahrflaeche": 510
+    },
+    "24263000": {
+      "sensorId": "24263000",
+      "warningLevels": {
+        "meldestufe1": 400,
+        "meldestufe2": 430,
+        "meldestufe3": 480,
+        "meldestufe4": 540
+      },
+      "lastMeasurement": {
+        "value": 234,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 234 cm"
+      },
+      "hochwassergefahrflaeche": 610
+    },
+    "24263203": {
+      "sensorId": "24263203",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 125,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 125 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24268535": {
+      "sensorId": "24268535",
+      "warningLevels": {
+        "meldestufe1": 230,
+        "meldestufe2": 280,
+        "meldestufe3": 330,
+        "meldestufe4": 360
+      },
+      "lastMeasurement": {
+        "value": 116,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 116 cm"
+      },
+      "hochwassergefahrflaeche": 320
+    },
+    "24292507": {
+      "sensorId": "24292507",
+      "warningLevels": {
+        "meldestufe1": 300,
+        "meldestufe2": 320,
+        "meldestufe3": 340
+      },
+      "lastMeasurement": {
+        "value": 105,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 105 cm"
+      },
+      "hochwassergefahrflaeche": 410
+    },
+    "24293500": {
+      "sensorId": "24293500",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 130,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 130 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24295505": {
+      "sensorId": "24295505",
+      "warningLevels": {
+        "meldestufe1": 230,
+        "meldestufe2": 300,
+        "meldestufe3": 330,
+        "meldestufe4": 380
+      },
+      "lastMeasurement": {
+        "value": 122,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 122 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24322506": {
+      "sensorId": "24322506",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 118,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 118 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24336806": {
+      "sensorId": "24336806",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 120,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 120 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24338007": {
+      "sensorId": "24338007",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 128,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 128 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24345206": {
+      "sensorId": "24345206",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 153,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 153 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24349003": {
+      "sensorId": "24349003",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 121,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 121 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24369000": {
+      "sensorId": "24369000",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 116,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 116 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24374805": {
+      "sensorId": "24374805",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 159,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 159 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24381503": {
+      "sensorId": "24381503",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 125,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 125 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24382304": {
+      "sensorId": "24382304",
+      "warningLevels": {
+        "meldestufe1": 220,
+        "meldestufe2": 250,
+        "meldestufe3": 330,
+        "meldestufe4": 360
+      },
+      "lastMeasurement": {
+        "value": 156,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 156 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24385007": {
+      "sensorId": "24385007",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 134,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 134 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24401001": {
+      "sensorId": "24401001",
+      "warningLevels": {
+        "meldestufe1": 200,
+        "meldestufe2": 250,
+        "meldestufe3": 300,
+        "meldestufe4": 320
+      },
+      "lastMeasurement": {
+        "value": 116,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 116 cm"
+      },
+      "hochwassergefahrflaeche": 340
+    },
+    "24403007": {
+      "sensorId": "24403007",
+      "warningLevels": {
+        "meldestufe1": 330,
+        "meldestufe2": 400,
+        "meldestufe3": 440,
+        "meldestufe4": 460
+      },
+      "lastMeasurement": {
+        "value": 157,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 157 cm"
+      },
+      "hochwassergefahrflaeche": 480
+    },
+    "24405002": {
+      "sensorId": "24405002",
+      "warningLevels": {
+        "meldestufe1": 250,
+        "meldestufe2": 300,
+        "meldestufe3": 350,
+        "meldestufe4": 400
+      },
+      "lastMeasurement": {
+        "value": 156,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 156 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24406005": {
+      "sensorId": "24406005",
+      "warningLevels": {
+        "meldestufe1": 270,
+        "meldestufe2": 340,
+        "meldestufe3": 415,
+        "meldestufe4": 445
+      },
+      "lastMeasurement": {
+        "value": 104,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 104 cm"
+      },
+      "hochwassergefahrflaeche": 560
+    },
+    "24409003": {
+      "sensorId": "24409003",
+      "warningLevels": {
+        "meldestufe1": 330,
+        "meldestufe2": 370,
+        "meldestufe3": 410,
+        "meldestufe4": 500
+      },
+      "lastMeasurement": {
+        "value": 134,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 134 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24412008": {
+      "sensorId": "24412008",
+      "warningLevels": {
+        "meldestufe1": 200,
+        "meldestufe2": 240,
+        "meldestufe3": 280,
+        "meldestufe4": 300
+      },
+      "lastMeasurement": {
+        "value": 102,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 102 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24421009": {
+      "sensorId": "24421009",
+      "warningLevels": {
+        "meldestufe1": 175,
+        "meldestufe2": 210,
+        "meldestufe3": 240,
+        "meldestufe4": 260
+      },
+      "lastMeasurement": {
+        "value": 110,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 110 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24422001": {
+      "sensorId": "24422001",
+      "warningLevels": {
+        "meldestufe1": 200,
+        "meldestufe2": 250,
+        "meldestufe3": 300,
+        "meldestufe4": 320
+      },
+      "lastMeasurement": {
+        "value": 122,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 122 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24424007": {
+      "sensorId": "24424007",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 110,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 110 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24429000": {
+      "sensorId": "24429000",
+      "warningLevels": {
+        "meldestufe1": 210,
+        "meldestufe2": 240,
+        "meldestufe3": 270,
+        "meldestufe4": 290
+      },
+      "lastMeasurement": {
+        "value": 117,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 117 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24431002": {
+      "sensorId": "24431002",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 108,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 108 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24432504": {
+      "sensorId": "24432504",
+      "warningLevels": {
+        "meldestufe1": 210,
+        "meldestufe2": 240,
+        "meldestufe3": 280,
+        "meldestufe4": 300
+      },
+      "lastMeasurement": {
+        "value": 112,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 112 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24441006": {
+      "sensorId": "24441006",
+      "warningLevels": {
+        "meldestufe1": 200,
+        "meldestufe2": 250,
+        "meldestufe3": 300,
+        "meldestufe4": 350
+      },
+      "lastMeasurement": {
+        "value": 116,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 116 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24460306": {
+      "sensorId": "24460306",
+      "warningLevels": {
+        "meldestufe1": 200,
+        "meldestufe2": 250,
+        "meldestufe3": 280,
+        "meldestufe4": 310
+      },
+      "lastMeasurement": {
+        "value": 118,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 118 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24461003": {
+      "sensorId": "24461003",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 104,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 104 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24473055": {
+      "sensorId": "24473055",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 232,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 232 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24481000": {
+      "sensorId": "24481000",
+      "warningLevels": {
+        "meldestufe1": 190,
+        "meldestufe2": 260,
+        "meldestufe3": 320,
+        "meldestufe4": 370
+      },
+      "lastMeasurement": {
+        "value": 119,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 119 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24482003": {
+      "sensorId": "24482003",
+      "warningLevels": {
+        "meldestufe1": 320,
+        "meldestufe2": 350,
+        "meldestufe3": 400,
+        "meldestufe4": 430
+      },
+      "lastMeasurement": {
+        "value": 201,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 201 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24483006": {
+      "sensorId": "24483006",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 127,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 127 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24521105": {
+      "sensorId": "24521105",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 112,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 112 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24522006": {
+      "sensorId": "24522006",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 136,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 136 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24562000": {
+      "sensorId": "24562000",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 129,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 129 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24585006": {
+      "sensorId": "24585006",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 126,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 126 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24601000": {
+      "sensorId": "24601000",
+      "warningLevels": {
+        "meldestufe1": 270,
+        "meldestufe2": 320,
+        "meldestufe3": 370,
+        "meldestufe4": 400
+      },
+      "lastMeasurement": {
+        "value": 136,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 136 cm"
+      },
+      "hochwassergefahrflaeche": 490
+    },
+    "24623003": {
+      "sensorId": "24623003",
+      "warningLevels": {
+        "meldestufe1": 250,
+        "meldestufe2": 300,
+        "meldestufe3": 350,
+        "meldestufe4": 400
+      },
+      "lastMeasurement": {
+        "value": 137,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 137 cm"
+      },
+      "hochwassergefahrflaeche": 410
+    },
+    "24719102": {
+      "sensorId": "24719102",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 132,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 132 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24722005": {
+      "sensorId": "24722005",
+      "warningLevels": {
+        "meldestufe1": 300,
+        "meldestufe2": 340,
+        "meldestufe3": 370,
+        "meldestufe4": 390
+      },
+      "lastMeasurement": {
+        "value": 166,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 166 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24751003": {
+      "sensorId": "24751003",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 115,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 115 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24752006": {
+      "sensorId": "24752006",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 141,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 141 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24758002": {
+      "sensorId": "24758002",
+      "warningLevels": {},
+      "lastMeasurement": null,
+      "hochwassergefahrflaeche": null
+    },
+    "24772003": {
+      "sensorId": "24772003",
+      "warningLevels": {
+        "meldestufe1": 190,
+        "meldestufe2": 220,
+        "meldestufe3": 250,
+        "meldestufe4": 300
+      },
+      "lastMeasurement": {
+        "value": 131,
+        "rawText": "Letzter Messwert vom 16.07.25 17:15 Uhr: 131 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "24776004": {
+      "sensorId": "24776004",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 116,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 116 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "53201505": {
+      "sensorId": "53201505",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 137,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 137 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "53202508": {
+      "sensorId": "53202508",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 167,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 167 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "53216003": {
+      "sensorId": "53216003",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 130,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 130 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "53216808": {
+      "sensorId": "53216808",
+      "warningLevels": {
+        "meldestufe1": 215,
+        "meldestufe2": 270,
+        "meldestufe3": 335,
+        "meldestufe4": 395
+      },
+      "lastMeasurement": {
+        "value": 140,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 140 cm"
+      },
+      "hochwassergefahrflaeche": 360
+    },
+    "53216954": {
+      "sensorId": "53216954",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 125,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 125 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "53222006": {
+      "sensorId": "53222006",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 150,
+        "rawText": "Letzter Messwert vom 16.07.25 17:45 Uhr: 150 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "53224001": {
+      "sensorId": "53224001",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 151,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 151 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "56000500": {
+      "sensorId": "56000500",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 108,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 108 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "56001003": {
+      "sensorId": "56001003",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 145,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 145 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "56001502": {
+      "sensorId": "56001502",
+      "warningLevels": {
+        "meldestufe1": 320,
+        "meldestufe3": 410,
+        "meldestufe4": 440
+      },
+      "lastMeasurement": {
+        "value": 162,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 162 cm"
+      },
+      "hochwassergefahrflaeche": 470
+    },
+    "56113404": {
+      "sensorId": "56113404",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 111,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 111 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "56114000": {
+      "sensorId": "56114000",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 130,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 130 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "56122008": {
+      "sensorId": "56122008",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 129,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 129 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "56143008": {
+      "sensorId": "56143008",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 132,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 132 cm"
+      },
+      "hochwassergefahrflaeche": null
+    },
+    "56161509": {
+      "sensorId": "56161509",
+      "warningLevels": {},
+      "lastMeasurement": {
+        "value": 130,
+        "rawText": "Letzter Messwert vom 16.07.25 17:30 Uhr: 130 cm"
+      },
+      "hochwassergefahrflaeche": null
+    }
+  }
+}

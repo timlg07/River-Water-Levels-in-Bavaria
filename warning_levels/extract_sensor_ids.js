@@ -22,10 +22,6 @@ function extractAllSensorIds() {
             console.log(`  ${sensorIds.length - 10 + index + 1}. ${id}`);
         });
         
-        // Save all sensor IDs to a file for reference
-        fs.writeFileSync('./sensor_ids.txt', sensorIds.join('\n'));
-        console.log('\n💾 All sensor IDs saved to sensor_ids.txt');
-        
         // Also save as JSON
         fs.writeFileSync('./sensor_ids.json', JSON.stringify(sensorIds, null, 2));
         console.log('💾 All sensor IDs saved to sensor_ids.json');
@@ -37,5 +33,3 @@ function extractAllSensorIds() {
         return [];
     }
 }
-
-extractAllSensorIds();

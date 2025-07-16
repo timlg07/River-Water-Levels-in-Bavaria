@@ -15,6 +15,15 @@ const mapGroup = svg.append("g")
 // Create tooltip
 const tooltip = d3.select("#map-tooltip");
 
+// Initialize station sizes for dynamic scaling
+window.currentStationSizes = {
+    base: 3.5,
+    hover: 4,
+    selected: 3,
+    strokeWidth: 0.5,
+    hoverStrokeWidth: 0.75
+};
+
 // Projection for Germany/Bavaria
 const projection = d3.geoMercator()
     .center([11.5, 49]) // Approximate center of Bavaria
@@ -25,13 +34,16 @@ const path = d3.geoPath().projection(projection);
 
 // Map zoom and pan behavior
 const zoom = d3.zoom()
-    .scaleExtent([0.5, 8]) // Allow zooming from 50% to 800%
+    .scaleExtent([0.75, 9]) // Allow zooming from 75% to 900%
     .on("zoom", zoomed);
 
 function zoomed(event) {
     const { transform } = event;
     // Apply transform to the map group
     mapGroup.attr("transform", transform.toString());
+    
+    // Update station sizes based on zoom level
+    updateStationSizes(transform.k);
 }
 
 svg.call(zoom);
@@ -394,17 +406,18 @@ async function addWaterLevelStations() {
             .attr("class", "station")
             .attr("cx", d => d.x)
             .attr("cy", d => d.y)
-            .attr("r", 2)
+            .attr("r", window.currentStationSizes.base)
             .style("fill", "#2196F3")
             .style("stroke", "#fff")
-            .style("stroke-width", 0.5)
+            .style("stroke-width", window.currentStationSizes.strokeWidth)
             .style("cursor", "pointer")
             .on("mouseover", function(event, d) {
                 // Highlight the station
+                const sizes = window.currentStationSizes || { hover: 3, hoverStrokeWidth: 0.75 };
                 d3.select(this)
                     .style("fill", "#FF6B35")
-                    .attr("r", 3)
-                    .style("stroke-width", 0.75);
+                    .attr("r", sizes.hover)
+                    .style("stroke-width", sizes.hoverStrokeWidth);
                 
                 tooltip.transition()
                     .duration(200)
@@ -422,10 +435,11 @@ async function addWaterLevelStations() {
             })
             .on("mouseout", function(d) {
                 // Reset station appearance
+                const sizes = window.currentStationSizes || { base: 2, strokeWidth: 0.5 };
                 d3.select(this)
                     .style("fill", "#2196F3")
-                    .attr("r", 2)
-                    .style("stroke-width", 0.5);
+                    .attr("r", sizes.base)
+                    .style("stroke-width", sizes.strokeWidth);
                 
                 tooltip.transition()
                     .duration(500)
@@ -454,6 +468,10 @@ async function addWaterLevelStations() {
         
         console.log("Water level stations added to map successfully");
         
+        // Initialize station sizes based on current zoom level
+        const currentTransform = d3.zoomTransform(svg.node()) || d3.zoomIdentity;
+        updateStationSizes(currentTransform.k);
+        
         // Update station count display
         updateStationCount(stationData.length);
         
@@ -474,18 +492,25 @@ function updateStationCount(count) {
 function updateStationSelection(selectedSensorId) {
     if (!selectedSensorId) return;
     
+    const sizes = window.currentStationSizes || { 
+        base: 2, 
+        selected: 3, 
+        strokeWidth: 0.5, 
+        hoverStrokeWidth: 0.75 
+    };
+    
     // Reset all stations to normal appearance
     mapGroup.selectAll(".station")
         .style("fill", "#2196F3")
-        .attr("r", 2)
-        .style("stroke-width", 0.5);
+        .attr("r", sizes.base)
+        .style("stroke-width", sizes.strokeWidth);
     
     // Highlight the selected station
     mapGroup.selectAll(".station")
         .filter(d => d.id === selectedSensorId)
         .style("fill", "#FF6B35")
-        .attr("r", 3)
-        .style("stroke-width", 0.75);
+        .attr("r", sizes.selected)
+        .style("stroke-width", sizes.hoverStrokeWidth);
 }
 
 // Function to refresh stations when sensor data is updated
@@ -554,3 +579,54 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // Initialize the map
 initMap();
+
+// Function to update station sizes based on zoom level
+function updateStationSizes(zoomScale) {
+    // Calculate size inversely proportional to zoom level
+    // Base size is 2, but it scales down as we zoom in
+    const baseSize = 2;
+    const hoverSize = 3;
+    const selectedSize = 3;
+    
+    // Scale factor - as zoom increases, size decreases
+    // Using a smoother curve for better visual experience
+    const scaleFactor = Math.max(0.2, Math.min(2, 1 / Math.pow(zoomScale, 0.6)));
+    const adjustedBaseSize = Math.max(1, baseSize * scaleFactor);
+    const adjustedHoverSize = Math.max(1.5, hoverSize * scaleFactor);
+    const adjustedSelectedSize = Math.max(1.5, selectedSize * scaleFactor);
+    
+    // Update all station circles with smooth transitions
+    mapGroup.selectAll(".station")
+        .transition()
+        .duration(200)
+        .attr("r", adjustedBaseSize)
+        .style("stroke-width", Math.max(0.2, 0.5 * scaleFactor));
+    
+    // Update any currently selected stations to maintain their highlighting
+    const selectedStations = mapGroup.selectAll(".station")
+        .filter(function() { 
+            return d3.select(this).style("fill") === "rgb(255, 107, 53)"; // #FF6B35 in RGB
+        });
+    
+    if (!selectedStations.empty()) {
+        selectedStations
+            .transition()
+            .duration(200)
+            .attr("r", adjustedSelectedSize)
+            .style("stroke-width", Math.max(0.3, 0.75 * scaleFactor));
+    }
+    
+    // Store the current sizes for hover/selection events
+    window.currentStationSizes = {
+        base: adjustedBaseSize,
+        hover: adjustedHoverSize,
+        selected: adjustedSelectedSize,
+        strokeWidth: Math.max(0.2, 0.5 * scaleFactor),
+        hoverStrokeWidth: Math.max(0.3, 0.75 * scaleFactor)
+    };
+    
+    // Debug logging for development
+    if (window.debug) {
+        console.log(`Zoom: ${zoomScale.toFixed(2)}, Scale Factor: ${scaleFactor.toFixed(2)}, Base Size: ${adjustedBaseSize.toFixed(2)}`);
+    }
+}

@@ -1,6 +1,7 @@
 // Map dimensions
-const width = 800;
-const height = 600;
+const bounds = document.querySelector(".map-container").getBoundingClientRect();
+const width = bounds.width || 900;
+const height = bounds.height || 600;
 
 // Create SVG
 const svg = d3.select("#map")
@@ -22,10 +23,7 @@ const projection = d3.geoMercator()
 
 const path = d3.geoPath().projection(projection);
 
-// ===========================================
-// ZOOM AND PAN FUNCTIONALITY
-// ===========================================
-
+// Map zoom and pan behavior
 const zoom = d3.zoom()
     .scaleExtent([0.5, 8]) // Allow zooming from 50% to 800%
     .on("zoom", zoomed);
@@ -36,10 +34,9 @@ function zoomed(event) {
     mapGroup.attr("transform", transform.toString());
 }
 
-// Apply zoom behavior to SVG
 svg.call(zoom);
 
-// Function to show error message
+
 function showError(message) {
     d3.select("#loading").remove();
     d3.select(".map-container").insert("div", "svg")
@@ -143,7 +140,7 @@ async function addRiversFromGeoJSON(bavariaFeatures, lod = currentLOD) {
                     .style("opacity", 0);
             });
         
-        // Render lakes as actual polygon elements
+        // Render lakes as svg polygon elements
         mapGroup.selectAll(".lake")
             .data(lakes)
             .enter()
@@ -178,7 +175,7 @@ async function addRiversFromGeoJSON(bavariaFeatures, lod = currentLOD) {
                 const featureType = d.properties.featureType || "unknown";
                 const coordinateAmount = d.geometry.coordinates ? 
                     (Array.isArray(d.geometry.coordinates[0]) ? d.geometry.coordinates.length : 1) : 0;
-                const lakeArea = (d.properties.AREA_GEO || -1) / 1000000; // Convert to square kilometers
+                const lakeArea = (d.properties.AREA_GEO || -1) / 1e6; // Convert to square kilometers
                 const segmentCount = d.properties.segmentCount || 1;
 
                 const debugInfo = `
@@ -213,8 +210,8 @@ async function addRiversFromGeoJSON(bavariaFeatures, lod = currentLOD) {
         }
         
     } catch (error) {
-        console.error("Error loading filtered rivers data:", error);
-        console.log("Run 'node preprocess_river_data.js' to generate named rivers file first.");
+        console.error("Error loading filtered hydro data:", error);
+        console.log("Run 'node preprocess_hydro_data.js' to generate the named hydro data file first.");
         updateLODInfo('Error loading data');
     }
 }
@@ -341,9 +338,7 @@ async function initMap() {
     }
 }
 
-// ===========================================
-// INTERACTIVE CONTROL FUNCTIONS
-// ===========================================
+// Interactive control functions
 
 function resetView() {
     svg.transition()

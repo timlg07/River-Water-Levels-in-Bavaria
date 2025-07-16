@@ -24,22 +24,24 @@
     <!-- Water Level Graph Container -->
     <div id="water-level-graph"></div>
 
-    <div class="container">
-        <h1>Map of Bavaria, Germany</h1>
-        <div id="loading" class="loading">Loading map data...</div>
-        <div class="instructions">
-            🔍 Use mouse wheel to zoom • Drag to pan • Click cities to zoom in • Hover over rivers and cities for info
+    <div class="container water-level-graph-container">
+        <div class="graph-header">
+            <h2 class="graph-title">Map of Bavaria, Germany</h2>
+            <div id="loading" class="loading">Loading map data...</div>
+            <div class="instructions">
+                🔍 Use mouse wheel to zoom • Drag to pan • Click cities to zoom in • Hover over rivers and cities for info
+            </div>
+            <div class="controls">
+                <button class="control-button" onclick="resetView()">Reset View</button>
+                <button class="control-button" onclick="zoomIn()">Zoom In</button>
+                <button class="control-button" onclick="zoomOut()">Zoom Out</button>
+            </div>
         </div>
-        <div class="controls">
-            <button class="control-button" onclick="resetView()">Reset View</button>
-            <button class="control-button" onclick="zoomIn()">Zoom In</button>
-            <button class="control-button" onclick="zoomOut()">Zoom Out</button>
-        </div>
-        <div class="map-container">
+        <div class="map-container graph-content">
             <svg id="map"></svg>
         </div>
         <div class="tooltip" id="tooltip"></div>
-        <div class="controls">
+        <div class="controls graph-footer">
             <div class="lod-selector">
                 <label for="lodSelect">Level of Detail:</label>
                 <select id="lodSelect" class="lod-select" onchange="changeLevelOfDetail()">

@@ -388,6 +388,14 @@
     min-height: 500px;
 }
 
+.graph-footer {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    margin-top: 20px;
+}
+
 .graph-loading {
     display: flex;
     align-items: center;

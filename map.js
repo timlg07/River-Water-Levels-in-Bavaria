@@ -13,7 +13,7 @@ const mapGroup = svg.append("g")
     .attr("id", "mapGroup");
 
 // Create tooltip
-const tooltip = d3.select("#tooltip");
+const tooltip = d3.select("#map-tooltip");
 
 // Projection for Germany/Bavaria
 const projection = d3.geoMercator()

@@ -61,7 +61,7 @@ body {
     stroke: #006986;
 }
 
-.tooltip {
+.map-tooltip {
     position: absolute;
     padding: 8px;
     background: rgba(0, 0, 0, 0.8);

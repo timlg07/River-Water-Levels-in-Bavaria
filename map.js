@@ -505,12 +505,27 @@ function updateStationSelection(selectedSensorId) {
         .attr("r", sizes.base)
         .style("stroke-width", sizes.strokeWidth);
     
-    // Highlight the selected station
-    mapGroup.selectAll(".station")
-        .filter(d => d.id === selectedSensorId)
-        .style("fill", "#FF6B35")
-        .attr("r", sizes.selected)
-        .style("stroke-width", sizes.hoverStrokeWidth);
+    // Find and highlight the selected station
+    const selectedStation = mapGroup.selectAll(".station")
+        .filter(d => d.id === selectedSensorId);
+    
+    if (!selectedStation.empty()) {
+        selectedStation
+            .style("fill", "#FF6B35")
+            .attr("r", sizes.selected)
+            .style("stroke-width", sizes.hoverStrokeWidth);
+
+        // Zoom to the selected station
+        const stationData = selectedStation.datum();
+        if (stationData && stationData.x !== undefined && stationData.y !== undefined) {
+            const scale = 4; // Zoom level for focusing on station
+            const translate = [width / 2 - scale * stationData.x, height / 2 - scale * stationData.y];
+
+            svg.transition()
+                .duration(750)
+                .call(zoom.transform, d3.zoomIdentity.translate(translate[0], translate[1]).scale(scale));
+        }
+    }
 }
 
 // Function to refresh stations when sensor data is updated

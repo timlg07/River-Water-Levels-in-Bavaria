@@ -902,6 +902,9 @@ class DateSelector {
             // Update calendar highlighting
             this.updateSelectedDateHighlight();
             
+            // Update graph marker
+            this.updateSelectedDateMarker();
+            
             // Trigger date selected event
             this.onDateSelected(this.formatDate(this.selectedDate));
             
@@ -924,9 +927,28 @@ class DateSelector {
         return date.toISOString().split('T')[0];
     }
     
+    findClosestDataPoint(data, targetDate) {
+        if (!data || data.length === 0) return null;
+        
+        let closest = null;
+        let closestDistance = Infinity;
+        
+        data.forEach(point => {
+            const distance = Math.abs(point.date - targetDate);
+            if (distance < closestDistance) {
+                closestDistance = distance;
+                closest = point;
+            }
+        });
+        
+        return closest;
+    }
+    
     // Event handlers - can be customized
     onDateSelected(date) {
         console.log('Date selected:', date);
+        // Update the graph marker for the selected date
+        this.updateSelectedDateMarker();
         // Add your custom date selection logic here
     }
     
@@ -938,6 +960,8 @@ class DateSelector {
         this.createCalendar();
         // Update legend based on new sensor's warning levels
         this.updateLegend();
+        // Update graph marker after sensor change
+        setTimeout(() => this.updateSelectedDateMarker(), 100);
         // Add your custom measuring point change logic here
     }
     
@@ -1151,49 +1175,114 @@ class DateSelector {
                 .style('stroke-width', '3px');
         }
         
-        // Add tooltip interactions - invisible overlay points for both lines
-        const allInteractionPoints = [];
+        // Add hover line and points
+        const hoverLine = g.append('line')
+            .attr('class', 'hover-line')
+            .attr('y1', 0)
+            .attr('y2', height);
+            
+        const hoverPointCurrent = g.append('circle')
+            .attr('class', 'hover-point current')
+            .attr('r', 4);
+            
+        const hoverPointAverage = g.append('circle')
+            .attr('class', 'hover-point average')
+            .attr('r', 4);
         
-        // Add interaction points for current year data
-        currentYearData.forEach(d => {
-            allInteractionPoints.push({
-                ...d,
-                dataType: 'Current Year',
-                color: '#0366d6'
-            });
-        });
+        // Add selected date indicators (persistent markers)
+        const selectedLine = g.append('line')
+            .attr('class', 'selected-date-line')
+            .attr('y1', 0)
+            .attr('y2', height)
+            .style('stroke', '#007acc')
+            .style('stroke-width', '2px')
+            .style('stroke-dasharray', '2,2')
+            .style('opacity', 0);
+            
+        const selectedPointCurrent = g.append('circle')
+            .attr('class', 'selected-point current')
+            .attr('r', 5)
+            .style('fill', '#007acc')
+            .style('stroke', 'white')
+            .style('stroke-width', '3px')
+            .style('opacity', 0);
+            
+        const selectedPointAverage = g.append('circle')
+            .attr('class', 'selected-point average')
+            .attr('r', 5)
+            .style('fill', '#007acc')
+            .style('stroke', 'white')
+            .style('stroke-width', '3px')
+            .style('opacity', 0);
         
-        // Add interaction points for yearly average data
-        yearlyAverageData.forEach(d => {
-            allInteractionPoints.push({
-                ...d,
-                dataType: 'Long-term Average',
-                color: '#86909c'
-            });
-        });
+        // Store references for later use
+        this.currentGraphElements = {
+            xScale,
+            yScale,
+            currentYearData,
+            yearlyAverageData,
+            selectedLine,
+            selectedPointCurrent,
+            selectedPointAverage,
+            graphTooltip: this.createGraphTooltip()
+        };
         
-        // Create invisible circles for tooltip interactions
-        const graphTooltip = this.createGraphTooltip();
+        // Update selected date marker on initial load
+        this.updateSelectedDateMarker();
         
-        g.selectAll('.interaction-point')
-            .data(allInteractionPoints)
-            .enter()
-            .append('circle')
-            .attr('class', 'interaction-point')
-            .attr('cx', d => xScale(d.date))
-            .attr('cy', d => yScale(d.value))
-            .attr('r', 3)
-            .style('fill', 'transparent')
-            .style('cursor', 'pointer')
-            .on('mouseover', (event, d) => {
-                // Don't highlight the point visually - keep it invisible
-                this.showGraphTooltip(event, d, graphTooltip);
+        // Create interactive overlay for mouse tracking
+        const graphTooltip = this.currentGraphElements.graphTooltip;
+        
+        g.append('rect')
+            .attr('class', 'graph-overlay')
+            .attr('width', width)
+            .attr('height', height)
+            .on('mousemove', (event) => {
+                const [mouseX] = d3.pointer(event);
+                const mouseDate = xScale.invert(mouseX);
+                
+                // Find closest data points
+                const closestCurrent = this.findClosestDataPoint(currentYearData, mouseDate);
+                const closestAverage = this.findClosestDataPoint(yearlyAverageData, mouseDate);
+                
+                // Update hover line position
+                hoverLine
+                    .attr('x1', mouseX)
+                    .attr('x2', mouseX)
+                    .classed('visible', true);
+                
+                // Update hover points and show tooltip
+                let primaryData = null;
+                
+                if (closestCurrent) {
+                    hoverPointCurrent
+                        .attr('cx', xScale(closestCurrent.date))
+                        .attr('cy', yScale(closestCurrent.value))
+                        .classed('visible', true);
+                    primaryData = { ...closestCurrent, dataType: 'Current Year', color: '#0366d6' };
+                }
+                
+                if (closestAverage) {
+                    hoverPointAverage
+                        .attr('cx', xScale(closestAverage.date))
+                        .attr('cy', yScale(closestAverage.value))
+                        .classed('visible', true);
+                    
+                    // If no current year data, use average as primary
+                    if (!primaryData) {
+                        primaryData = { ...closestAverage, dataType: 'Long-term Average', color: '#86909c' };
+                    }
+                }
+                
+                // Show tooltip with primary data
+                if (primaryData) {
+                    this.showGraphTooltipInteractive(event, primaryData, closestCurrent, closestAverage, graphTooltip);
+                }
             })
-            .on('mousemove', (event, d) => {
-                this.updateGraphTooltipPosition(event, graphTooltip);
-            })
-            .on('mouseout', (event, d) => {
-                // Remove highlight
+            .on('mouseout', () => {
+                hoverLine.classed('visible', false);
+                hoverPointCurrent.classed('visible', false);
+                hoverPointAverage.classed('visible', false);
                 this.hideGraphTooltip(graphTooltip);
             });
         
@@ -1327,6 +1416,34 @@ class DateSelector {
         tooltip.style.top = top + 'px';
     }
     
+    showGraphTooltipInteractive(event, primaryData, currentData, averageData, tooltip) {
+        const formattedDate = primaryData.date.toLocaleDateString('en-US', {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+        
+        let tooltipContent = `<strong>${formattedDate}</strong><br>`;
+        
+        // Show current year data if available
+        if (currentData) {
+            tooltipContent += `<span style="color: #0366d6; font-weight: bold;">Current Year:</span> ${currentData.value.toFixed(1)} cm<br>`;
+        }
+        
+        // Show average data if available
+        if (averageData) {
+            tooltipContent += `<span style="color: #86909c; font-weight: bold;">Long-term Avg:</span> ${averageData.value.toFixed(1)} cm<br>`;
+        }
+        
+        // Remove trailing <br>
+        tooltipContent = tooltipContent.replace(/<br>$/, '');
+        
+        tooltip.innerHTML = tooltipContent;
+        tooltip.classList.add('visible');
+        this.updateGraphTooltipPosition(event, tooltip);
+    }
+    
     hideGraphTooltip(tooltip) {
         tooltip.classList.remove('visible');
     }
@@ -1349,6 +1466,62 @@ class DateSelector {
         
         if (graphElement) graphElement.style.display = 'none';
         if (statsElement) statsElement.style.display = 'none';
+    }
+    
+    updateSelectedDateMarker() {
+        if (!this.currentGraphElements || !this.selectedDate) return;
+        
+        const {
+            xScale,
+            yScale,
+            currentYearData,
+            yearlyAverageData,
+            selectedLine,
+            selectedPointCurrent,
+            selectedPointAverage
+        } = this.currentGraphElements;
+        
+        // Find data points for the selected date
+        const selectedDateObj = new Date(this.selectedDate);
+        const closestCurrent = this.findClosestDataPoint(currentYearData, selectedDateObj);
+        const closestAverage = this.findClosestDataPoint(yearlyAverageData, selectedDateObj);
+        
+        if (closestCurrent || closestAverage) {
+            // Use the date from whichever data point we found (prefer current year)
+            const referenceDate = closestCurrent ? closestCurrent.date : closestAverage.date;
+            const selectedX = xScale(referenceDate);
+            
+            // Show and position the selected date line
+            selectedLine
+                .attr('x1', selectedX)
+                .attr('x2', selectedX)
+                .style('opacity', 0.8);
+                
+            // Show current year point if data exists
+            if (closestCurrent) {
+                selectedPointCurrent
+                    .attr('cx', xScale(closestCurrent.date))
+                    .attr('cy', yScale(closestCurrent.value))
+                    .style('opacity', 0.9);
+            } else {
+                selectedPointCurrent.style('opacity', 0);
+            }
+            
+            // Show average point if data exists
+            if (closestAverage) {
+                selectedPointAverage
+                    .attr('cx', xScale(closestAverage.date))
+                    .attr('cy', yScale(closestAverage.value))
+                    .style('opacity', 0.9);
+            } else {
+                selectedPointAverage.style('opacity', 0);
+            }
+        } else {
+            // Hide all selected date indicators if no data found
+            selectedLine.style('opacity', 0);
+            selectedPointCurrent.style('opacity', 0);
+            selectedPointAverage.style('opacity', 0);
+        }
     }
 }
 

@@ -582,3 +582,58 @@
     text-transform: uppercase;
     letter-spacing: 0.5px;
 }
+
+/* Interactive hover line styles */
+.hover-line {
+    stroke: #666;
+    stroke-width: 1px;
+    stroke-dasharray: 3,3;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.1s ease;
+}
+
+.hover-line.visible {
+    opacity: 0.7;
+}
+
+.hover-point {
+    fill: #0366d6;
+    stroke: white;
+    stroke-width: 3;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.1s ease;
+}
+
+.hover-point.visible {
+    opacity: 1;
+}
+
+.hover-point.average {
+    fill: #86909c;
+}
+
+/* Selected date marker styles */
+.selected-date-line {
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+.selected-point {
+    pointer-events: none;
+    transition: all 0.2s ease;
+}
+
+.selected-point.current {
+    fill: #007acc;
+}
+
+.selected-point.average {
+    fill: #007acc;
+}
+
+.graph-overlay {
+    fill: transparent;
+    cursor: crosshair;
+}

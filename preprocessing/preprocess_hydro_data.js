@@ -19,10 +19,10 @@
  */
 
 const fs = require('fs');
-const path = require('path');
 
 // Configuration
-const INPUT_FILE = './eu_hydro.geo.json';
+const DATA_DIR = '../data/hydro-data';
+const INPUT_FILE = `${DATA_DIR}/eu_hydro.geo.json`;
 
 // Resolution configurations
 const RESOLUTIONS = {
@@ -239,7 +239,7 @@ function getPointCount(geometry) {
 
 function processForResolution(geoJsonData, originalCount, resolutionConfig) {
     const { suffix, minPoints, pointsPer10k, simplify, description } = resolutionConfig;
-    const outputFile = `./eu_hydro_${suffix}.geo.json`;
+    const outputFile = `${DATA_DIR}/eu_hydro_${suffix}.geo.json`;
     
     console.log(`\n🔧 Processing ${description}...`);
     console.log(`   Min points: ${minPoints}, Points per 10k: ${pointsPer10k}, Simplify: ${simplify}`);

@@ -7,8 +7,8 @@ const path = require('path');
  */
 
 // Configuration
-const INPUT_DIR = './data/aggregated-water-data';
-const OUTPUT_FILE = './data/daily_averages_per_station.json';
+const INPUT_DIR = '../data/aggregated-water-data';
+const OUTPUT_FILE = '../data/daily_averages_per_station.json';
 const MIN_YEAR = 1954;
 
 /**

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    
+    <!-- include d3 -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <!-- TopoJSON library for handling geographic data -->
+    <script src="https://unpkg.com/topojson@3"></script>
+
+    <!-- include jQueryUI -->
+    <script src="https://code.jquery.com/jquery-3.6.1.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="dateSelector.css">
+    <link rel="stylesheet" type="text/css" href="map.css">
+</head>
+<body>
+    <div id="date-selector"></div>
+    
+    <!-- Water Level Graph Container -->
+    <div id="water-level-graph"></div>
+
+    <div class="container">
+        <h1>Map of Bavaria, Germany</h1>
+        <div id="loading" class="loading">Loading map data...</div>
+        <div class="instructions">
+            🔍 Use mouse wheel to zoom • Drag to pan • Click cities to zoom in • Hover over rivers and cities for info
+        </div>
+        <div class="controls">
+            <button class="control-button" onclick="resetView()">Reset View</button>
+            <button class="control-button" onclick="zoomIn()">Zoom In</button>
+            <button class="control-button" onclick="zoomOut()">Zoom Out</button>
+        </div>
+        <div class="map-container">
+            <svg id="map"></svg>
+        </div>
+        <div class="tooltip" id="tooltip"></div>
+        <div class="controls">
+            <div class="lod-selector">
+                <label for="lodSelect">Level of Detail:</label>
+                <select id="lodSelect" class="lod-select" onchange="changeLevelOfDetail()">
+                    <option value="low">Low (Fastest)</option>
+                    <option value="medium">Medium (Balanced)</option>
+                    <option value="high" selected>High (Detailed)</option>
+                    <option value="ultra">Ultra (Maximum)</option>
+                </select>
+                <br>
+                <span id="lodInfo" class="lod-info"></span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- JavaScript -->
+    <script src="dateSelector.js"></script>
+    <script src="map.js"></script>
+</body>
+</html>

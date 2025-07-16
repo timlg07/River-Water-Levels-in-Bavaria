@@ -7,8 +7,8 @@ const path = require('path');
  */
 
 // Configuration
-const INPUT_DIR = './fluesse-wasserstand';
-const OUTPUT_DIR = './data/aggregated-water-data';
+const INPUT_DIR = '../fluesse-wasserstand';
+const OUTPUT_DIR = '../data/aggregated-water-data';
 const FILE_PATTERN = /^(\d+)_beginn_bis_(\d{2}\.\d{2}\.\d{4})_tmw_0\.csv$/;
 const MIN_YEAR = 1954; // Only process data from this year onwards (configurable)
 

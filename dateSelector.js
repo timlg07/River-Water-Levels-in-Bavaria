@@ -344,7 +344,12 @@ class DateSelector {
                         id: stationId,
                         name: metadata.messstellenName,
                         river: metadata.gewaesser || 'Unknown River',
-                        displayName: `${metadata.messstellenName} (${metadata.gewaesser || 'Unknown'})`
+                        displayName: `${metadata.messstellenName} (${metadata.gewaesser || 'Unknown'})`,
+                        coordinates: {
+                            ostwert: metadata.ostwert,
+                            nordwert: metadata.nordwert,
+                            koordinatenSystem: metadata.koordinatenSystem
+                        }
                     };
                     this.availableSensors.push(sensorInfo);
                 }
@@ -354,7 +359,12 @@ class DateSelector {
                     id: stationId,
                     name: stationData.messstellenName,
                     river: stationData.gewaesser || 'Unknown River',
-                    displayName: `${stationData.messstellenName} (${stationData.gewaesser || 'Unknown'})`
+                    displayName: `${stationData.messstellenName} (${stationData.gewaesser || 'Unknown'})`,
+                    coordinates: {
+                        ostwert: stationData.ostwert,
+                        nordwert: stationData.nordwert,
+                        koordinatenSystem: stationData.koordinatenSystem
+                    }
                 };
                 this.availableSensors.push(sensorInfo);
             }
@@ -404,6 +414,11 @@ class DateSelector {
         
         // Update legend based on selected sensor's warning levels
         this.updateLegend();
+        
+        // Refresh map stations when sensors are loaded
+        if (window.refreshWaterLevelStations) {
+            window.refreshWaterLevelStations();
+        }
     }
     
     filterSensors(searchTerm) {
@@ -962,6 +977,12 @@ class DateSelector {
         this.updateLegend();
         // Update graph marker after sensor change
         setTimeout(() => this.updateSelectedDateMarker(), 100);
+        
+        // Update map station highlighting if map functions are available
+        if (window.updateStationSelection) {
+            window.updateStationSelection(sensorId);
+        }
+        
         // Add your custom measuring point change logic here
     }
     
@@ -1591,9 +1612,9 @@ class DateSelector {
 
 // Initialize the date selector when the page loads
 document.addEventListener('DOMContentLoaded', function() {
-    const dateSelector = new DateSelector('date-selector');
+    window.dateSelector = new DateSelector('date-selector');
     // Set initial current year for date input
-    const dateInput = document.getElementById('date-input');
+    window.dateInput = document.getElementById('date-input');
     if (dateInput) {
         dateInput.dataset.currentYear = dateSelector.selectedDate.getFullYear();
     }

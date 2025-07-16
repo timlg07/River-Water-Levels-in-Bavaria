@@ -333,6 +333,8 @@ async function initMap() {
         // Add rivers first so they appear under cities
         await addRiversFromGeoJSON(bavaria);
         await addCitiesFromGeoJSON(bavaria);
+        // Add water level stations
+        await addWaterLevelStations();
     } else {
         showError("Failed to load Bavaria map data. Please check your internet connection or try again later.");
     }
@@ -371,3 +373,259 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // Initialize the map
 initMap();
+
+// Function to convert UTM coordinates to WGS84 (longitude, latitude)
+function utmToWgs84(easting, northing, zone = 32) {
+    // Proper UTM to WGS84 conversion for Zone 32N (Bavaria region)
+    // Based on the standard UTM projection formulas
+    
+    // Basic input validation
+    if (!easting || !northing || isNaN(easting) || isNaN(northing)) {
+        console.warn('Invalid UTM coordinates:', easting, northing);
+        return [null, null];
+    }
+    
+    // WGS84 ellipsoid constants
+    const a = 6378137.0;                    // Semi-major axis
+    const f = 1/298.257223563;              // Flattening
+    const e = Math.sqrt(2*f - f*f);         // First eccentricity
+    const e1sq = e*e / (1 - e*e);           // Second eccentricity squared
+    
+    // UTM constants
+    const k0 = 0.9996;                      // Scale factor
+    const E0 = 500000;                      // False easting
+    const N0 = 0;                           // False northing for northern hemisphere
+    
+    // Calculate central meridian
+    const lonOrigin = (zone - 1) * 6 - 177; // Central meridian in degrees
+    const lonOriginRad = lonOrigin * Math.PI / 180;
+    
+    // Remove false easting and northing
+    const x = easting - E0;
+    const y = northing - N0;
+    
+    // Calculate footprint latitude
+    const M = y / k0;
+    const mu = M / (a * (1 - e*e/4 - 3*e*e*e*e/64 - 5*e*e*e*e*e*e/256));
+    
+    const e1 = (1 - Math.sqrt(1 - e*e)) / (1 + Math.sqrt(1 - e*e));
+    const J1 = (3*e1/2 - 27*e1*e1*e1/32);
+    const J2 = (21*e1*e1/16 - 55*e1*e1*e1*e1/32);
+    const J3 = (151*e1*e1*e1/96);
+    const J4 = (1097*e1*e1*e1*e1/512);
+    
+    const fp = mu + J1*Math.sin(2*mu) + J2*Math.sin(4*mu) + J3*Math.sin(6*mu) + J4*Math.sin(8*mu);
+    
+    // Calculate latitude and longitude
+    const C1 = e1sq * Math.cos(fp) * Math.cos(fp);
+    const T1 = Math.tan(fp) * Math.tan(fp);
+    const R1 = a * (1 - e*e) / Math.pow(1 - e*e * Math.sin(fp) * Math.sin(fp), 1.5);
+    const N1 = a / Math.sqrt(1 - e*e * Math.sin(fp) * Math.sin(fp));
+    const D = x / (N1 * k0);
+    
+    // Calculate latitude
+    const Q1 = N1 * Math.tan(fp) / R1;
+    const Q2 = D * D / 2;
+    const Q3 = (5 + 3*T1 + 10*C1 - 4*C1*C1 - 9*e1sq) * D*D*D*D / 24;
+    const Q4 = (61 + 90*T1 + 298*C1 + 45*T1*T1 - 1.6*e1sq - 37*e1sq*C1) * D*D*D*D*D*D / 720;
+    const lat = fp - Q1 * (Q2 - Q3 + Q4);
+    
+    // Calculate longitude
+    const Q5 = D;
+    const Q6 = (1 + 2*T1 + C1) * D*D*D / 6;
+    const Q7 = (5 - 2*C1 + 28*T1 - 3*C1*C1 + 8*e1sq + 24*T1*T1) * D*D*D*D*D / 120;
+    const lon = lonOriginRad + (Q5 - Q6 + Q7) / Math.cos(fp);
+    
+    // Convert to degrees
+    const latDeg = lat * 180 / Math.PI;
+    const lonDeg = lon * 180 / Math.PI;
+    
+    // Validate results are within reasonable bounds for Bavaria
+    if (latDeg < 47 || latDeg > 51 || lonDeg < 8 || lonDeg > 14) {
+        console.warn('Converted coordinates outside Bavaria bounds:', lonDeg, latDeg, 'from UTM:', easting, northing);
+        // Still return the values, they might be correct
+    }
+    
+    return [lonDeg, latDeg];
+}
+
+// Function to add water level stations to the map
+async function addWaterLevelStations() {
+    try {
+        console.log('Adding water level stations to map...');
+        
+        // Wait for dateSelector to be available and have sensors loaded
+        if (!window.dateSelector || !window.dateSelector.availableSensors || window.dateSelector.availableSensors.length === 0) {
+            console.log('Waiting for sensor data to be loaded...');
+            setTimeout(addWaterLevelStations, 1000);
+            return;
+        }
+        
+        const sensors = window.dateSelector.availableSensors;
+        console.log(`Found ${sensors.length} sensors with coordinate data`);
+        
+        // Filter sensors that have coordinate data
+        const sensorsWithCoords = sensors.filter(sensor => 
+            sensor.coordinates && 
+            sensor.coordinates.ostwert && 
+            sensor.coordinates.nordwert
+        );
+        
+        console.log(`${sensorsWithCoords.length} sensors have coordinate data`);
+        
+        // Convert UTM coordinates to WGS84 and project to map coordinates
+        const stationData = sensorsWithCoords.map(sensor => {
+            const ostwert = parseFloat(sensor.coordinates.ostwert);
+            const nordwert = parseFloat(sensor.coordinates.nordwert);
+            
+            if (isNaN(ostwert) || isNaN(nordwert)) {
+                console.warn(`Invalid coordinates for sensor ${sensor.name}:`, sensor.coordinates);
+                return null;
+            }
+            
+            // Convert UTM to WGS84
+            const [lon, lat] = utmToWgs84(ostwert, nordwert);
+            
+            if (lon === null || lat === null) {
+                console.warn(`Failed to convert UTM coordinates for sensor ${sensor.name}:`, ostwert, nordwert);
+                return null;
+            }
+            
+            // Project to map coordinates
+            const projected = projection([lon, lat]);
+            
+            if (!projected || isNaN(projected[0]) || isNaN(projected[1])) {
+                console.warn(`Failed to project coordinates for sensor ${sensor.name}:`, lon, lat);
+                return null;
+            }
+            
+            // Debug: Log first few projections
+            if (sensorsWithCoords.indexOf(sensor) < 3) {
+                console.log(`Map projection for ${sensor.name}:`, {
+                    wgs84: { lon: lon.toFixed(6), lat: lat.toFixed(6) },
+                    projected: { x: projected[0].toFixed(2), y: projected[1].toFixed(2) }
+                });
+            }
+            
+            return {
+                ...sensor,
+                x: projected[0],
+                y: projected[1],
+                lon: lon,
+                lat: lat
+            };
+        }).filter(station => station !== null);
+        
+        console.log(`Successfully projected ${stationData.length} stations`);
+        
+        // Remove existing stations
+        mapGroup.selectAll(".station").remove();
+        mapGroup.selectAll(".station-label").remove();
+        
+        // Add stations as circles
+        mapGroup.selectAll(".station")
+            .data(stationData)
+            .enter()
+            .append("circle")
+            .attr("class", "station")
+            .attr("cx", d => d.x)
+            .attr("cy", d => d.y)
+            .attr("r", 2)
+            .style("fill", "#2196F3")
+            .style("stroke", "#fff")
+            .style("stroke-width", 0.5)
+            .style("cursor", "pointer")
+            .on("mouseover", function(event, d) {
+                // Highlight the station
+                d3.select(this)
+                    .style("fill", "#FF6B35")
+                    .attr("r", 3)
+                    .style("stroke-width", 0.75);
+                
+                tooltip.transition()
+                    .duration(200)
+                    .style("opacity", .9);
+                    
+                tooltip.html(`
+                        <strong>${d.name}</strong>
+                        <br><em>${d.river}</em>
+                        <br>Station ID: ${d.id}
+                        <br>Coordinates: ${d.lat.toFixed(4)}°N, ${d.lon.toFixed(4)}°E
+                        <br><em>Click to select this station</em>
+                        `)
+                    .style("left", (event.pageX + 10) + "px")
+                    .style("top", (event.pageY - 28) + "px");
+            })
+            .on("mouseout", function(d) {
+                // Reset station appearance
+                d3.select(this)
+                    .style("fill", "#2196F3")
+                    .attr("r", 2)
+                    .style("stroke-width", 0.5);
+                
+                tooltip.transition()
+                    .duration(500)
+                    .style("opacity", 0);
+            })
+            .on("click", function(event, d) {
+                // Select this station in the date selector
+                if (window.dateSelector) {
+                    const sensorSelect = document.getElementById('measuring-points');
+                    if (sensorSelect) {
+                        sensorSelect.value = d.id;
+                        // Trigger change event
+                        const changeEvent = new Event('change');
+                        sensorSelect.dispatchEvent(changeEvent);
+                    }
+                }
+                
+                // Zoom to station
+                const scale = 4;
+                const translate = [width / 2 - scale * d.x, height / 2 - scale * d.y];
+
+                svg.transition()
+                    .duration(750)
+                    .call(zoom.transform, d3.zoomIdentity.translate(translate[0], translate[1]).scale(scale));
+            });
+        
+        console.log("Water level stations added to map successfully");
+        
+        // Update station count display
+        updateStationCount(stationData.length);
+        
+    } catch (error) {
+        console.error("Error adding water level stations:", error);
+    }
+}
+
+// Function to update station count display
+function updateStationCount(count) {
+    const stationCountElement = document.querySelector('.station-count');
+    if (stationCountElement) {
+        stationCountElement.textContent = `${count} water level monitoring stations`;
+    }
+}
+
+// Function to update station highlighting based on selected sensor
+function updateStationSelection(selectedSensorId) {
+    if (!selectedSensorId) return;
+    
+    // Reset all stations to normal appearance
+    mapGroup.selectAll(".station")
+        .style("fill", "#2196F3")
+        .attr("r", 2)
+        .style("stroke-width", 0.5);
+    
+    // Highlight the selected station
+    mapGroup.selectAll(".station")
+        .filter(d => d.id === selectedSensorId)
+        .style("fill", "#FF6B35")
+        .attr("r", 3)
+        .style("stroke-width", 0.75);
+}
+
+// Function to refresh stations when sensor data is updated
+function refreshWaterLevelStations() {
+    console.log('Refreshing water level stations...');
+    addWaterLevelStations();
+}

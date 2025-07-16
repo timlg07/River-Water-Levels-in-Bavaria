@@ -163,3 +163,51 @@ body {
     font-size: 12px;
     margin-bottom: 10px;
 }
+
+/* Water Level Station Styles */
+.station {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.station:hover {
+    filter: drop-shadow(0 0 6px rgba(33, 150, 243, 0.8));
+}
+
+.station-label {
+    font-size: 10px;
+    font-weight: bold;
+    fill: #333;
+    stroke: #fff;
+    stroke-width: 2px;
+    paint-order: stroke;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Responsive station labels - hide on smaller zoom levels */
+.station-label {
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+@media (max-width: 768px) {
+    .station-label {
+        font-size: 8px;
+    }
+}
+
+/* Station legend/info styles */
+.station-info {
+    background: rgba(33, 150, 243, 0.1);
+    border: 1px solid #2196F3;
+    border-radius: 4px;
+    padding: 8px;
+    margin: 10px 0;
+    font-size: 12px;
+}
+
+.station-count {
+    color: #2196F3;
+    font-weight: bold;
+}

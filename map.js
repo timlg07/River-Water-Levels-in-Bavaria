@@ -61,7 +61,7 @@ let currentLOD = 'high';
 let currentRiversData = null;
 
 // Function to add rivers from GeoJSON
-async function addRiversFromGeoJSON(bavariaFeatures, lod = currentLOD) {
+async function addRiversFromGeoJSON(lod = currentLOD) {
     try {
         console.log(`Loading rivers data (${lod} resolution)...`);
         
@@ -249,7 +249,9 @@ async function changeLevelOfDetail() {
         
         try {
             // Reload rivers with new LOD
-            await addRiversFromGeoJSON(null, newLOD);
+            await addRiversFromGeoJSON(newLOD);
+            // render stations again (have to be on top)
+            await addWaterLevelStations();
         } catch (error) {
             console.error('Error changing LOD:', error);
             updateLODInfo('Error');
@@ -271,7 +273,7 @@ function drawMap(features) {
         .attr("class", "state")
         .attr("d", path);
 }
-async function addCitiesFromGeoJSON(bavariaFeatures) {
+async function addCitiesFromGeoJSON() {
     try {
         // pre filtered data from https://raw.githubusercontent.com/drei01/geojson-world-cities/master/cities.geojson
         const response = await fetch('./data/cities_bavaria.geo.json');
@@ -396,7 +398,6 @@ async function addWaterLevelStations() {
         
         // Remove existing stations
         mapGroup.selectAll(".station").remove();
-        mapGroup.selectAll(".station-label").remove();
         
         // Add stations as circles with warning level colors
         // Stations are colored based on their current warning level:
@@ -437,10 +438,6 @@ async function addWaterLevelStations() {
                     })
                     .style("stroke-width", sizes.hoverStrokeWidth);
                 
-                tooltip.transition()
-                    .duration(200)
-                    .style("opacity", .9);
-                
                 // Get warning level for tooltip
                 const warningLevel = getCurrentStationWarningLevel(d.id);
                 let warningText = 'Unknown';
@@ -474,10 +471,6 @@ async function addWaterLevelStations() {
                         return this.dataset.selected === 'true' ? sizes.selected : sizes.base;
                     })
                     .style("stroke-width", sizes.strokeWidth);
-                
-                tooltip.transition()
-                    .duration(500)
-                    .style("opacity", 0);
             })
             .on("click", function(event, d) {
                 // Select this station in the date selector
@@ -490,14 +483,9 @@ async function addWaterLevelStations() {
                         sensorSelect.dispatchEvent(changeEvent);
                     }
                 }
-                
-                // Zoom to station
-                const scale = 4;
-                const translate = [width / 2 - scale * d.x, height / 2 - scale * d.y];
 
-                svg.transition()
-                    .duration(750)
-                    .call(zoom.transform, d3.zoomIdentity.translate(translate[0], translate[1]).scale(scale));
+                // Update station selection
+                updateStationSelection(d.id);
             });
         
         console.log("Water level stations added to map successfully");

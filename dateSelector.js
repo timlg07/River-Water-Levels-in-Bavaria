@@ -22,12 +22,14 @@ class DateSelector {
         this.waterLevels = {};
         this.rawWaterData = {};
         this.dailyAveragesData = {};
+        this.warningLevelsData = {};
         this.init();
     }
     
     init() {
         this.createHTML();
         this.createGraphContainer();
+        this.loadWarningLevels();
         this.loadDailyAverages();
         this.loadWaterDataForYear(this.selectedDate.getFullYear());
         this.createTooltip();
@@ -77,23 +79,11 @@ class DateSelector {
                         </div>
                     </div>
                     
-                    <div class="legend">
+                    <div class="legend" id="calendar-legend">
                         <span>Water Levels:</span>
                         <div class="legend-item">
                             <div class="legend-color level-normal"></div>
                             <span>Normal</span>
-                        </div>
-                        <div class="legend-item">
-                            <div class="legend-color level-warning1"></div>
-                            <span>Reporting Level 1</span>
-                        </div>
-                        <div class="legend-item">
-                            <div class="legend-color level-warning2"></div>
-                            <span>Reporting Level 2</span>
-                        </div>
-                        <div class="legend-item">
-                            <div class="legend-color level-critical"></div>
-                            <span>Reporting Level 3</span>
                         </div>
                         <div class="legend-item">
                             <div class="legend-color level-no-data"></div>
@@ -138,9 +128,114 @@ class DateSelector {
                     </div>
                 </div>
             `;
+        }    }
+    
+    async loadWarningLevels() {
+        console.log('Loading warning levels data...');
+        try {
+            const response = await fetch('./data/warning_levels_per_station.json');
+            if (response.ok) {
+                this.warningLevelsData = await response.json();
+                console.log('Warning levels loaded successfully:', Object.keys(this.warningLevelsData.sensors || {}).length, 'sensors');
+            } else {
+                console.error('Failed to load warning levels data:', response.status);
+                this.warningLevelsData = {};
+            }
+        } catch (error) {
+            console.error('Error loading warning levels:', error);
+            this.warningLevelsData = {};
         }
     }
     
+    getWarningLevel(waterLevelValue, sensorId) {
+        // Return 'no-data' for invalid values
+        if (!waterLevelValue || isNaN(waterLevelValue)) {
+            return 'no-data';
+        }
+        
+        // Get warning levels for this sensor
+        const sensorWarningLevels = this.warningLevelsData?.sensors?.[sensorId]?.warningLevels;
+        
+        if (!sensorWarningLevels) {
+            // If no warning levels available, use default logic or return normal
+            console.log(`No warning levels found for sensor ${sensorId}, defaulting to normal`);
+            return 'normal';
+        }
+        
+        // Check against warning levels in descending order (highest first)
+        const levels = [
+            { key: 'meldestufe4', className: 'warning4' },
+            { key: 'meldestufe3', className: 'warning3' },
+            { key: 'meldestufe2', className: 'warning2' },
+            { key: 'meldestufe1', className: 'warning1' }
+        ];
+        
+        for (const level of levels) {
+            if (sensorWarningLevels[level.key] && waterLevelValue >= sensorWarningLevels[level.key]) {
+                return level.className;
+            }
+        }
+        
+        // If below all warning levels, it's normal
+        return 'normal';
+    }
+    
+    updateLegend() {
+        const legend = document.getElementById('calendar-legend');
+        if (!legend) return;
+        
+        // Clear existing legend items except the title
+        const legendTitle = legend.querySelector('span');
+        legend.innerHTML = '';
+        legend.appendChild(legendTitle);
+        
+        // Always add Normal level
+        const normalItem = document.createElement('div');
+        normalItem.className = 'legend-item';
+        normalItem.innerHTML = `
+            <div class="legend-color level-normal"></div>
+            <span>Normal</span>
+        `;
+        legend.appendChild(normalItem);
+        
+        // Add warning levels based on selected sensor
+        if (this.selectedSensor && this.warningLevelsData?.sensors?.[this.selectedSensor]?.warningLevels) {
+            const warningLevels = this.warningLevelsData.sensors[this.selectedSensor].warningLevels;
+            
+            // Create array of available warning levels, sorted by level number
+            const availableLevels = [];
+            for (let i = 1; i <= 4; i++) {
+                if (warningLevels[`meldestufe${i}`] !== undefined) {
+                    availableLevels.push({
+                        level: i,
+                        className: `warning${i}`,
+                        label: `Meldestufe ${i}`,
+                        threshold: warningLevels[`meldestufe${i}`]
+                    });
+                }
+            }
+            
+            // Add legend items for each available warning level
+            availableLevels.forEach(levelInfo => {
+                const item = document.createElement('div');
+                item.className = 'legend-item';
+                item.innerHTML = `
+                    <div class="legend-color level-${levelInfo.className}"></div>
+                    <span>${levelInfo.label} (≥${levelInfo.threshold}cm)</span>
+                `;
+                legend.appendChild(item);
+            });
+        }
+        
+        // Always add No Data level
+        const noDataItem = document.createElement('div');
+        noDataItem.className = 'legend-item';
+        noDataItem.innerHTML = `
+            <div class="legend-color level-no-data"></div>
+            <span>No Data</span>
+        `;
+        legend.appendChild(noDataItem);
+    }
     
     async loadDailyAverages() {
         console.log('Loading daily averages data...');
@@ -306,6 +401,9 @@ class DateSelector {
         
         // Process data for the selected sensor
         this.processWaterDataForSensor(this.selectedSensor);
+        
+        // Update legend based on selected sensor's warning levels
+        this.updateLegend();
     }
     
     filterSensors(searchTerm) {
@@ -395,8 +493,8 @@ class DateSelector {
                     waterLevelStats.min = Math.min(waterLevelStats.min, waterLevel);
                     waterLevelStats.max = Math.max(waterLevelStats.max, waterLevel);
                     
-                    // For now, set everything to normal to see all data points
-                    let level = 'normal';
+                    // Determine warning level based on sensor-specific thresholds
+                    let level = this.getWarningLevel(waterLevel, sensorId);
                     let value = Math.round(waterLevel);
                     
                     this.waterLevels[dateKey] = { level, value };
@@ -470,21 +568,22 @@ class DateSelector {
                 const rand = Math.random();
                 let level, value;
                 
-                if (rand < 0.05) { // 5% critical
-                    level = 'critical';
+                if (rand < 0.05) { // 5% high level
                     value = Math.round(350 + Math.random() * 100); // 350-450 cm
-                } else if (rand < 0.15) { // 10% warning level 2
-                    level = 'warning2';
+                } else if (rand < 0.15) { // 10% medium-high level
                     value = Math.round(280 + Math.random() * 70); // 280-350 cm
-                } else if (rand < 0.30) { // 15% warning level 1
-                    level = 'warning1';
+                } else if (rand < 0.30) { // 15% medium level
                     value = Math.round(220 + Math.random() * 60); // 220-280 cm
-                } else if (rand < 0.95) { // 65% normal
-                    level = 'normal';
+                } else if (rand < 0.95) { // 65% normal level
                     value = Math.round(100 + Math.random() * 120); // 100-220 cm
                 } else { // 5% no data
                     level = 'no-data';
                     value = null;
+                }
+                
+                // Determine warning level based on value and sensor thresholds
+                if (level !== 'no-data') {
+                    level = this.getWarningLevel(value, this.selectedSensor);
                 }
                 
                 this.waterLevels[dateKey] = { level, value };
@@ -698,9 +797,15 @@ class DateSelector {
         if (level === 'no-data') {
             levelText = 'No Data';
         } else if (level === 'warning1') {
-            levelText = 'Warning Level 1';
+            levelText = 'Meldestufe 1';
         } else if (level === 'warning2') {
-            levelText = 'Warning Level 2';
+            levelText = 'Meldestufe 2';
+        } else if (level === 'warning3') {
+            levelText = 'Meldestufe 3';
+        } else if (level === 'warning4') {
+            levelText = 'Meldestufe 4+';
+        } else if (level === 'normal') {
+            levelText = 'Normal';
         }
         
         this.tooltip.innerHTML = `
@@ -831,6 +936,8 @@ class DateSelector {
         // Process data for the new sensor
         this.processWaterDataForSensor(sensorId);
         this.createCalendar();
+        // Update legend based on new sensor's warning levels
+        this.updateLegend();
         // Add your custom measuring point change logic here
     }
     

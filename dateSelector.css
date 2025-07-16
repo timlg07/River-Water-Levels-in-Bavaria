@@ -220,15 +220,19 @@
 }
 
 .level-warning1 {
-    background-color: #FFC107; /* Yellow - reporting level 1 */
+    background-color: #FFC107; /* Yellow - meldestufe 1 */
 }
 
 .level-warning2 {
-    background-color: #FF9800; /* Orange - reporting level 2 */
+    background-color: #FF9800; /* Orange - meldestufe 2 */
 }
 
-.level-critical {
-    background-color: #F44336; /* Red - reporting level 3 */
+.level-warning3 {
+    background-color: #FF5722; /* Deep Orange - meldestufe 3 */
+}
+
+.level-warning4 {
+    background-color: #F44336; /* Red - meldestufe 4+ */
 }
 
 .level-no-data {

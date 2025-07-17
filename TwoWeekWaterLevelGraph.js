@@ -25,27 +25,21 @@ class TwoWeekWaterLevelGraph {
         
         // Create container if it doesn't exist
         if (!graphContainer) {
-            ;
             graphContainer = document.createElement('div');
             graphContainer.id = this.containerId;
             // Insert directly after the calendar container
             const calendarContainer = document.querySelector('.calendar-container');
             if (calendarContainer && calendarContainer.parentNode) {
                 calendarContainer.parentNode.insertBefore(graphContainer, calendarContainer.nextSibling);
-                ;
             } else {
                 // Fallback: insert after the main date selector container
                 const dateSelector = document.getElementById('date-selector');
                 if (dateSelector && dateSelector.parentNode) {
                     dateSelector.parentNode.insertBefore(graphContainer, dateSelector.nextSibling);
-                    ;
                 } else {
                     document.body.appendChild(graphContainer);
-                    ;
                 }
             }
-        } else {
-            
         }
         
         graphContainer.innerHTML = `
@@ -98,8 +92,6 @@ class TwoWeekWaterLevelGraph {
             const element = document.getElementById(id);
             if (!element) {
                 console.error(`TwoWeekGraph: Element ${id} not found after creation`);
-            } else {
-                
             }
         });
     }
@@ -108,15 +100,7 @@ class TwoWeekWaterLevelGraph {
      * Create the two week water level graph
      */
     createTwoWeekGraph(waterLevels, selectedSensor, availableSensors, selectedDate, warningLevelsData) {
-        console.log('TwoWeekGraph: Creating graph with data:', {
-            selectedSensor,
-            waterLevelsCount: Object.keys(waterLevels || {}).length,
-            selectedDate: selectedDate,
-            hasWarningData: !!warningLevelsData
-        });
-        
         if (!selectedSensor || Object.keys(waterLevels || {}).length === 0) {
-            
             this.showGraphNoData();
             return;
         }
@@ -133,10 +117,7 @@ class TwoWeekWaterLevelGraph {
         // Prepare data for the two week period
         const twoWeekData = this.prepareTwoWeekData(waterLevels, selectedDate, warningLevelsData, selectedSensor);
         
-        
-        
         if (twoWeekData.length === 0) {
-            
             this.showGraphNoData();
             return;
         }

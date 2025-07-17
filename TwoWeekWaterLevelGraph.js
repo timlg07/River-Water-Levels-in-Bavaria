@@ -122,22 +122,75 @@ class TwoWeekWaterLevelGraph {
             return;
         }
         
-        // Update statistics
+        // Update statistics with animation
         this.updateGraphStats(twoWeekData);
         
-        // Create the D3 visualization
-        this.renderTwoWeekGraph(twoWeekData, sensorName, selectedDate, warningLevelsData, selectedSensor);
+        // Check if this is an update (graph already exists) or initial creation
+        const svgElement = document.getElementById('two-week-water-level-graph-svg');
+        const existingGraph = svgElement && svgElement.querySelector('svg');
         
-        // Show graph and hide loading
+        if (existingGraph) {
+            // Animate transition to new data
+            this.animateGraphTransition(twoWeekData, sensorName, selectedDate, warningLevelsData, selectedSensor);
+        } else {
+            // Create the D3 visualization for the first time
+            this.renderTwoWeekGraph(twoWeekData, sensorName, selectedDate, warningLevelsData, selectedSensor);
+            
+            // Show graph and hide loading with fade in animation
+            this.showGraphWithAnimation();
+        }
+    }
+    
+    /**
+     * Show graph without animation
+     */
+    showGraphWithAnimation() {
         const loadingElement = document.getElementById('two-week-graph-loading');
         const svgElement = document.getElementById('two-week-water-level-graph-svg');
         const statsElement = document.getElementById('two-week-graph-stats');
         
+        // Hide loading immediately
         if (loadingElement) loadingElement.style.display = 'none';
-        if (svgElement) svgElement.style.display = 'block';
-        if (statsElement) statsElement.style.display = 'flex';
         
+        // Show elements immediately
+        if (svgElement) {
+            svgElement.style.display = 'block';
+            svgElement.style.opacity = '1';
+        }
+        if (statsElement) {
+            statsElement.style.display = 'flex';
+            statsElement.style.opacity = '1';
+        }
+    }
+    
+    /**
+     * No animation for graph elements - removed
+     */
+    animateGraphElementsIn() {
+        // No animations - elements are already visible
+        return;
+    }
+    
+    /**
+     * Update graph data immediately without transitions
+     */
+    animateGraphTransition(data, sensorName, selectedDate, warningLevelsData, selectedSensor) {
+        const container = document.getElementById('two-week-water-level-graph-svg');
+        if (!container) return;
         
+        const svg = d3.select(container).select('svg');
+        if (svg.empty()) {
+            // Fallback to regular render if no existing SVG
+            this.renderTwoWeekGraph(data, sensorName, selectedDate, warningLevelsData, selectedSensor);
+            return;
+        }
+        
+        // Store current data for reference
+        this.currentData = data;
+        this.lastSelectedDate = selectedDate;
+        
+        // Just re-render the entire graph immediately
+        this.renderTwoWeekGraph(data, sensorName, selectedDate, warningLevelsData, selectedSensor);
     }
     
     /**
@@ -779,15 +832,13 @@ class TwoWeekWaterLevelGraph {
      * Update the graph when date or sensor changes
      */
     updateGraph(waterLevels, selectedSensor, availableSensors, selectedDate, warningLevelsData) {
-        ;
+        // Don't show loading state during updates to prevent flash
         
         // Ensure container is created/updated first
         this.createGraphContainer();
         
-        // Small delay to ensure DOM is ready
-        setTimeout(() => {
-            this.createTwoWeekGraph(waterLevels, selectedSensor, availableSensors, selectedDate, warningLevelsData);
-        }, 50);
+        // Immediately create the graph without delay to ensure smooth transitions
+        this.createTwoWeekGraph(waterLevels, selectedSensor, availableSensors, selectedDate, warningLevelsData);
     }
     
     /**

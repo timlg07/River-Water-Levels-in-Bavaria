@@ -299,7 +299,7 @@ class UIComponents {
     bindDateInputChange(callback) {
         const dateInput = document.getElementById('date-input');
         if (dateInput) {
-            dateInput.addEventListener('change', (e) => {
+            const handleDateSubmit = (e) => {
                 const dateValue = e.target.value;
                 if (dateValue) {
                     // Parse date components to avoid timezone issues
@@ -309,6 +309,16 @@ class UIComponents {
                     if (!isNaN(newDate)) {
                         callback(newDate);
                     }
+                }
+            };
+
+            // Submit on focus loss (blur)
+            dateInput.addEventListener('blur', handleDateSubmit);
+            
+            // Submit on Enter key press
+            dateInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    handleDateSubmit(e);
                 }
             });
         }

@@ -25,27 +25,27 @@ class TwoWeekWaterLevelGraph {
         
         // Create container if it doesn't exist
         if (!graphContainer) {
-            console.log('TwoWeekGraph: Creating new container element');
+            ;
             graphContainer = document.createElement('div');
             graphContainer.id = this.containerId;
             // Insert directly after the calendar container
             const calendarContainer = document.querySelector('.calendar-container');
             if (calendarContainer && calendarContainer.parentNode) {
                 calendarContainer.parentNode.insertBefore(graphContainer, calendarContainer.nextSibling);
-                console.log('TwoWeekGraph: Inserted after calendar container');
+                ;
             } else {
                 // Fallback: insert after the main date selector container
                 const dateSelector = document.getElementById('date-selector');
                 if (dateSelector && dateSelector.parentNode) {
                     dateSelector.parentNode.insertBefore(graphContainer, dateSelector.nextSibling);
-                    console.log('TwoWeekGraph: Inserted after date selector');
+                    ;
                 } else {
                     document.body.appendChild(graphContainer);
-                    console.log('TwoWeekGraph: Appended to body');
+                    ;
                 }
             }
         } else {
-            console.log('TwoWeekGraph: Using existing container element');
+            
         }
         
         graphContainer.innerHTML = `
@@ -79,7 +79,7 @@ class TwoWeekWaterLevelGraph {
             </div>
         `;
         
-        console.log('TwoWeekGraph: Container HTML updated, checking elements...');
+        
         
         // Verify elements exist after creation
         const elementsToCheck = [
@@ -99,7 +99,7 @@ class TwoWeekWaterLevelGraph {
             if (!element) {
                 console.error(`TwoWeekGraph: Element ${id} not found after creation`);
             } else {
-                console.log(`TwoWeekGraph: Element ${id} found successfully`);
+                
             }
         });
     }
@@ -116,7 +116,7 @@ class TwoWeekWaterLevelGraph {
         });
         
         if (!selectedSensor || Object.keys(waterLevels || {}).length === 0) {
-            console.log('TwoWeekGraph: No data available');
+            
             this.showGraphNoData();
             return;
         }
@@ -133,10 +133,10 @@ class TwoWeekWaterLevelGraph {
         // Prepare data for the two week period
         const twoWeekData = this.prepareTwoWeekData(waterLevels, selectedDate, warningLevelsData, selectedSensor);
         
-        console.log('TwoWeekGraph: Prepared data points:', twoWeekData.length);
+        
         
         if (twoWeekData.length === 0) {
-            console.log('TwoWeekGraph: No data in date range');
+            
             this.showGraphNoData();
             return;
         }
@@ -156,7 +156,7 @@ class TwoWeekWaterLevelGraph {
         if (svgElement) svgElement.style.display = 'block';
         if (statsElement) statsElement.style.display = 'flex';
         
-        console.log('TwoWeekGraph: Graph rendered successfully');
+        
     }
     
     /**
@@ -264,7 +264,7 @@ class TwoWeekWaterLevelGraph {
         if (maxElement) maxElement.textContent = max.toFixed(1);
         if (measurementsElement) measurementsElement.textContent = data.length;
         
-        console.log('TwoWeekGraph: Updated stats - Min:', min.toFixed(1), 'Avg:', avg.toFixed(1), 'Max:', max.toFixed(1), 'Count:', data.length);
+        
     }
     
     /**
@@ -279,7 +279,7 @@ class TwoWeekWaterLevelGraph {
         
         container.innerHTML = ''; // Clear previous graph
         
-        console.log('TwoWeekGraph: Starting to render graph with', data.length, 'data points');
+        
         
         // Set up dimensions
         const margin = { top: 20, right: 120, bottom: 80, left: 80 };
@@ -768,7 +768,7 @@ class TwoWeekWaterLevelGraph {
             `;
         }
         
-        console.log('TwoWeekGraph: Showing no data message');
+        
     }
     
     /**
@@ -777,7 +777,7 @@ class TwoWeekWaterLevelGraph {
     initWithDateSelector() {
         if (typeof window.dateSelector !== 'undefined') {
             const state = window.dateSelector.getCurrentState();
-            console.log('TwoWeekGraph: Initializing with state:', state);
+            
             
             if (state.selectedSensor && state.waterLevels && Object.keys(state.waterLevels).length > 0) {
                 this.updateGraph(
@@ -788,7 +788,7 @@ class TwoWeekWaterLevelGraph {
                     window.dateSelector.warningLevelsData
                 );
             } else {
-                console.log('TwoWeekGraph: DateSelector state not ready yet');
+                
                 this.showGraphNoData();
             }
         }
@@ -798,7 +798,7 @@ class TwoWeekWaterLevelGraph {
      * Update the graph when date or sensor changes
      */
     updateGraph(waterLevels, selectedSensor, availableSensors, selectedDate, warningLevelsData) {
-        console.log('TwoWeekGraph: updateGraph called');
+        ;
         
         // Ensure container is created/updated first
         this.createGraphContainer();

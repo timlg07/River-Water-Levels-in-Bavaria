@@ -267,7 +267,7 @@ class DateSelector {
         
         // Update map integration
         window.dispatchEvent(new CustomEvent('sensorChanged', {
-            detail: {selectedSensorId: this.selectedSensor.id}
+            detail: {selectedSensorId: this.selectedSensor}
         }));
         
         // Update two-week graph

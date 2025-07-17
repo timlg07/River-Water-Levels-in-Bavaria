@@ -25,7 +25,7 @@ window.currentStationSizes = {
 };
 
 let stationData = [];
-let stationCoordsById = new Map();
+let currentMeasurementsByStationId = new Map();
 let stationsByWaterBody = new Map();
 
 // Projection for Germany/Bavaria
@@ -352,7 +352,6 @@ function initStationData() {
     
     // populate maps
     stationData.forEach(station => {
-        stationCoordsById.set(station.id, { x: station.x, y: station.y });
         if (!stationsByWaterBody.has(station.waterBody)) {
             stationsByWaterBody.set(station.waterBody, []);
         }
@@ -366,13 +365,14 @@ async function addWaterLevelStations() {
         console.log('Adding water level stations to map...');
         
         // Wait for dateSelector to be available and have sensors loaded
-        if (!window.dateSelector || !window.dateSelector.availableSensors || window.dateSelector.availableSensors.length === 0) {
+        if (!window.dateSelector || !window.dateSelector.availableSensors || window.dateSelector.availableSensors.length === 0 || currentMeasurementsByStationId.size === 0) {
             console.log('Waiting for sensor data to be loaded...');
             setTimeout(addWaterLevelStations, 1000);
             return;
         }
         
         if (stationData.length === 0) {
+            // needed only the first time, as station data does not change
             initStationData();
         }
         
@@ -419,6 +419,9 @@ async function addWaterLevelStations() {
                     .duration(200)
                     .style("opacity", .9);
 
+                let waterLevel = Number(currentMeasurementsByStationId.get(d.id).value); //cm
+                waterLevel = (waterLevel / 100).toFixed(2) + ' m';
+
                 // Get warning level for tooltip
                 let warningText = 'Unknown';
                 switch(this.dataset.warningLevel) {
@@ -434,6 +437,7 @@ async function addWaterLevelStations() {
                         <strong>${d.name}</strong>
                         <br><em>${d.waterBody}</em>
                         <br>Station ID: ${d.id}
+                        <br>Water Level: ${waterLevel}
                         <br>Warning Level: ${warningText}
                         <br>Coordinates: ${d.lat.toFixed(4)}°N, ${d.lon.toFixed(4)}°E
                         <br><em>Click to select this station</em>
@@ -559,7 +563,7 @@ async function initMap() {
         drawMap(bavaria);
         await addCitiesFromGeoJSON();
         await addRiversFromGeoJSON();
-        // await addWaterLevelStations(); // triggered by event once data loaded
+        await addWaterLevelStations();
     } else {
         showError("Failed to load Bavaria map data. Please check your internet connection or try again later.");
     }
@@ -672,44 +676,12 @@ function getWarningLevelColor(warningLevel) {
 
 // Function to get current water level and warning level for a station
 function getCurrentStationWarningLevel(stationId) {
-    if (!window.dateSelector) return 'no-data';
-    
-    // Get current date or selected date
-    const currentDate = window.dateSelector.selectedDate || new Date();
-    const year = currentDate.getFullYear();
-    
-    // Format date key as used in dateSelector (YYYY-MM-DD)
-    const dateKey = currentDate.toISOString().split('T')[0];
-    
-    // Check if this station is currently selected and has water level data
-    if (window.dateSelector.selectedSensor === stationId && window.dateSelector.waterLevels) {
-        const waterLevelData = window.dateSelector.waterLevels[dateKey];
-        if (waterLevelData && waterLevelData.level) {
-            return waterLevelData.level;
-        }
+    const measurement = currentMeasurementsByStationId.get(stationId);
+    if (!measurement || !measurement.value) {
+        return 'no-data'; // No measurement available
     }
-    
-    // If no specific data available, try to get warning level from raw data
-    const rawData = window.dateSelector.rawWaterData[year];
-    if (rawData && rawData.sensors && rawData.sensors[stationId]) {
-        const stationData = rawData.sensors[stationId];
-        if (stationData.measurements && Array.isArray(stationData.measurements)) {
-            // Find measurement for current date
-            const measurement = stationData.measurements.find(m => {
-                if (m.datum) {
-                    const measurementDate = new Date(m.datum).toISOString().split('T')[0];
-                    return measurementDate === dateKey;
-                }
-                return false;
-            });
-            
-            if (measurement && measurement.mittelwert && !isNaN(measurement.mittelwert)) {
-                return window.dateSelector.getWarningLevel(measurement.mittelwert, stationId);
-            }
-        }
-    }
-    
-    return 'no-data';
+    const value = Number(measurement.value);
+    return window.dateSelector.getWarningLevel(value, stationId);
 }
 
 // Function to update station colors based on current warning levels
@@ -738,13 +710,76 @@ window.updateStationColors = updateStationColors;
 
 
 window.addEventListener('waterDataLoaded', function() {
-    addWaterLevelStations();
+    console.log('Water data loaded, updating current measurements and adding stations...');
+    updateCurrentMeasurements();
 });
 
 window.addEventListener('dateSelected', function(e) {
+    updateCurrentMeasurements();
     updateStationColors();
 });
 
 window.addEventListener('sensorChanged', function(e) {
+    console.log(`Sensor changed to: `, e);
     updateStationSelection(e.detail.selectedSensorId);
 });
+
+// Function to populate currentMeasurementsByStationId map with current date measurements
+function updateCurrentMeasurements() {
+    currentMeasurementsByStationId.clear();
+    
+    if (!window.dateSelector) {
+        console.warn('DateSelector not available, cannot update current measurements');
+        return;
+    }
+    
+    const currentDate = new Date(Date.UTC(
+        window.dateSelector.selectedDate.getFullYear(),
+        window.dateSelector.selectedDate.getMonth(), 
+        window.dateSelector.selectedDate.getDate()
+    ));
+    const year = currentDate.getFullYear();
+    
+    // Get raw water data for the current year
+    const rawData = window.dateSelector.rawWaterData[year];
+    if (!rawData || !rawData.sensors) {
+        console.warn(`No raw water data available for year ${year}`);
+        return;
+    }
+    
+    let measurementsFound = 0;
+    let measurementsTotal = 0;
+    
+    // Iterate through all sensors and find measurements for current date
+    Object.keys(rawData.sensors).forEach(stationId => {
+        const stationData = rawData.sensors[stationId];
+        
+        if (!stationData.measurements || !Array.isArray(stationData.measurements)) {
+            return;
+        }
+        
+        measurementsTotal++;
+        
+        // Find measurement for current date
+        const measurement = stationData.measurements.find(m => {
+            const measurementDate = new Date(m.datum);
+            return measurementDate.valueOf() === currentDate.valueOf();
+        });
+        
+        if (measurement) {
+            // Store the measurement data
+            const measurementData = {
+                stationId: stationId,
+                date: measurement.datum,
+                value: measurement.mittelwert,
+                rawMeasurement: measurement,
+                warningLevel: window.dateSelector.getWarningLevel ? 
+                    window.dateSelector.getWarningLevel(measurement.mittelwert, stationId) : 'no-data',
+                timestamp: new Date(measurement.datum)
+            };
+            
+            currentMeasurementsByStationId.set(stationId, measurementData);
+            measurementsFound++;
+        }
+    });
+}

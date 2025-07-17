@@ -437,7 +437,11 @@ async function addWaterLevelStations() {
                         return this.dataset.selected === 'true' ? sizes.selected : sizes.hover;
                     })
                     .style("stroke-width", sizes.hoverStrokeWidth);
-                
+
+                tooltip.transition()
+                    .duration(200)
+                    .style("opacity", .9);
+
                 // Get warning level for tooltip
                 const warningLevel = getCurrentStationWarningLevel(d.id);
                 let warningText = 'Unknown';
@@ -471,6 +475,10 @@ async function addWaterLevelStations() {
                         return this.dataset.selected === 'true' ? sizes.selected : sizes.base;
                     })
                     .style("stroke-width", sizes.strokeWidth);
+                    
+                tooltip.transition()
+                    .duration(500)
+                    .style("opacity", 0);
             })
             .on("click", function(event, d) {
                 // Select this station in the date selector

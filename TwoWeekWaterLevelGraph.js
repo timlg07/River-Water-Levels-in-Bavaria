@@ -1,0 +1,894 @@
+/**
+ * Two Week Water Level Graph Component
+ * Displays water level data for ±2 weeks around the selected date
+ */
+class TwoWeekWaterLevelGraph {
+    constructor(containerId = 'two-week-water-level-graph') {
+        this.containerId = containerId;
+        this.currentGraphElements = {};
+        this.tooltip = null;
+        this.init();
+    }
+    
+    init() {
+        this.createGraphContainer();
+        this.createGraphTooltip();
+        
+        // Try to initialize with data if available - add more delay to ensure DOM is ready
+        setTimeout(() => {
+            this.initWithDateSelector();
+        }, 200);
+    }
+    
+    createGraphContainer() {
+        let graphContainer = document.getElementById(this.containerId);
+        
+        // Create container if it doesn't exist
+        if (!graphContainer) {
+            console.log('TwoWeekGraph: Creating new container element');
+            graphContainer = document.createElement('div');
+            graphContainer.id = this.containerId;
+            // Insert directly after the calendar container
+            const calendarContainer = document.querySelector('.calendar-container');
+            if (calendarContainer && calendarContainer.parentNode) {
+                calendarContainer.parentNode.insertBefore(graphContainer, calendarContainer.nextSibling);
+                console.log('TwoWeekGraph: Inserted after calendar container');
+            } else {
+                // Fallback: insert after the main date selector container
+                const dateSelector = document.getElementById('date-selector');
+                if (dateSelector && dateSelector.parentNode) {
+                    dateSelector.parentNode.insertBefore(graphContainer, dateSelector.nextSibling);
+                    console.log('TwoWeekGraph: Inserted after date selector');
+                } else {
+                    document.body.appendChild(graphContainer);
+                    console.log('TwoWeekGraph: Appended to body');
+                }
+            }
+        } else {
+            console.log('TwoWeekGraph: Using existing container element');
+        }
+        
+        graphContainer.innerHTML = `
+            <div class="two-week-water-level-graph-container">
+                <div class="graph-header">
+                    <h2 class="graph-title" id="two-week-graph-title">Two Week Water Level Detail</h2>
+                    <p class="graph-subtitle" id="two-week-graph-subtitle">±2 weeks around selected date</p>
+                </div>
+                <div class="graph-content" id="two-week-graph-content">
+                    <div class="graph-loading" id="two-week-graph-loading">Loading water level data...</div>
+                    <div class="two-week-water-level-graph" id="two-week-water-level-graph-svg" style="display: none;"></div>
+                    <div class="graph-stats" id="two-week-graph-stats" style="display: none;">
+                        <div class="stat-item">
+                            <span class="stat-value" id="two-week-stat-min">--</span>
+                            <span class="stat-label">Minimum (cm)</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="two-week-stat-avg">--</span>
+                            <span class="stat-label">Average (cm)</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="two-week-stat-max">--</span>
+                            <span class="stat-label">Maximum (cm)</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="two-week-stat-measurements">--</span>
+                            <span class="stat-label">Measurements</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        console.log('TwoWeekGraph: Container HTML updated, checking elements...');
+        
+        // Verify elements exist after creation
+        const elementsToCheck = [
+            'two-week-graph-title',
+            'two-week-graph-subtitle', 
+            'two-week-graph-loading',
+            'two-week-water-level-graph-svg',
+            'two-week-graph-stats',
+            'two-week-stat-min',
+            'two-week-stat-avg',
+            'two-week-stat-max',
+            'two-week-stat-measurements'
+        ];
+        
+        elementsToCheck.forEach(id => {
+            const element = document.getElementById(id);
+            if (!element) {
+                console.error(`TwoWeekGraph: Element ${id} not found after creation`);
+            } else {
+                console.log(`TwoWeekGraph: Element ${id} found successfully`);
+            }
+        });
+    }
+    
+    /**
+     * Create the two week water level graph
+     */
+    createTwoWeekGraph(waterLevels, selectedSensor, availableSensors, selectedDate, warningLevelsData) {
+        console.log('TwoWeekGraph: Creating graph with data:', {
+            selectedSensor,
+            waterLevelsCount: Object.keys(waterLevels || {}).length,
+            selectedDate: selectedDate,
+            hasWarningData: !!warningLevelsData
+        });
+        
+        if (!selectedSensor || Object.keys(waterLevels || {}).length === 0) {
+            console.log('TwoWeekGraph: No data available');
+            this.showGraphNoData();
+            return;
+        }
+        
+        const sensorInfo = availableSensors.find(s => s.id === selectedSensor);
+        const sensorName = sensorInfo ? sensorInfo.displayName : selectedSensor;
+        
+        // Update graph title
+        const graphTitle = document.getElementById('two-week-graph-title');
+        const graphSubtitle = document.getElementById('two-week-graph-subtitle');
+        if (graphTitle) graphTitle.textContent = `Two Week Water Level Detail`;
+        if (graphSubtitle) graphSubtitle.textContent = `${sensorName} - ±2 weeks around ${selectedDate.toLocaleDateString()}`;
+        
+        // Prepare data for the two week period
+        const twoWeekData = this.prepareTwoWeekData(waterLevels, selectedDate, warningLevelsData, selectedSensor);
+        
+        console.log('TwoWeekGraph: Prepared data points:', twoWeekData.length);
+        
+        if (twoWeekData.length === 0) {
+            console.log('TwoWeekGraph: No data in date range');
+            this.showGraphNoData();
+            return;
+        }
+        
+        // Update statistics
+        this.updateGraphStats(twoWeekData);
+        
+        // Create the D3 visualization
+        this.renderTwoWeekGraph(twoWeekData, sensorName, selectedDate, warningLevelsData, selectedSensor);
+        
+        // Show graph and hide loading
+        const loadingElement = document.getElementById('two-week-graph-loading');
+        const svgElement = document.getElementById('two-week-water-level-graph-svg');
+        const statsElement = document.getElementById('two-week-graph-stats');
+        
+        if (loadingElement) loadingElement.style.display = 'none';
+        if (svgElement) svgElement.style.display = 'block';
+        if (statsElement) statsElement.style.display = 'flex';
+        
+        console.log('TwoWeekGraph: Graph rendered successfully');
+    }
+    
+    /**
+     * Prepare data for ±2 weeks around selected date
+     */
+    prepareTwoWeekData(waterLevels, selectedDate, warningLevelsData, selectedSensor) {
+        const data = [];
+        
+        // Calculate date range (±2 weeks = ±14 days)
+        const startDate = new Date(selectedDate);
+        startDate.setDate(startDate.getDate() - 14);
+        
+        const endDate = new Date(selectedDate);
+        endDate.setDate(endDate.getDate() + 14);
+        
+        // Convert waterLevels object to array and filter by date range
+        Object.entries(waterLevels).forEach(([dateStr, levelData]) => {
+            const dataDate = new Date(dateStr);
+            
+            // Check if date is within our range
+            if (dataDate >= startDate && dataDate <= endDate) {
+                let value;
+                
+                // Handle different data formats
+                if (typeof levelData === 'object' && levelData !== null) {
+                    value = levelData.value;
+                } else {
+                    value = levelData;
+                }
+                
+                if (value !== null && value !== undefined && !isNaN(value)) {
+                    const isSelected = this.isSameDate(dataDate, selectedDate);
+                    data.push({
+                        date: dataDate,
+                        value: parseFloat(value),
+                        dateStr: dateStr,
+                        isSelectedDate: isSelected,
+                        color: isSelected ? this.getWarningLevelColor(value, warningLevelsData, selectedSensor) : '#0366d6'
+                    });
+                }
+            }
+        });
+        
+        // Sort by date
+        data.sort((a, b) => a.date - b.date);
+        
+        return data;
+    }
+    
+    /**
+     * Get warning level color for a specific water level value
+     */
+    getWarningLevelColor(value, warningLevelsData, selectedSensor) {
+        if (!warningLevelsData || !selectedSensor || !warningLevelsData.sensors || !warningLevelsData.sensors[selectedSensor]) {
+            return '#0366d6'; // Default blue
+        }
+        
+        const sensorWarningLevels = warningLevelsData.sensors[selectedSensor].warningLevels;
+        if (!sensorWarningLevels) {
+            return '#0366d6'; // Default blue
+        }
+        
+        // Check warning levels from highest to lowest
+        if (sensorWarningLevels.meldestufe4 !== null && value >= sensorWarningLevels.meldestufe4) {
+            return '#F44336'; // Red - Level 4
+        } else if (sensorWarningLevels.meldestufe3 !== null && value >= sensorWarningLevels.meldestufe3) {
+            return '#FF5722'; // Deep Orange - Level 3
+        } else if (sensorWarningLevels.meldestufe2 !== null && value >= sensorWarningLevels.meldestufe2) {
+            return '#FF9800'; // Orange - Level 2
+        } else if (sensorWarningLevels.meldestufe1 !== null && value >= sensorWarningLevels.meldestufe1) {
+            return '#FFC107'; // Yellow - Level 1
+        }
+        
+        return '#0366d6'; // Default blue - below warning levels
+    }
+
+    /**
+     * Check if two dates are the same day
+     */
+    isSameDate(date1, date2) {
+        return date1.getFullYear() === date2.getFullYear() &&
+               date1.getMonth() === date2.getMonth() &&
+               date1.getDate() === date2.getDate();
+    }
+    
+    /**
+     * Update graph statistics
+     */
+    updateGraphStats(data) {
+        if (data.length === 0) return;
+        
+        const values = data.map(d => d.value);
+        const min = Math.min(...values);
+        const max = Math.max(...values);
+        const avg = values.reduce((a, b) => a + b, 0) / values.length;
+        
+        // Use safe element selection
+        const minElement = document.getElementById('two-week-stat-min');
+        const avgElement = document.getElementById('two-week-stat-avg');
+        const maxElement = document.getElementById('two-week-stat-max');
+        const measurementsElement = document.getElementById('two-week-stat-measurements');
+        
+        if (minElement) minElement.textContent = min.toFixed(1);
+        if (avgElement) avgElement.textContent = avg.toFixed(1);
+        if (maxElement) maxElement.textContent = max.toFixed(1);
+        if (measurementsElement) measurementsElement.textContent = data.length;
+        
+        console.log('TwoWeekGraph: Updated stats - Min:', min.toFixed(1), 'Avg:', avg.toFixed(1), 'Max:', max.toFixed(1), 'Count:', data.length);
+    }
+    
+    /**
+     * Render the two week graph using D3
+     */
+    renderTwoWeekGraph(data, sensorName, selectedDate, warningLevelsData, selectedSensor) {
+        const container = document.getElementById('two-week-water-level-graph-svg');
+        if (!container) {
+            console.error('TwoWeekGraph: Container element not found');
+            return;
+        }
+        
+        container.innerHTML = ''; // Clear previous graph
+        
+        console.log('TwoWeekGraph: Starting to render graph with', data.length, 'data points');
+        
+        // Set up dimensions
+        const margin = { top: 20, right: 120, bottom: 80, left: 80 };
+        const containerWidth = Math.min(container.offsetWidth || 800, 900); // Limit max width
+        const width = containerWidth - margin.left - margin.right;
+        const height = 350 - margin.top - margin.bottom; // Slightly smaller height
+        
+        // Create SVG
+        const svg = d3.select(container)
+            .append('svg')
+            .attr('width', containerWidth)
+            .attr('height', 430);
+            
+        const g = svg.append('g')
+            .attr('transform', `translate(${margin.left},${margin.top})`);
+        
+        // Get warning level values to include in domain calculation
+        const warningLevelValues = this.getWarningLevelValues(warningLevelsData, selectedSensor);
+        
+        // Create scales
+        const xScale = d3.scaleTime()
+            .domain(d3.extent(data, d => d.date))
+            .range([0, width]);
+        
+        // Calculate y-domain including warning levels
+        const dataExtent = d3.extent(data, d => d.value);
+        const yMin = Math.min(dataExtent[0] || 0, ...warningLevelValues);
+        const yMax = Math.max(dataExtent[1] || 0, ...warningLevelValues);
+        
+        // Add some padding to the domain
+        const padding = (yMax - yMin) * 0.1;
+        
+        const yScale = d3.scaleLinear()
+            .domain([yMin - padding, yMax + padding])
+            .nice()
+            .range([height, 0]);
+        
+        // Create line generator
+        const line = d3.line()
+            .x(d => xScale(d.date))
+            .y(d => yScale(d.value))
+            .curve(d3.curveMonotoneX);
+        
+        // Add grid lines
+        g.selectAll('.grid-line-x')
+            .data(xScale.ticks(8))
+            .enter()
+            .append('line')
+            .attr('class', 'grid-line')
+            .attr('x1', d => xScale(d))
+            .attr('x2', d => xScale(d))
+            .attr('y1', 0)
+            .attr('y2', height)
+            .style('stroke', '#e1e5e9')
+            .style('stroke-width', '1px');
+            
+        g.selectAll('.grid-line-y')
+            .data(yScale.ticks(6))
+            .enter()
+            .append('line')
+            .attr('class', 'grid-line')
+            .attr('x1', 0)
+            .attr('x2', width)
+            .attr('y1', d => yScale(d))
+            .attr('y2', d => yScale(d))
+            .style('stroke', '#e1e5e9')
+            .style('stroke-width', '1px');
+        
+        // Add warning level lines
+        this.addWarningLevelLines(g, yScale, width, warningLevelsData, selectedSensor);
+        
+        // Add main water level line
+        g.append('path')
+            .datum(data)
+            .attr('class', 'two-week-water-line')
+            .attr('d', line)
+            .style('fill', 'none')
+            .style('stroke', '#0366d6')
+            .style('stroke-width', '3px');
+        
+        // Add data points
+        g.selectAll('.data-point')
+            .data(data)
+            .enter()
+            .append('circle')
+            .attr('class', 'data-point')
+            .attr('cx', d => xScale(d.date))
+            .attr('cy', d => yScale(d.value))
+            .attr('r', d => d.isSelectedDate ? 6 : 3)
+            .style('fill', d => d.color) // Use the warning level color
+            .style('stroke', 'white')
+            .style('stroke-width', d => d.isSelectedDate ? 3 : 1)
+            .style('cursor', 'pointer')
+            .on('mouseover', (event, d) => {
+                this.showGraphTooltip(event, d);
+            })
+            .on('mouseout', () => {
+                this.hideGraphTooltip();
+            });
+        
+        // Add selected date vertical line (use the same color as the selected point)
+        const selectedData = data.find(d => d.isSelectedDate);
+        const selectedDateLineColor = selectedData ? selectedData.color : '#ff6b6b';
+        const selectedDateX = xScale(selectedDate);
+        g.append('line')
+            .attr('class', 'selected-date-line')
+            .attr('x1', selectedDateX)
+            .attr('x2', selectedDateX)
+            .attr('y1', 0)
+            .attr('y2', height)
+            .style('stroke', selectedDateLineColor)
+            .style('stroke-width', '2px')
+            .style('stroke-dasharray', '5,5')
+            .style('opacity', 0.7);
+        
+        // Add axes
+        g.append('g')
+            .attr('class', 'axis')
+            .attr('transform', `translate(0,${height})`)
+            .call(d3.axisBottom(xScale)
+                .tickFormat(d3.timeFormat('%m/%d')))
+            .selectAll('text')
+            .style('font-size', '12px')
+            .attr('transform', 'rotate(-45)')
+            .style('text-anchor', 'end');
+        
+        g.append('g')
+            .attr('class', 'axis')
+            .call(d3.axisLeft(yScale))
+            .selectAll('text')
+            .style('font-size', '12px');
+        
+        // Add axis labels
+        g.append('text')
+            .attr('class', 'axis-label')
+            .attr('transform', 'rotate(-90)')
+            .attr('y', 0 - margin.left)
+            .attr('x', 0 - (height / 2))
+            .attr('dy', '1em')
+            .style('text-anchor', 'middle')
+            .style('font-size', '14px')
+            .style('fill', '#24292f')
+            .text('Water Level (cm)');
+        
+        g.append('text')
+            .attr('class', 'axis-label')
+            .attr('transform', `translate(${width / 2}, ${height + margin.bottom - 10})`)
+            .style('text-anchor', 'middle')
+            .style('font-size', '14px')
+            .style('fill', '#24292f')
+            .text('Date');
+        
+        // Add legend
+        this.addLegend(g, width, height, warningLevelsData, selectedSensor, data);
+    }
+    
+    /**
+     * Get warning level values for domain calculation
+     */
+    getWarningLevelValues(warningLevelsData, selectedSensor) {
+        const values = [];
+        
+        if (!warningLevelsData || !selectedSensor || !warningLevelsData.sensors || !warningLevelsData.sensors[selectedSensor]) {
+            return values;
+        }
+        
+        const sensorWarningLevels = warningLevelsData.sensors[selectedSensor].warningLevels;
+        if (!sensorWarningLevels) {
+            return values;
+        }
+        
+        // Extract all valid warning level values
+        ['meldestufe1', 'meldestufe2', 'meldestufe3', 'meldestufe4'].forEach(key => {
+            const value = sensorWarningLevels[key];
+            if (value !== null && value !== undefined && !isNaN(value)) {
+                values.push(parseFloat(value));
+            }
+        });
+        
+        return values;
+    }
+    
+    /**
+     * Add warning level lines to the graph
+     */
+    addWarningLevelLines(g, yScale, width, warningLevelsData, selectedSensor) {
+        if (!warningLevelsData || !selectedSensor || !warningLevelsData.sensors || !warningLevelsData.sensors[selectedSensor]) {
+            return;
+        }
+        
+        const sensorWarningLevels = warningLevelsData.sensors[selectedSensor].warningLevels;
+        if (!sensorWarningLevels) {
+            return;
+        }
+        
+        // Define warning level configuration with colors
+        const warningLevelConfig = [
+            { 
+                key: 'meldestufe1', 
+                label: 'Warning Level 1',
+                color: '#FFC107', // Yellow
+                dashArray: '8,4'
+            },
+            { 
+                key: 'meldestufe2', 
+                label: 'Warning Level 2',
+                color: '#FF9800', // Orange
+                dashArray: '8,4'
+            },
+            { 
+                key: 'meldestufe3', 
+                label: 'Warning Level 3',
+                color: '#FF5722', // Deep Orange
+                dashArray: '8,4'
+            },
+            { 
+                key: 'meldestufe4', 
+                label: 'Warning Level 4',
+                color: '#F44336', // Red
+                dashArray: '8,4'
+            }
+        ];
+        
+        // Add warning level lines
+        warningLevelConfig.forEach(config => {
+            const levelValue = sensorWarningLevels[config.key];
+            if (levelValue !== null && levelValue !== undefined && !isNaN(levelValue)) {
+                // Add the warning level line
+                g.append('line')
+                    .attr('class', `warning-level-line ${config.key}`)
+                    .attr('x1', 0)
+                    .attr('x2', width)
+                    .attr('y1', yScale(levelValue))
+                    .attr('y2', yScale(levelValue))
+                    .style('stroke', config.color)
+                    .style('stroke-width', '2px')
+                    .style('stroke-dasharray', config.dashArray)
+                    .style('opacity', 0.8);
+                
+                // Add label for the warning level
+                g.append('text')
+                    .attr('class', `warning-level-label ${config.key}`)
+                    .attr('x', width - 5)
+                    .attr('y', yScale(levelValue) - 5)
+                    .attr('text-anchor', 'end')
+                    .style('font-size', '11px')
+                    .style('font-weight', 'bold')
+                    .style('fill', config.color)
+                    .text(`${config.label} (${levelValue} cm)`);
+                
+                // Add background rect for better text readability
+                const textElement = g.select(`.warning-level-label.${config.key}`);
+                const bbox = textElement.node().getBBox();
+                
+                g.insert('rect', `.warning-level-label.${config.key}`)
+                    .attr('class', `warning-level-label-bg ${config.key}`)
+                    .attr('x', bbox.x - 2)
+                    .attr('y', bbox.y - 1)
+                    .attr('width', bbox.width + 4)
+                    .attr('height', bbox.height + 2)
+                    .style('fill', 'white')
+                    .style('fill-opacity', 0.9)
+                    .style('stroke', config.color)
+                    .style('stroke-width', '1px')
+                    .style('stroke-opacity', 0.3);
+            }
+        });
+    }
+    
+    /**
+     * Add legend to the graph
+     */
+    addLegend(g, width, height, warningLevelsData, selectedSensor, data) {
+        const legend = g.append('g')
+            .attr('class', 'two-week-graph-legend')
+            .attr('transform', `translate(${width + 10}, 20)`);
+        
+        let legendYOffset = 0;
+        
+        // Add current data line legend
+        const currentLegend = legend.append('g')
+            .attr('transform', `translate(0, ${legendYOffset})`);
+        
+        currentLegend.append('line')
+            .attr('x1', 0)
+            .attr('x2', 20)
+            .attr('y1', 0)
+            .attr('y2', 0)
+            .style('stroke', '#0366d6')
+            .style('stroke-width', '3px');
+        
+        currentLegend.append('text')
+            .attr('x', 25)
+            .attr('y', 0)
+            .attr('dy', '0.35em')
+            .style('font-size', '12px')
+            .style('fill', '#24292f')
+            .text('Water Level');
+        
+        legendYOffset += 20;
+        
+        // Add selected date legend
+        const selectedData = data.find(d => d.isSelectedDate);
+        const selectedDateColor = selectedData ? selectedData.color : '#ff6b6b';
+        
+        const selectedDateLegend = legend.append('g')
+            .attr('transform', `translate(0, ${legendYOffset})`);
+        
+        selectedDateLegend.append('circle')
+            .attr('cx', 10)
+            .attr('cy', 0)
+            .attr('r', 6)
+            .style('fill', selectedDateColor)
+            .style('stroke', 'white')
+            .style('stroke-width', '3px');
+        
+        selectedDateLegend.append('text')
+            .attr('x', 25)
+            .attr('y', 0)
+            .attr('dy', '0.35em')
+            .style('font-size', '12px')
+            .style('fill', '#24292f')
+            .text('Selected Date');
+        
+        legendYOffset += 25;
+        
+        // Add warning levels to legend
+        this.addWarningLevelsToLegend(legend, legendYOffset, warningLevelsData, selectedSensor);
+    }
+    
+    /**
+     * Add warning levels to the legend
+     */
+    addWarningLevelsToLegend(legend, startOffset, warningLevelsData, selectedSensor) {
+        if (!warningLevelsData || !selectedSensor || !warningLevelsData.sensors || !warningLevelsData.sensors[selectedSensor]) {
+            return startOffset;
+        }
+        
+        const sensorWarningLevels = warningLevelsData.sensors[selectedSensor].warningLevels;
+        if (!sensorWarningLevels) {
+            return startOffset;
+        }
+        
+        // Define warning level configuration
+        const warningLevelConfig = [
+            { 
+                key: 'meldestufe1', 
+                label: 'Level 1',
+                color: '#FFC107'
+            },
+            { 
+                key: 'meldestufe2', 
+                label: 'Level 2',
+                color: '#FF9800'
+            },
+            { 
+                key: 'meldestufe3', 
+                label: 'Level 3',
+                color: '#FF5722'
+            },
+            { 
+                key: 'meldestufe4', 
+                label: 'Level 4',
+                color: '#F44336'
+            }
+        ];
+        
+        let currentOffset = startOffset;
+        
+        warningLevelConfig.forEach(config => {
+            const levelValue = sensorWarningLevels[config.key];
+            if (levelValue !== null && levelValue !== undefined && !isNaN(levelValue)) {
+                const warningLevelLegend = legend.append('g')
+                    .attr('transform', `translate(0, ${currentOffset})`);
+                
+                warningLevelLegend.append('line')
+                    .attr('x1', 0)
+                    .attr('x2', 20)
+                    .attr('y1', 0)
+                    .attr('y2', 0)
+                    .style('stroke', config.color)
+                    .style('stroke-width', '2px')
+                    .style('stroke-dasharray', '8,4');
+                
+                warningLevelLegend.append('text')
+                    .attr('x', 25)
+                    .attr('y', 0)
+                    .attr('dy', '0.35em')
+                    .style('font-size', '12px')
+                    .style('fill', '#24292f')
+                    .text(`${config.label} (${levelValue} cm)`);
+                
+                currentOffset += 18;
+            }
+        });
+        
+        return currentOffset;
+    }
+    
+    /**
+     * Create tooltip for the graph
+     */
+    createGraphTooltip() {
+        let tooltip = document.querySelector('.two-week-graph-tooltip');
+        if (!tooltip) {
+            tooltip = document.createElement('div');
+            tooltip.className = 'two-week-graph-tooltip graph-tooltip';
+            document.body.appendChild(tooltip);
+        }
+        this.tooltip = tooltip;
+        return tooltip;
+    }
+    
+    /**
+     * Show tooltip with data information
+     */
+    showGraphTooltip(event, data) {
+        const formattedDate = data.date.toLocaleDateString('en-US', {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+        
+        const selectedIndicator = data.isSelectedDate ? '<br><span style="color: #ff6b6b; font-weight: bold;">Selected Date</span>' : '';
+        
+        this.tooltip.innerHTML = `
+            <strong>${formattedDate}</strong>${selectedIndicator}<br>
+            Water Level: ${data.value.toFixed(1)} cm
+        `;
+        
+        this.tooltip.classList.add('visible');
+        this.updateTooltipPosition(event);
+    }
+    
+    /**
+     * Hide tooltip
+     */
+    hideGraphTooltip() {
+        if (this.tooltip) {
+            this.tooltip.classList.remove('visible');
+        }
+    }
+    
+    /**
+     * Update tooltip position
+     */
+    updateTooltipPosition(event) {
+        if (!this.tooltip) return;
+        
+        const rect = this.tooltip.getBoundingClientRect();
+        
+        let left = event.pageX - rect.width / 2;
+        let top = event.pageY - rect.height - 10;
+        
+        // Keep tooltip within viewport
+        if (left < 5) left = 5;
+        if (left + rect.width > window.innerWidth - 5) {
+            left = window.innerWidth - rect.width - 5;
+        }
+        if (top < 5) top = event.pageY + 10;
+        
+        this.tooltip.style.left = left + 'px';
+        this.tooltip.style.top = top + 'px';
+    }
+    
+    /**
+     * Show no data message
+     */
+    showGraphNoData() {
+        const loadingElement = document.getElementById('two-week-graph-loading');
+        const svgElement = document.getElementById('two-week-water-level-graph-svg');
+        const statsElement = document.getElementById('two-week-graph-stats');
+        const contentElement = document.getElementById('two-week-graph-content');
+        
+        if (loadingElement) loadingElement.style.display = 'none';
+        if (svgElement) svgElement.style.display = 'none';
+        if (statsElement) statsElement.style.display = 'none';
+        
+        if (contentElement) {
+            contentElement.innerHTML = `
+                <div class="graph-loading">
+                    <p>No water level data available for the selected period.</p>
+                    <p>Please select a different date or measuring station.</p>
+                </div>
+            `;
+        }
+        
+        console.log('TwoWeekGraph: Showing no data message');
+    }
+    
+    /**
+     * Initialize with data from dateSelector (fallback method)
+     */
+    initWithDateSelector() {
+        if (typeof window.dateSelector !== 'undefined') {
+            const state = window.dateSelector.getCurrentState();
+            console.log('TwoWeekGraph: Initializing with state:', state);
+            
+            if (state.selectedSensor && state.waterLevels && Object.keys(state.waterLevels).length > 0) {
+                this.updateGraph(
+                    state.waterLevels,
+                    state.selectedSensor,
+                    state.availableSensors,
+                    state.selectedDate,
+                    window.dateSelector.warningLevelsData
+                );
+            } else {
+                console.log('TwoWeekGraph: DateSelector state not ready yet');
+                this.showGraphNoData();
+            }
+        }
+    }
+
+    /**
+     * Update the graph when date or sensor changes
+     */
+    updateGraph(waterLevels, selectedSensor, availableSensors, selectedDate, warningLevelsData) {
+        console.log('TwoWeekGraph: updateGraph called');
+        
+        // Ensure container is created/updated first
+        this.createGraphContainer();
+        
+        // Small delay to ensure DOM is ready
+        setTimeout(() => {
+            this.createTwoWeekGraph(waterLevels, selectedSensor, availableSensors, selectedDate, warningLevelsData);
+        }, 50);
+    }
+    
+    /**
+     * Destroy and cleanup
+     */
+    destroy() {
+        if (this.tooltip && this.tooltip.parentNode) {
+            this.tooltip.parentNode.removeChild(this.tooltip);
+        }
+        
+        const container = document.getElementById(this.containerId);
+        if (container && container.parentNode) {
+            container.parentNode.removeChild(container);
+        }
+    }
+}
+
+// Auto-initialize if included in a page with the date selector
+document.addEventListener('DOMContentLoaded', function() {
+    // Wait a bit to ensure other components are initialized
+    setTimeout(() => {
+        if (typeof window.dateSelector !== 'undefined') {
+            window.twoWeekWaterLevelGraph = new TwoWeekWaterLevelGraph();
+            
+            // Initial load if dateSelector already has data
+            const initialState = window.dateSelector.getCurrentState();
+            if (initialState.selectedSensor && initialState.waterLevels && Object.keys(initialState.waterLevels).length > 0) {
+                window.twoWeekWaterLevelGraph.updateGraph(
+                    initialState.waterLevels,
+                    initialState.selectedSensor,
+                    initialState.availableSensors,
+                    initialState.selectedDate,
+                    window.dateSelector.warningLevelsData
+                );
+            }
+            
+            // Listen for date/sensor changes to update the graph
+            window.addEventListener('dateSelected', (event) => {
+                if (window.twoWeekWaterLevelGraph && window.dateSelector) {
+                    const state = window.dateSelector.getCurrentState();
+                    if (state.selectedSensor && state.waterLevels) {
+                        window.twoWeekWaterLevelGraph.updateGraph(
+                            state.waterLevels,
+                            state.selectedSensor,
+                            state.availableSensors,
+                            state.selectedDate,
+                            window.dateSelector.warningLevelsData
+                        );
+                    }
+                }
+            });
+            
+            window.addEventListener('sensorChanged', (event) => {
+                if (window.twoWeekWaterLevelGraph && window.dateSelector) {
+                    const state = window.dateSelector.getCurrentState();
+                    if (state.selectedSensor && state.waterLevels) {
+                        window.twoWeekWaterLevelGraph.updateGraph(
+                            state.waterLevels,
+                            state.selectedSensor,
+                            state.availableSensors,
+                            state.selectedDate,
+                            window.dateSelector.warningLevelsData
+                        );
+                    }
+                }
+            });
+            
+            // Listen for water data loaded event
+            window.addEventListener('waterDataLoaded', (event) => {
+                if (window.twoWeekWaterLevelGraph && window.dateSelector) {
+                    const state = window.dateSelector.getCurrentState();
+                    if (state.selectedSensor && state.waterLevels) {
+                        window.twoWeekWaterLevelGraph.updateGraph(
+                            state.waterLevels,
+                            state.selectedSensor,
+                            state.availableSensors,
+                            state.selectedDate,
+                            window.dateSelector.warningLevelsData
+                        );
+                    }
+                }
+            });
+        }
+    }, 1000); // Increased timeout to ensure dateSelector is fully loaded
+});

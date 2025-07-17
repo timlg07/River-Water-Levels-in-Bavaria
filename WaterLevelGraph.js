@@ -48,7 +48,7 @@ class WaterLevelGraph {
     }
     
     createWaterLevelGraph(waterLevels, selectedSensor, availableSensors, selectedDate, 
-                           dailyAveragesData, onDateSelected, updateSelectedDateHighlight) {
+                           dailyAveragesData, onDateSelected, updateSelectedDateHighlight, warningLevelsData) {
         if (!selectedSensor || Object.keys(waterLevels).length === 0) {
             this.showGraphNoData();
             return;
@@ -80,14 +80,9 @@ class WaterLevelGraph {
         
         // Create the D3 visualization
         this.renderGraph(currentYearData, yearlyAverageData, sensorName, year, 
-                        selectedDate, onDateSelected, updateSelectedDateHighlight);
+                        selectedDate, onDateSelected, updateSelectedDateHighlight, warningLevelsData, selectedSensor);
         
-        console.log('=== GRAPH RENDERING DEBUG ===');
-        console.log('Current year data points:', currentYearData.length);
-        console.log('Yearly average data points:', yearlyAverageData.length);
-        console.log('Sample current year data:', currentYearData.slice(0, 3));
-        console.log('Sample average data:', yearlyAverageData.slice(0, 3));
-        
+
         // Show graph and hide loading
         document.getElementById('graph-loading').style.display = 'none';
         document.getElementById('water-level-graph-svg').style.display = 'block';
@@ -127,20 +122,11 @@ class WaterLevelGraph {
     prepareYearlyAverageData(selectedSensor, dailyAveragesData, year) {
         const data = [];
         
-        console.log('=== DEBUG: Yearly averages processing ===');
-        console.log('Selected sensor:', selectedSensor);
-        console.log('Has dailyAveragesData:', !!dailyAveragesData);
-        console.log('Has stations:', !!dailyAveragesData.stations);
-        
         if (!selectedSensor || !dailyAveragesData.stations || !dailyAveragesData.stations[selectedSensor]) {
-            console.log('No daily averages data available for sensor:', selectedSensor);
-            console.log('Available stations:', dailyAveragesData.stations ? Object.keys(dailyAveragesData.stations).slice(0, 5) : 'none');
-            console.log('Exact sensor match check:', dailyAveragesData.stations ? selectedSensor in dailyAveragesData.stations : 'no stations data');
             return data;
         }
         
         const sensorAverages = dailyAveragesData.stations[selectedSensor].dailyAverages;
-        console.log(`Loading daily averages for sensor ${selectedSensor}:`, Object.keys(sensorAverages).length, 'days');
         
         // Convert daily averages to full year dates
         Object.entries(sensorAverages).forEach(([monthDay, avgData]) => {
@@ -159,11 +145,10 @@ class WaterLevelGraph {
         // Sort by date
         data.sort((a, b) => a.date - b.date);
         
-        console.log(`Prepared ${data.length} daily average data points for visualization`);
         
+        // TODO remove and block the current year
         // If no average data was found, generate some sample average data for demonstration
         if (data.length === 0) {
-            console.log('No real average data found, generating sample average data');
             for (let month = 0; month < 12; month++) {
                 const daysInMonth = new Date(year, month + 1, 0).getDate();
                 for (let day = 1; day <= daysInMonth; day += 7) { // Sample every 7 days
@@ -181,7 +166,6 @@ class WaterLevelGraph {
                 }
             }
             data.sort((a, b) => a.date - b.date);
-            console.log(`Generated ${data.length} sample average data points`);
         }
         
         return data;
@@ -202,7 +186,7 @@ class WaterLevelGraph {
     }
     
     renderGraph(currentYearData, yearlyAverageData, sensorName, year, selectedDate, 
-                onDateSelected, updateSelectedDateHighlight) {
+                onDateSelected, updateSelectedDateHighlight, warningLevelsData, selectedSensor) {
         const container = document.getElementById('water-level-graph-svg');
         container.innerHTML = ''; // Clear previous graph
         
@@ -224,13 +208,24 @@ class WaterLevelGraph {
         // Combine data for scales
         const allData = [...currentYearData, ...yearlyAverageData];
         
+        // Get warning level values to include in domain calculation
+        const warningLevelValues = this.getWarningLevelValues(warningLevelsData, selectedSensor);
+        
         // Create scales
         const xScale = d3.scaleTime()
             .domain(d3.extent(allData, d => d.date))
             .range([0, width]);
-            
+        
+        // Calculate y-domain including warning levels
+        const dataExtent = d3.extent(allData, d => d.value);
+        const yMin = Math.min(dataExtent[0] || 0, ...warningLevelValues);
+        const yMax = Math.max(dataExtent[1] || 0, ...warningLevelValues);
+        
+        // Add some padding to the domain
+        const padding = (yMax - yMin) * 0.1;
+        
         const yScale = d3.scaleLinear()
-            .domain(d3.extent(allData, d => d.value))
+            .domain([yMin - padding, yMax + padding])
             .nice()
             .range([height, 0]);
         
@@ -265,9 +260,11 @@ class WaterLevelGraph {
             .style('stroke', '#e1e5e9')
             .style('stroke-width', '1px');
         
+        // Add warning level lines
+        this.addWarningLevelLines(g, yScale, width, warningLevelsData, selectedSensor);
+        
         // Add yearly average line (if data exists)
         if (yearlyAverageData.length > 0) {
-            console.log('Rendering yearly average line with', yearlyAverageData.length, 'data points');
             g.append('path')
                 .datum(yearlyAverageData)
                 .attr('class', 'yearly-average-line')
@@ -276,8 +273,6 @@ class WaterLevelGraph {
                 .style('stroke', '#86909c')
                 .style('stroke-width', '2px')
                 .style('stroke-dasharray', '5,5');
-        } else {
-            console.log('No yearly average data to render');
         }
         
         // Add current year line (if data exists)
@@ -477,9 +472,11 @@ class WaterLevelGraph {
             .attr('class', 'legend')
             .attr('transform', `translate(${width + 10}, 20)`);
         
+        let legendYOffset = 0;
+        
         if (currentYearData.length > 0) {
             const currentYearLegend = legend.append('g')
-                .attr('transform', 'translate(0, 0)');
+                .attr('transform', `translate(0, ${legendYOffset})`);
             
             currentYearLegend.append('line')
                 .attr('x1', 0)
@@ -496,11 +493,13 @@ class WaterLevelGraph {
                 .style('font-size', '12px')
                 .style('fill', '#24292f')
                 .text(`${year} Data`);
+            
+            legendYOffset += 20;
         }
         
         if (yearlyAverageData.length > 0) {
             const averageLegend = legend.append('g')
-                .attr('transform', 'translate(0, 20)');
+                .attr('transform', `translate(0, ${legendYOffset})`);
             
             averageLegend.append('line')
                 .attr('x1', 0)
@@ -518,7 +517,12 @@ class WaterLevelGraph {
                 .style('font-size', '12px')
                 .style('fill', '#24292f')
                 .text('Long-term Average');
+            
+            legendYOffset += 20;
         }
+        
+        // Add warning levels to legend
+        this.addWarningLevelsToLegend(legend, legendYOffset, warningLevelsData, selectedSensor);
     }
     
     createGraphTooltip() {
@@ -694,5 +698,206 @@ class WaterLevelGraph {
     
     formatDate(date) {
         return date.toISOString().split('T')[0];
+    }
+    
+    /**
+     * Get warning level values for domain calculation
+     */
+    getWarningLevelValues(warningLevelsData, selectedSensor) {
+        const values = [];
+        
+        if (!warningLevelsData || !selectedSensor || !warningLevelsData.sensors || !warningLevelsData.sensors[selectedSensor]) {
+            return values;
+        }
+        
+        const sensorWarningLevels = warningLevelsData.sensors[selectedSensor].warningLevels;
+        if (!sensorWarningLevels) {
+            return values;
+        }
+        
+        // Extract all valid warning level values
+        ['meldestufe1', 'meldestufe2', 'meldestufe3', 'meldestufe4'].forEach(key => {
+            const value = sensorWarningLevels[key];
+            if (value !== null && value !== undefined && !isNaN(value)) {
+                values.push(parseFloat(value));
+            }
+        });
+        
+        return values;
+    }
+    
+    /**
+     * Add warning level lines to the graph
+     */
+    addWarningLevelLines(g, yScale, width, warningLevelsData, selectedSensor) {
+        if (!warningLevelsData || !selectedSensor || !warningLevelsData.sensors || !warningLevelsData.sensors[selectedSensor]) {
+            return;
+        }
+        
+        const sensorWarningLevels = warningLevelsData.sensors[selectedSensor].warningLevels;
+        if (!sensorWarningLevels) {
+            return;
+        }
+        
+        // Define warning level configuration with colors matching CSS
+        const warningLevelConfig = [
+            { 
+                key: 'meldestufe1', 
+                label: 'Warning Level 1',
+                color: '#FFC107', // Yellow
+                dashArray: '8,4'
+            },
+            { 
+                key: 'meldestufe2', 
+                label: 'Warning Level 2',
+                color: '#FF9800', // Orange
+                dashArray: '8,4'
+            },
+            { 
+                key: 'meldestufe3', 
+                label: 'Warning Level 3',
+                color: '#FF5722', // Deep Orange
+                dashArray: '8,4'
+            },
+            { 
+                key: 'meldestufe4', 
+                label: 'Warning Level 4',
+                color: '#F44336', // Red
+                dashArray: '8,4'
+            }
+        ];
+        
+        // Add warning level lines
+        warningLevelConfig.forEach(config => {
+            const levelValue = sensorWarningLevels[config.key];
+            if (levelValue !== null && levelValue !== undefined && !isNaN(levelValue)) {
+                // Add the warning level line
+                g.append('line')
+                    .attr('class', `warning-level-line ${config.key}`)
+                    .attr('x1', 0)
+                    .attr('x2', width)
+                    .attr('y1', yScale(levelValue))
+                    .attr('y2', yScale(levelValue))
+                    .style('stroke', config.color)
+                    .style('stroke-width', '2px')
+                    .style('stroke-dasharray', config.dashArray)
+                    .style('opacity', 0.8);
+                
+                // Add label for the warning level
+                g.append('text')
+                    .attr('class', `warning-level-label ${config.key}`)
+                    .attr('x', width - 5)
+                    .attr('y', yScale(levelValue) - 5)
+                    .attr('text-anchor', 'end')
+                    .style('font-size', '11px')
+                    .style('font-weight', 'bold')
+                    .style('fill', config.color)
+                    .style('background', 'white')
+                    .text(`${config.label} (${levelValue} cm)`);
+                
+                // Add background rect for better text readability
+                const textElement = g.select(`.warning-level-label.${config.key}`);
+                const bbox = textElement.node().getBBox();
+                
+                g.insert('rect', `.warning-level-label.${config.key}`)
+                    .attr('class', `warning-level-label-bg ${config.key}`)
+                    .attr('x', bbox.x - 2)
+                    .attr('y', bbox.y - 1)
+                    .attr('width', bbox.width + 4)
+                    .attr('height', bbox.height + 2)
+                    .style('fill', 'white')
+                    .style('fill-opacity', 0.9)
+                    .style('stroke', config.color)
+                    .style('stroke-width', '1px')
+                    .style('stroke-opacity', 0.3);
+            }
+        });
+    }
+    
+    /**
+     * Add warning levels to the legend
+     */
+    addWarningLevelsToLegend(legend, startOffset, warningLevelsData, selectedSensor) {
+        if (!warningLevelsData || !selectedSensor || !warningLevelsData.sensors || !warningLevelsData.sensors[selectedSensor]) {
+            return startOffset;
+        }
+        
+        const sensorWarningLevels = warningLevelsData.sensors[selectedSensor].warningLevels;
+        if (!sensorWarningLevels) {
+            return startOffset;
+        }
+        
+        // Define warning level configuration
+        const warningLevelConfig = [
+            { 
+                key: 'meldestufe1', 
+                label: 'Level 1',
+                color: '#FFC107'
+            },
+            { 
+                key: 'meldestufe2', 
+                label: 'Level 2',
+                color: '#FF9800'
+            },
+            { 
+                key: 'meldestufe3', 
+                label: 'Level 3',
+                color: '#FF5722'
+            },
+            { 
+                key: 'meldestufe4', 
+                label: 'Level 4',
+                color: '#F44336'
+            }
+        ];
+        
+        let currentOffset = startOffset + 10; // Add some spacing
+        
+        // Add title for warning levels section
+        if (Object.keys(sensorWarningLevels).some(key => sensorWarningLevels[key] !== null && sensorWarningLevels[key] !== undefined)) {
+            const titleLegend = legend.append('g')
+                .attr('transform', `translate(0, ${currentOffset})`);
+            
+            titleLegend.append('text')
+                .attr('x', 0)
+                .attr('y', 0)
+                .attr('dy', '0.35em')
+                .style('font-size', '11px')
+                .style('font-weight', 'bold')
+                .style('fill', '#24292f')
+                .text('Warning Levels:');
+            
+            currentOffset += 15;
+        }
+        
+        // Add warning level legend items
+        warningLevelConfig.forEach(config => {
+            const levelValue = sensorWarningLevels[config.key];
+            if (levelValue !== null && levelValue !== undefined && !isNaN(levelValue)) {
+                const warningLegend = legend.append('g')
+                    .attr('transform', `translate(0, ${currentOffset})`);
+                
+                warningLegend.append('line')
+                    .attr('x1', 0)
+                    .attr('x2', 15)
+                    .attr('y1', 0)
+                    .attr('y2', 0)
+                    .style('stroke', config.color)
+                    .style('stroke-width', '2px')
+                    .style('stroke-dasharray', '4,2');
+                
+                warningLegend.append('text')
+                    .attr('x', 20)
+                    .attr('y', 0)
+                    .attr('dy', '0.35em')
+                    .style('font-size', '10px')
+                    .style('fill', '#24292f')
+                    .text(`${config.label} (${levelValue}cm)`);
+                
+                currentOffset += 15;
+            }
+        });
+        
+        return currentOffset;
     }
 }

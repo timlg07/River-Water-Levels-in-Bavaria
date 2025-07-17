@@ -51,7 +51,6 @@ class DateSelector {
             // Load all data
             await this.loadAllData();
             
-            console.log('DateSelector initialized successfully');
         } catch (error) {
             console.error('Error initializing DateSelector:', error);
         }
@@ -210,7 +209,8 @@ class DateSelector {
                 this.selectedDate,
                 this.dataService.getDailyAveragesData(),
                 (dateString) => this.onDateSelected(dateString),
-                () => this.calendar.updateSelectedDateHighlight()
+                () => this.calendar.updateSelectedDateHighlight(),
+                this.dataService.getWarningLevelsData()
             );
         }
     }
@@ -218,15 +218,10 @@ class DateSelector {
      * Handle date selection events
      */
     onDateSelected(dateString) {
-        console.log('Date selected:', dateString);
         
         // Parse date components to avoid timezone issues
         const [year, month, day] = dateString.split('-').map(num => parseInt(num, 10));
         this.selectedDate = new Date(year, month - 1, day); // month is 0-based
-        
-        console.log('DateSelector - Parsed components:', { year, month, day });
-        console.log('DateSelector - Created date:', this.selectedDate);
-        console.log('DateSelector - Date input will show:', this.dataService.formatDate(this.selectedDate));
         
         // Update UI components
         this.uiComponents.setDateInputValue(this.selectedDate);
@@ -248,8 +243,6 @@ class DateSelector {
      * Handle measuring point (sensor) selection changes
      */
     onMeasuringPointChanged(sensorId) {
-        console.log('Measuring point changed:', sensorId);
-        
         this.selectedSensor = sensorId;
         this.uiComponents.setSelectedSensor(sensorId);
         
@@ -369,7 +362,6 @@ document.addEventListener('DOMContentLoaded', function() {
             dateInput.dataset.currentYear = window.dateSelector.selectedDate.getFullYear();
         }
         
-        console.log('DateSelector initialized and attached to window.dateSelector');
     } catch (error) {
         console.error('Failed to initialize DateSelector:', error);
     }

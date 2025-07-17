@@ -24,6 +24,10 @@ window.currentStationSizes = {
     hoverStrokeWidth: 1
 };
 
+let stationData = [];
+let stationCoordsById = new Map();
+let stationsByWaterBody = new Map();
+
 // Projection for Germany/Bavaria
 const projection = d3.geoMercator()
     .center([11.5, 49]) // Approximate center of Bavaria
@@ -327,6 +331,35 @@ async function addCitiesFromGeoJSON() {
     }
 }
 
+function initStationData() {
+    stationData = (window.dateSelector?.availableSensors || [])
+        .filter(sensor => 
+            sensor.coordinates && 
+            sensor.coordinates.ostwert && 
+            sensor.coordinates.nordwert
+        )
+        .map(sensor => {
+            const ostwert = parseFloat(sensor.coordinates.ostwert);
+            const nordwert = parseFloat(sensor.coordinates.nordwert);
+            if (isNaN(ostwert) || isNaN(nordwert)) return null;
+            const [lon, lat] = utmToWgs84(ostwert, nordwert);
+            if (lon === null || lat === null) return null;
+            const projected = projection([lon, lat]);
+            if (!projected || isNaN(projected[0]) || isNaN(projected[1])) return null;
+            return { ...sensor, x: projected[0], y: projected[1], lat, lon };
+        })
+        .filter(station => station !== null);
+    
+    // populate maps
+    stationData.forEach(station => {
+        stationCoordsById.set(station.id, { x: station.x, y: station.y });
+        if (!stationsByWaterBody.has(station.waterBody)) {
+            stationsByWaterBody.set(station.waterBody, []);
+        }
+        stationsByWaterBody.get(station.waterBody).push(station);
+    });
+}
+
 // Function to add water level stations to the map
 async function addWaterLevelStations() {
     try {
@@ -339,62 +372,9 @@ async function addWaterLevelStations() {
             return;
         }
         
-        const sensors = window.dateSelector.availableSensors;
-        console.log(`Found ${sensors.length} sensors with coordinate data`);
-        
-        // Filter sensors that have coordinate data
-        const sensorsWithCoords = sensors.filter(sensor => 
-            sensor.coordinates && 
-            sensor.coordinates.ostwert && 
-            sensor.coordinates.nordwert
-        );
-        
-        console.log(`${sensorsWithCoords.length} sensors have coordinate data`);
-        
-        // Convert UTM coordinates to WGS84 and project to map coordinates
-        const stationData = sensorsWithCoords.map(sensor => {
-            const ostwert = parseFloat(sensor.coordinates.ostwert);
-            const nordwert = parseFloat(sensor.coordinates.nordwert);
-            
-            if (isNaN(ostwert) || isNaN(nordwert)) {
-                console.warn(`Invalid coordinates for sensor ${sensor.name}:`, sensor.coordinates);
-                return null;
-            }
-            
-            // Convert UTM to WGS84
-            const [lon, lat] = utmToWgs84(ostwert, nordwert);
-            
-            if (lon === null || lat === null) {
-                console.warn(`Failed to convert UTM coordinates for sensor ${sensor.name}:`, ostwert, nordwert);
-                return null;
-            }
-            
-            // Project to map coordinates
-            const projected = projection([lon, lat]);
-            
-            if (!projected || isNaN(projected[0]) || isNaN(projected[1])) {
-                console.warn(`Failed to project coordinates for sensor ${sensor.name}:`, lon, lat);
-                return null;
-            }
-            
-            // Debug: Log first few projections
-            if (sensorsWithCoords.indexOf(sensor) < 3) {
-                console.log(`Map projection for ${sensor.name}:`, {
-                    wgs84: { lon: lon.toFixed(6), lat: lat.toFixed(6) },
-                    projected: { x: projected[0].toFixed(2), y: projected[1].toFixed(2) }
-                });
-            }
-            
-            return {
-                ...sensor,
-                x: projected[0],
-                y: projected[1],
-                lon: lon,
-                lat: lat
-            };
-        }).filter(station => station !== null);
-        
-        console.log(`Successfully projected ${stationData.length} stations`);
+        if (stationData.length === 0) {
+            initStationData();
+        }
         
         // Remove existing stations
         mapGroup.selectAll(".station").remove();
@@ -419,14 +399,11 @@ async function addWaterLevelStations() {
             .attr("cx", d => d.x)
             .attr("cy", d => d.y)
             .attr("r", window.currentStationSizes.base)
-            .style("fill", d => {
-                const warningLevel = getCurrentStationWarningLevel(d.id);
-                return getWarningLevelColor(warningLevel);
-            })
+            .attr("data-warning-level", d => getCurrentStationWarningLevel(d.id))
+            .style("fill", d => getWarningLevelColor(getCurrentStationWarningLevel(d.id)))
             .style("stroke", "#fff")
             .style("stroke-width", window.currentStationSizes.strokeWidth)
             .style("cursor", "pointer")
-            .attr("data-warning-level", d => getCurrentStationWarningLevel(d.id))
             .attr("data-selected", false)
             .on("mouseover", function(event, d) {
                 // Highlight the station with white color on hover
@@ -443,20 +420,19 @@ async function addWaterLevelStations() {
                     .style("opacity", .9);
 
                 // Get warning level for tooltip
-                const warningLevel = getCurrentStationWarningLevel(d.id);
                 let warningText = 'Unknown';
-                switch(warningLevel) {
+                switch(this.dataset.warningLevel) {
                     case 'normal': warningText = 'Normal'; break;
                     case 'warning1': warningText = 'Meldestufe 1'; break;
                     case 'warning2': warningText = 'Meldestufe 2'; break;
                     case 'warning3': warningText = 'Meldestufe 3'; break;
-                    case 'warning4': warningText = 'Meldestufe 4+'; break;
+                    case 'warning4': warningText = 'Meldestufe 4'; break;
                     case 'no-data': warningText = 'No Data'; break;
                 }
                     
                 tooltip.html(`
                         <strong>${d.name}</strong>
-                        <br><em>${d.river}</em>
+                        <br><em>${d.waterBody}</em>
                         <br>Station ID: ${d.id}
                         <br>Warning Level: ${warningText}
                         <br>Coordinates: ${d.lat.toFixed(4)}°N, ${d.lon.toFixed(4)}°E
@@ -583,7 +559,7 @@ async function initMap() {
         drawMap(bavaria);
         await addCitiesFromGeoJSON();
         await addRiversFromGeoJSON();
-        await addWaterLevelStations();
+        // await addWaterLevelStations(); // triggered by event once data loaded
     } else {
         showError("Failed to load Bavaria map data. Please check your internet connection or try again later.");
     }
@@ -759,3 +735,16 @@ function updateStationColors() {
 
 // Make the function globally available for external calls
 window.updateStationColors = updateStationColors;
+
+
+window.addEventListener('waterDataLoaded', function() {
+    addWaterLevelStations();
+});
+
+window.addEventListener('dateSelected', function(e) {
+    updateStationColors();
+});
+
+window.addEventListener('sensorChanged', function(e) {
+    updateStationSelection(e.detail.selectedSensorId);
+});

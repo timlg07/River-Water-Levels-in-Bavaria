@@ -165,7 +165,7 @@ class DateSelector {
             this.uiComponents.updateCalendarTitle(year);
             
             // Refresh map integration now that sensors are loaded
-            this.refreshMapIntegration();
+            window.dispatchEvent(new CustomEvent('waterDataLoaded'));
             
         } else {
             this.uiComponents.showError(`No data available for ${year}`);
@@ -192,9 +192,6 @@ class DateSelector {
         
         // Update graph
         this.updateWaterLevelGraph();
-        
-        // Refresh map if functions are available
-        this.refreshMapIntegration();
     }
 
     /**
@@ -236,7 +233,9 @@ class DateSelector {
         }
         
         // Update map integration
-        this.refreshMapIntegration();
+        window.dispatchEvent(new CustomEvent('dateSelected', {
+            detail: {selectedDate: this.selectedDate}
+        }));
     }
 
     /**
@@ -257,29 +256,9 @@ class DateSelector {
         }, 100);
         
         // Update map integration
-        this.refreshMapIntegration();
-    }
-
-    /**
-     * Refresh map integration if available
-     */
-    refreshMapIntegration() {
-        const mapFunctions = DateSelectorConfig.INTEGRATION.MAP_FUNCTIONS;
-        
-        // Update station colors when date/sensor changes
-        if (window[mapFunctions.UPDATE_STATION_COLORS]) {
-            window[mapFunctions.UPDATE_STATION_COLORS]();
-        }
-        
-        // Update station selection highlighting
-        if (window[mapFunctions.UPDATE_STATION_SELECTION]) {
-            window[mapFunctions.UPDATE_STATION_SELECTION](this.selectedSensor);
-        }
-        
-        // Refresh water level stations
-        if (window[mapFunctions.REFRESH_STATIONS]) {
-            window[mapFunctions.REFRESH_STATIONS]();
-        }
+        window.dispatchEvent(new CustomEvent('sensorChanged', {
+            detail: {selectedSensorId: this.selectedSensor.id}
+        }));
     }
 
     /**

@@ -1,0 +1,278 @@
+/**
+ * Calendar Component
+ * Handles calendar rendering and date interactions
+ */
+class Calendar {
+    constructor(config = {}) {
+        this.config = {
+            gridId: 'calendar-grid',
+            monthLabelsId: 'month-labels',
+            titleId: 'calendar-title',
+            ...config
+        };
+        this.selectedDate = new Date();
+        this.waterLevels = {};
+        this.onDateClickCallback = null;
+    }
+
+    /**
+     * Create the calendar grid for a specific year
+     */
+    createCalendar(year, waterLevels = {}, selectedDate = null) {
+        const grid = document.getElementById(this.config.gridId);
+        const monthLabels = document.getElementById(this.config.monthLabelsId);
+        const calendarTitle = document.getElementById(this.config.titleId);
+        
+        if (!grid || !monthLabels || !calendarTitle) {
+            console.error('Calendar: Required DOM elements not found');
+            return;
+        }
+
+        this.waterLevels = waterLevels;
+        this.selectedDate = selectedDate || this.selectedDate;
+        
+        // Update title
+        calendarTitle.textContent = `Water Level History (${year})`;
+        
+        // Clear existing content
+        grid.innerHTML = '';
+        monthLabels.innerHTML = '';
+        
+        // Create month labels for the year
+        this.createMonthLabels(year, monthLabels);
+        
+        // Create calendar grid (53 weeks x 7 days)
+        this.createCalendarGrid(year, grid);
+    }
+
+    /**
+     * Create month labels at the top of the calendar
+     */
+    createMonthLabels(year, monthLabelsContainer) {
+        let lastMonth = '';
+        for (let i = 0; i < 53; i++) {
+            const weekStart = new Date(year, 0, 1 + i * 7);
+            const monthName = weekStart.toLocaleDateString('en', { month: 'short' });
+            
+            const monthLabel = document.createElement('div');
+            monthLabel.className = 'month-label';
+            
+            if (monthName !== lastMonth) {
+                monthLabel.textContent = monthName;
+                lastMonth = monthName;
+            }
+            
+            monthLabelsContainer.appendChild(monthLabel);
+        }
+    }
+
+    /**
+     * Create the calendar grid with water level data
+     */
+    createCalendarGrid(year, gridContainer) {
+        const firstDayOfYear = new Date(year, 0, 1);
+        const firstMonday = new Date(firstDayOfYear);
+        const dayOfWeek = firstDayOfYear.getDay();
+        const daysToMonday = dayOfWeek === 0 ? 6 : dayOfWeek - 1;
+        firstMonday.setDate(firstDayOfYear.getDate() - daysToMonday);
+        
+        for (let week = 0; week < 53; week++) {
+            for (let day = 0; day < 7; day++) {
+                const currentDate = new Date(firstMonday);
+                currentDate.setDate(firstMonday.getDate() + week * 7 + day);
+                
+                const dayElement = this.createDayElement(currentDate, year);
+                gridContainer.appendChild(dayElement);
+            }
+        }
+    }
+
+    /**
+     * Create a single day element
+     */
+    createDayElement(currentDate, year) {
+        const dayElement = document.createElement('div');
+        dayElement.className = 'calendar-day';
+        
+        if (currentDate.getFullYear() === year) {
+            const dateKey = this.formatDate(currentDate);
+            const waterData = this.waterLevels[dateKey];
+            
+            if (waterData && waterData.level) {
+                dayElement.classList.add(`level-${waterData.level}`);
+                dayElement.dataset.level = waterData.level;
+                dayElement.dataset.value = waterData.value.toFixed(1);
+            } else {
+                dayElement.classList.add('level-no-data');
+                dayElement.dataset.level = 'no-data';
+                dayElement.dataset.value = 'No data';
+            }
+            
+            dayElement.dataset.date = dateKey;
+            
+            // Highlight selected date
+            if (dateKey === this.formatDate(this.selectedDate)) {
+                dayElement.classList.add('selected-date');
+            }
+
+            // Add click event listener
+            dayElement.addEventListener('click', (e) => this.handleDayClick(e));
+        } else {
+            dayElement.classList.add('outside-year');
+        }
+        
+        return dayElement;
+    }
+
+    /**
+     * Handle click on a calendar day
+     */
+    handleDayClick(event) {
+        if (event.target.classList.contains('calendar-day') && event.target.dataset.date) {
+            const dateString = event.target.dataset.date;
+            console.log('Calendar day clicked:', dateString);
+            
+            // Parse date components to avoid timezone issues
+            const [year, month, day] = dateString.split('-').map(num => parseInt(num, 10));
+            const clickedDate = new Date(year, month - 1, day); // month is 0-based
+            
+            console.log('Parsed date components:', { year, month, day });
+            console.log('Created date object:', clickedDate);
+            console.log('Formatted back:', this.formatDate(clickedDate));
+            
+            this.selectedDate = clickedDate;
+            this.updateSelectedDateHighlight();
+            
+            if (this.onDateClickCallback) {
+                this.onDateClickCallback(this.formatDate(clickedDate));
+            }
+        }
+    }
+
+    /**
+     * Update the visual highlight for the selected date
+     */
+    updateSelectedDateHighlight() {
+        // Remove previous selection
+        const previousSelected = document.querySelector('.calendar-day.selected-date');
+        if (previousSelected) {
+            previousSelected.classList.remove('selected-date');
+        }
+        
+        // Add selection to current date
+        const selectedDateKey = this.formatDate(this.selectedDate);
+        const calendarDays = document.querySelectorAll('.calendar-day');
+        calendarDays.forEach(day => {
+            if (day.dataset.date === selectedDateKey) {
+                day.classList.add('selected-date');
+            }
+        });
+    }
+
+    /**
+     * Set the selected date and update highlight
+     */
+    setSelectedDate(date) {
+        // Ensure we create a clean date without time components to avoid timezone issues
+        if (typeof date === 'string') {
+            const [year, month, day] = date.split('-').map(num => parseInt(num, 10));
+            this.selectedDate = new Date(year, month - 1, day);
+        } else {
+            // If it's already a Date object, create a new clean date
+            this.selectedDate = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+        }
+        this.updateSelectedDateHighlight();
+    }
+
+    /**
+     * Set callback for date click events
+     */
+    setOnDateClickCallback(callback) {
+        this.onDateClickCallback = callback;
+    }
+
+    /**
+     * Update water levels data and refresh calendar
+     */
+    updateWaterLevels(waterLevels) {
+        this.waterLevels = waterLevels;
+        
+        // Update existing day elements with new data
+        const calendarDays = document.querySelectorAll('.calendar-day[data-date]');
+        calendarDays.forEach(dayElement => {
+            const dateKey = dayElement.dataset.date;
+            const waterData = waterLevels[dateKey];
+            
+            // Clear previous level classes
+            dayElement.className = dayElement.className.replace(/level-\w+/g, '').trim();
+            dayElement.classList.add('calendar-day');
+            
+            if (waterData && waterData.level) {
+                dayElement.classList.add(`level-${waterData.level}`);
+                dayElement.dataset.level = waterData.level;
+                dayElement.dataset.value = waterData.value.toFixed(1);
+            } else {
+                dayElement.classList.add('level-no-data');
+                dayElement.dataset.level = 'no-data';
+                dayElement.dataset.value = 'No data';
+            }
+        });
+    }
+
+    /**
+     * Format date to YYYY-MM-DD string without timezone conversion
+     */
+    formatDate(date) {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const day = String(date.getDate()).padStart(2, '0');
+        return `${year}-${month}-${day}`;
+    }
+
+    /**
+     * Get the current selected date
+     */
+    getSelectedDate() {
+        return this.selectedDate;
+    }
+
+    /**
+     * Get day element data for tooltip purposes
+     */
+    getDayElementData(element) {
+        if (!element.classList.contains('calendar-day') || !element.dataset.date) {
+            return null;
+        }
+
+        const date = element.dataset.date;
+        const level = element.dataset.level;
+        const value = element.dataset.value;
+
+        const formattedDate = (() => {
+            // Parse date string to avoid timezone issues
+            const [year, month, day] = date.split('-').map(num => parseInt(num, 10));
+            const dateObj = new Date(year, month - 1, day);
+            return dateObj.toLocaleDateString('en', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+        })();
+
+        let levelText = level.charAt(0).toUpperCase() + level.slice(1).replace(/([0-9])/g, ' $1');
+        if (level === 'no-data') {
+            levelText = 'No Data';
+        } else if (level === 'normal') {
+            levelText = 'Normal';
+        }
+
+        return {
+            date,
+            level,
+            value,
+            formattedDate,
+            levelText
+        };
+    }
+}

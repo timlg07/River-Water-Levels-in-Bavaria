@@ -637,3 +637,147 @@
     fill: transparent;
     cursor: crosshair;
 }
+
+/* Two Week Water Level Graph Styles */
+.two-week-water-level-graph-container {
+    background: white;
+    border: 1px solid #d1d9e0;
+    border-radius: 8px;
+    margin: 20px 0;
+    padding: 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    max-width: 900px; /* Constrain maximum width */
+    width: 100%;
+}
+
+.two-week-water-level-graph-container .graph-header {
+    background: #f6f8fa;
+    border-bottom: 1px solid #d1d9e0;
+    border-radius: 8px 8px 0 0;
+    padding: 15px 20px;
+}
+
+.two-week-water-level-graph-container .graph-title {
+    margin: 0 0 5px 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #24292f;
+}
+
+.two-week-water-level-graph-container .graph-subtitle {
+    margin: 0;
+    font-size: 14px;
+    color: #656d76;
+    font-weight: normal;
+}
+
+.two-week-water-level-graph-container .graph-content {
+    position: relative;
+    min-height: 400px;
+    padding: 20px;
+}
+
+/* Two week graph specific styles */
+.two-week-water-level-graph {
+    width: 100%;
+    height: auto;
+}
+
+.two-week-water-line {
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.data-point {
+    transition: all 0.2s ease;
+}
+
+.data-point:hover {
+    r: 5;
+    stroke-width: 2;
+}
+
+.selected-date-line {
+    pointer-events: none;
+}
+
+/* Two week graph tooltip */
+.two-week-graph-tooltip {
+    position: absolute;
+    background: rgba(0, 0, 0, 0.9);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    line-height: 1.4;
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.two-week-graph-tooltip.visible {
+    opacity: 1;
+}
+
+.two-week-graph-tooltip strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #fff;
+}
+
+/* Two week graph legend */
+.two-week-graph-legend text {
+    font-size: 12px;
+    fill: #24292f;
+}
+
+.two-week-graph-legend line {
+    stroke-linecap: round;
+}
+
+.two-week-graph-legend circle {
+    stroke-linecap: round;
+}
+
+/* Ensure proper spacing between graphs */
+#two-week-water-level-graph {
+    margin-top: 15px;
+    margin-bottom: 20px;
+}
+
+/* Warning level styles for two week graph */
+.two-week-water-level-graph-container .warning-level-line {
+    pointer-events: none;
+}
+
+.two-week-water-level-graph-container .warning-level-label {
+    pointer-events: none;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.two-week-water-level-graph-container .warning-level-label-bg {
+    pointer-events: none;
+}
+
+/* Responsive design for two week graph */
+@media (max-width: 768px) {
+    .two-week-water-level-graph-container {
+        margin: 15px 0;
+    }
+    
+    .two-week-water-level-graph-container .graph-content {
+        padding: 15px;
+    }
+    
+    .two-week-water-level-graph-container .graph-title {
+        font-size: 14px;
+    }
+    
+    .two-week-water-level-graph-container .graph-subtitle {
+        font-size: 12px;
+    }
+}

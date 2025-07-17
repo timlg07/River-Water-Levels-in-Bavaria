@@ -192,6 +192,11 @@ class DateSelector {
         
         // Update graph
         this.updateWaterLevelGraph();
+        
+        // Update two-week graph
+        if (window.twoWeekWaterLevelGraph) {
+            window.twoWeekWaterLevelGraph.initWithDateSelector();
+        }
     }
 
     /**
@@ -236,6 +241,11 @@ class DateSelector {
         window.dispatchEvent(new CustomEvent('dateSelected', {
             detail: {selectedDate: this.selectedDate}
         }));
+        
+        // Update two-week graph
+        if (window.twoWeekWaterLevelGraph) {
+            window.twoWeekWaterLevelGraph.initWithDateSelector();
+        }
     }
 
     /**
@@ -259,6 +269,11 @@ class DateSelector {
         window.dispatchEvent(new CustomEvent('sensorChanged', {
             detail: {selectedSensorId: this.selectedSensor.id}
         }));
+        
+        // Update two-week graph
+        if (window.twoWeekWaterLevelGraph) {
+            window.twoWeekWaterLevelGraph.initWithDateSelector();
+        }
     }
 
     /**

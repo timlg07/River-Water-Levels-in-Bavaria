@@ -71,6 +71,11 @@ body {
     pointer-events: none;
     opacity: 0;
     transition: opacity 0.3s;
+    display: grid;
+    gap: 8px;
+}
+.map-tooltip p {
+    margin: 0;
 }
 
 .loading {

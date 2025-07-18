@@ -96,7 +96,7 @@ function toNormalCase(name) {
 function extractMainName(properties) {
     let riverName = properties.name || properties.NAME || properties.waterway || 
                    properties.nameText || properties.NAM || "Unknown River";
-    const name = riverName.toLowerCase().replace(/ von .*|\(.*|;.*| unterhalb .*| oh\. .*| ab .*| i(m|n) .*| bis .*|^gewässer\:| abschnitt\:.*/, "").trim().replace(/,$/, '');
+    const name = riverName.toLowerCase().replace(/ von .*|\(.*|;.*| unterhalb .*| oh\. .*| ab .*| i(m|n) .*| bis .*|^gewässer\:| abschnitt\:.*|\/.*| und (weitere|nebengew.sser).*/, "").trim().replace(/,$/, '');
     return toNormalCase(name);
 }
 
@@ -237,13 +237,14 @@ function getPointCount(geometry) {
     return 0;
 }
 
-function processForResolution(geoJsonData, originalCount, resolutionConfig) {
+function processForResolution(geoJsonData, originalCount, resolutionConfig, groupingEnabled) {
     const { suffix, minPoints, pointsPer10k, simplify, description } = resolutionConfig;
-    const outputFile = `${DATA_DIR}/eu_hydro_${suffix}.geo.json`;
+    const groupingSuffix = groupingEnabled ? '_grouped' : '_ungrouped';
+    const outputFile = `${DATA_DIR}/eu_hydro_${suffix}${groupingSuffix}.geo.json`;
     
-    console.log(`\n🔧 Processing ${description}...`);
+    console.log(`\n🔧 Processing ${description} (${groupingEnabled ? 'grouped' : 'ungrouped'})...`);
     console.log(`   Min points: ${minPoints}, Points per 10k: ${pointsPer10k}, Simplify: ${simplify}`);
-    console.log(`   Grouping: ${ENABLE_GROUPING ? 'ENABLED' : 'DISABLED'}`);
+    console.log(`   Grouping: ${groupingEnabled ? 'ENABLED' : 'DISABLED'}`);
     console.log(`   Output: ${outputFile}`);
 
     function getPolygonArea(polygon) {
@@ -378,7 +379,7 @@ function processForResolution(geoJsonData, originalCount, resolutionConfig) {
     
     let finalFeatures;
     
-    if (ENABLE_GROUPING) {
+    if (groupingEnabled) {
         console.log('   🔄 Grouping and combining features by name...');
         
         const featureGroups = new Map();
@@ -463,8 +464,8 @@ function processForResolution(geoJsonData, originalCount, resolutionConfig) {
         geometry_simplified: simplify,
         simplification_params: { minPoints, pointsPer10k },
         total_points: totalSimplifiedPoints,
-        features_combined: ENABLE_GROUPING,
-        processing_script: 'preprocess_river_data.js'
+        features_combined: groupingEnabled,
+        processing_script: 'preprocess_hydro_data.js'
     };
     
     // Write output file with each feature on its own line
@@ -501,7 +502,7 @@ function processForResolution(geoJsonData, originalCount, resolutionConfig) {
 
 function filterNamedRivers() {
     console.log('🌊 Named Rivers Filter Starting...\n');
-    console.log(`📝 Grouping/combination: ${ENABLE_GROUPING ? 'ENABLED' : 'DISABLED'}`);
+    console.log('📝 Generating both grouped and ungrouped versions for river coloring toggle functionality');
     
     // Check if input file exists
     if (!fs.existsSync(INPUT_FILE)) {
@@ -527,14 +528,19 @@ function filterNamedRivers() {
         const originalStats = fs.statSync(INPUT_FILE);
         const originalSizeMB = (originalStats.size / 1024 / 1024).toFixed(2);
         
-        console.log('🔍 Processing all resolution levels...');
+        console.log('🔍 Processing all resolution levels with both grouping variants...');
         
         const results = [];
         
-        // Process each resolution level
+        // Process each resolution level with both grouping variants
         for (const [key, config] of Object.entries(RESOLUTIONS)) {
-            const result = processForResolution(geoJsonData, originalCount, config);
-            results.push(result);
+            // Generate grouped version
+            const groupedResult = processForResolution(geoJsonData, originalCount, config, true);
+            results.push(groupedResult);
+            
+            // Generate ungrouped version
+            const ungroupedResult = processForResolution(geoJsonData, originalCount, config, false);
+            results.push(ungroupedResult);
         }
         
         console.log('\n📊 Summary:');
@@ -543,8 +549,8 @@ function filterNamedRivers() {
             console.log(`   ${result.file}: ${result.sizeMB} MB (${result.features} features, ${result.points} points)`);
         });
         
-        console.log('\n🎉 Success! All resolution files created.');
-        console.log('💡 Update your HTML to load the appropriate resolution file.');
+        console.log('\n🎉 Success! All resolution files created with both grouped and ungrouped variants.');
+        console.log('💡 The river coloring toggle will now work properly with these datasets.');
         
     } catch (error) {
         console.error('❌ Error processing file:', error.message);
@@ -561,22 +567,24 @@ function filterNamedRivers() {
 // Show usage information
 function showUsage() {
     console.log('\n📚 Usage:');
-    console.log('   node preprocess_river_data.js [options]');
-    console.log('\n� Options:');
-    console.log('   --group, -g        Force grouping of river segments by name (default: enabled)');
-    console.log('   --no-group, -ng    Disable grouping, keep individual segments separate');
+    console.log('   node preprocess_hydro_data.js [options]');
+    console.log('\n🎛️ Options:');
     console.log('   --help, -h         Show this help message');
-    console.log('\n�📝 This script will:');
+    console.log('\n📝 This script will:');
     console.log('   1. Read the input GeoJSON file');
     console.log('   2. Filter out features without nameText property');
-    console.log('   3. Create 4 resolution versions:');
+    console.log('   3. Create 8 files total (4 resolutions × 2 variants each):');
     Object.values(RESOLUTIONS).forEach(config => {
-        console.log(`      - ${config.suffix}: ${config.description}`);
+        console.log(`      - ${config.suffix}_grouped: ${config.description} (combined segments)`);
+        console.log(`      - ${config.suffix}_ungrouped: ${config.description} (separate segments)`);
     });
     console.log('   4. Show statistics about the filtering process');
-    console.log('\n📊 Grouping:');
-    console.log('   - Enabled (default): Combines river segments with same name into single features');
-    console.log('   - Disabled: Keeps each river segment as separate feature (more detailed, larger files)');
+    console.log('\n📊 Variants:');
+    console.log('   - Grouped: Combines river segments with same name into single features (cleaner visualization)');
+    console.log('   - Ungrouped: Keeps each river segment separate (better for station-to-river matching)');
+    console.log('\n🎨 River Coloring Toggle:');
+    console.log('   - Uses grouped files when coloring is OFF');
+    console.log('   - Uses ungrouped files when coloring is ON');
 }
 
 // Main execution
@@ -585,14 +593,9 @@ function main() {
     
     // Parse command line arguments
     const args = process.argv.slice(2);
-    ENABLE_GROUPING = !args.includes('--no-group') && !args.includes('-ng');
-    
-    if (args.includes('--group') || args.includes('-g')) {
-        ENABLE_GROUPING = true;
-    }
     
     // Check for help flag
-    if (process.argv.includes('--help') || process.argv.includes('-h')) {
+    if (args.includes('--help') || args.includes('-h')) {
         showUsage();
         process.exit(0);
     }
@@ -610,4 +613,4 @@ if (require.main === module) {
     main();
 }
 
-module.exports = { filterNamedRivers };
+module.exports = { filterNamedRivers, processForResolution };

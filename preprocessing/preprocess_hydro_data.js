@@ -96,7 +96,7 @@ function toNormalCase(name) {
 function extractMainName(properties) {
     let riverName = properties.name || properties.NAME || properties.waterway || 
                    properties.nameText || properties.NAM || "Unknown River";
-    const name = riverName.toLowerCase().replace(/ von .*|\(.*|;.*| unterhalb .*| oh\. .*| ab .*| i(m|n) .*| bis .*|^gewässer\:| abschnitt\:.*|\/.*/, "").trim().replace(/,$/, '');
+    const name = riverName.toLowerCase().replace(/ von .*|\(.*|;.*| unterhalb .*| oh\. .*| ab .*| i(m|n) .*| bis .*|^gewässer\:| abschnitt\:.*|\/.*| und (weitere|nebengew.sser).*/, "").trim().replace(/,$/, '');
     return toNormalCase(name);
 }
 

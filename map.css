@@ -12,55 +12,6 @@ body {
     height: 600px;
 }
 
-.state {
-    fill: #d3f8e2;
-    stroke: #000;
-    stroke-width: 1;
-    transition: fill 0.3s ease;
-}
-
-.boundary {
-    fill: none;
-    stroke: #000000;
-    stroke-width: 0.5;
-}
-
-.city {
-    fill: #b9b9b9;
-    stroke: #7a7a7a;
-    stroke-width: 0.5;
-    cursor: pointer;
-    opacity: 1;
-}
-
-.city:hover {
-    fill: #91989e;
-}
-
-.river {
-    fill: none;
-    stroke: #318da7;
-    opacity: 1;
-    cursor: pointer;
-}
-
-.river:hover {
-    stroke: #006986;
-}
-
-.lake {
-    fill: #add8e6;
-    stroke: #318da7;
-    opacity: 1;
-    cursor: pointer;
-    fill-rule: evenodd;
-}
-
-.lake:hover {
-    fill: #add8e6;
-    stroke: #006986;
-}
-
 .map-tooltip {
     position: absolute;
     padding: 8px;
@@ -169,16 +120,6 @@ body {
     margin-bottom: 10px;
 }
 
-/* Water Level Station Styles */
-.station {
-    transition: all 0.3s ease;
-    cursor: pointer;
-}
-
-.station:hover {
-    filter: drop-shadow(0 0 6px rgba(33, 150, 243, 0.8));
-}
-
 .station-label {
     font-size: 10px;
     font-weight: bold;
@@ -216,3 +157,97 @@ body {
     color: #2196F3;
     font-weight: bold;
 }
+
+
+/* map props */
+
+.state {
+    fill: #d3f8e2;
+    stroke: #000;
+    stroke-width: 1;
+    transition: fill 0.3s ease;
+}
+
+.boundary {
+    fill: none;
+    stroke: #000000;
+    stroke-width: 0.5;
+}
+
+.city {
+    fill: #b9b9b9;
+    stroke: #7a7a7a;
+    stroke-width: 0.5;
+    cursor: pointer;
+    opacity: 1;
+}
+
+.city:hover {
+    fill: #91989e;
+}
+
+.river {
+    fill: none;
+    stroke: #318da7;
+    opacity: 1;
+    cursor: pointer;
+    transition: stroke 0.3s ease;
+}
+
+.river:hover {
+    stroke: #006986;
+}
+
+.lake {
+    fill: #add8e6;
+    stroke: #318da7;
+    opacity: 1;
+    cursor: pointer;
+    fill-rule: evenodd;
+    transition: fill 0.3s ease, stroke 0.3s ease;
+}
+
+.lake:hover {
+    fill: #add8e6;
+    stroke: #006986;
+}
+
+.station {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.station:hover {
+    filter: drop-shadow(0 0 6px rgba(33, 150, 243, 0.8));
+}
+
+
+/** warning levels **/
+
+.river[data-warning-level="warning1"] {stroke: #f4c63d;}
+.river[data-warning-level="warning2"] {stroke: #d17905;}
+.river[data-warning-level="warning3"] {stroke: #f05b4f;}
+.river[data-warning-level="warning4"] {stroke: #d70206;}
+.river[data-warning-level="normal"] {stroke: #2196F3;}
+.river[data-warning-level="no-data"] {stroke: #9E9E9E;}
+
+.river[data-warning-level="warning1"]:hover {stroke: #DEAD1B;}
+.river[data-warning-level="warning2"]:hover {stroke: #DE891B;}
+.river[data-warning-level="warning3"]:hover {stroke: #DE281B;}
+.river[data-warning-level="warning4"]:hover {stroke: #DE1B1E;}
+.river[data-warning-level="normal"]:hover {stroke: #1B86DE;}
+.river[data-warning-level="no-data"]:hover {stroke: #b8b8b8;}
+
+.station[data-warning-level="warning1"] {fill: #f4c63d;}
+.station[data-warning-level="warning2"] {fill: #d17905;}
+.station[data-warning-level="warning3"] {fill: #f05b4f;}
+.station[data-warning-level="warning4"] {fill: #d70206;}
+.station[data-warning-level="normal"] {fill: #2196F3;}
+.station[data-warning-level="no-data"] {fill: #9E9E9E;}
+
+.station[data-warning-level="warning1"]:is([data-selected="true"],:hover) {fill: #DEAD1B;}
+.station[data-warning-level="warning2"]:is([data-selected="true"],:hover) {fill: #DE891B;}
+.station[data-warning-level="warning3"]:is([data-selected="true"],:hover) {fill: #DE281B;}
+.station[data-warning-level="warning4"]:is([data-selected="true"],:hover) {fill: #DE1B1E;}
+.station[data-warning-level="normal"]:is([data-selected="true"],:hover) {fill: #1B86DE;}
+.station[data-warning-level="no-data"]:is([data-selected="true"],:hover) {fill: #b8b8b8;}

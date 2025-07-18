@@ -120,6 +120,7 @@ async function addRiversFromGeoJSON(lod = currentLOD) {
             .append("path")
             .attr("class", "river")
             .attr("d", path)
+            .attr("data-name", d => d.properties.name)
             .attr("stroke-width", d => {
                 const strahler = d.properties.strahler || 0;
                 return Math.max(0.5, strahler * 0.3);
@@ -205,6 +206,7 @@ async function addRiversFromGeoJSON(lod = currentLOD) {
                 }
                 return "";
             })
+            .attr("data-name", d => d.properties.name)
             .attr("stroke-width", .75)
             .on("mouseover", function(event, d) {
                 tooltip.transition()
@@ -408,7 +410,7 @@ function initStationData() {
 }
 
 function initWaterBodyStationRelationships() {
-    mapGroup.selectAll(".lake, .river")
+    mapGroup.selectAll(".river")
         .attr("data-closest-station", d => {
             return getClosestStationForWaterBody(d.properties.name, d.geometry)?.id || '';
         });
@@ -455,7 +457,6 @@ async function addWaterLevelStations() {
             .attr("cy", d => d.y)
             .attr("r", window.currentStationSizes.base)
             .attr("data-warning-level", d => getCurrentStationWarningLevel(d.id))
-            .style("fill", d => getWarningLevelColor(getCurrentStationWarningLevel(d.id)))
             .style("stroke", "#fff")
             .style("stroke-width", window.currentStationSizes.strokeWidth)
             .style("cursor", "pointer")
@@ -464,7 +465,6 @@ async function addWaterLevelStations() {
                 // Highlight the station with white color on hover
                 const sizes = window.currentStationSizes;
                 d3.select(this)
-                    .style("fill", "#000")
                     .attr("r", function() {
                         return this.dataset.selected === 'true' ? sizes.selected : sizes.hover;
                     })
@@ -512,9 +512,7 @@ async function addWaterLevelStations() {
             .on("mouseout", function(d) {
                 // Reset station appearance to original warning level color
                 const sizes = window.currentStationSizes;
-                const warningLevel = this.dataset.warningLevel;
                 d3.select(this)
-                    .style("fill", this.dataset.selected === 'true' ? '#000' : getWarningLevelColor(warningLevel))
                     .attr("r", function() {
                         return this.dataset.selected === 'true' ? sizes.selected : sizes.base;
                     })
@@ -571,10 +569,6 @@ function updateStationSelection(selectedSensorId) {
     // Reset all stations to normal appearance with their warning level colors
     mapGroup.selectAll(".station")
         .attr("data-selected", false)
-        .style("fill", function(d) {
-            const warningLevel = getCurrentStationWarningLevel(d.id);
-            return getWarningLevelColor(warningLevel);
-        })
         .attr("r", sizes.base)
         .style("stroke-width", sizes.strokeWidth);
     
@@ -585,7 +579,6 @@ function updateStationSelection(selectedSensorId) {
     if (!selectedStation.empty()) {
         selectedStation
             .attr("data-selected", true)
-            .style("fill", "#000")
             .attr("r", sizes.selected)
             .style("stroke-width", sizes.hoverStrokeWidth);
 
@@ -721,24 +714,6 @@ function updateStationSizes(zoomScale) {
     }
 }
 
-// Function to get color based on warning level
-function getWarningLevelColor(warningLevel) {
-    switch (warningLevel) {
-        case 'warning1':
-            return '#FFC107'; // Yellow for Meldestufe 1 (rgba(255, 193, 7))
-        case 'warning2':
-            return '#FF9800'; // Orange for Meldestufe 2 (rgba(255, 152, 0))
-        case 'warning3':
-            return '#FF5722'; // Deep Orange for Meldestufe 3 (rgba(255, 87, 34))
-        case 'warning4':
-            return '#F44336'; // Red for Meldestufe 4+ (rgba(244, 67, 54))
-        case 'no-data':
-        case 'normal':
-        default:
-            return '#2196F3'; // Blue for normal (rgba(33, 150, 243))
-    }
-}
-
 // Function to get current water level and warning level for a station
 function getCurrentStationWarningLevel(stationId) {
     const measurement = currentMeasurementsByStationId.get(stationId);
@@ -746,23 +721,13 @@ function getCurrentStationWarningLevel(stationId) {
         return 'no-data'; // No measurement available
     }
     const value = Number(measurement.value);
-    return window.dateSelector.getWarningLevel(value, stationId);
+    return window.dateSelector.getWarningLevel ?
+        window.dateSelector.getWarningLevel(value, stationId) : 'no-data';
 }
 
 // Function to update station colors based on current warning levels
 function updateStationColors() {
     mapGroup.selectAll(".station")
-        .style("fill", function(d) {
-            // Don't change color if station is currently being hovered or selected
-            const currentFill = d3.select(this).style("fill");
-            if (currentFill === "rgb(0, 0, 0)") {
-                return currentFill;
-            }
-            
-            // Update to current warning level color
-            const warningLevel = getCurrentStationWarningLevel(d.id);
-            return getWarningLevelColor(warningLevel);
-        })
         .attr("data-warning-level", d => getCurrentStationWarningLevel(d.id));
     
     if (window.debug) {
@@ -966,20 +931,9 @@ function getClosestStationForWaterBody(waterBodyName, waterBodyGeometry) {
 function updateWaterBodyColors() {
     if (!riverColoringEnabled) {
         // Reset to default colors when coloring is disabled
-        mapGroup.selectAll(".lake").style("fill", null).attr("data-warning-level", null);
         mapGroup.selectAll(".river").style("stroke", null).attr("data-warning-level", null);
         return;
     }
-    
-    // Update lakes
-    mapGroup.selectAll(".lake")
-        .attr("data-warning-level", function(d) {
-            if (!this.dataset.closestStation) return 'no-data';
-            return getCurrentStationWarningLevel(this.dataset.closestStation);
-        })
-        .style("fill", function(d) {
-            return getWarningLevelColor(this.dataset.warningLevel);
-        });
     
     // Update rivers
     mapGroup.selectAll(".river")
@@ -987,9 +941,6 @@ function updateWaterBodyColors() {
             if (!this.dataset.closestStation) return 'no-data';
             return getCurrentStationWarningLevel(this.dataset.closestStation);
         })
-        .style("stroke", function(d) {
-            return getWarningLevelColor(this.dataset.warningLevel);
-        });
 }
 
 // Function to toggle river coloring on/off

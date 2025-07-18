@@ -27,6 +27,7 @@ window.currentStationSizes = {
 let stationData = [];
 let currentMeasurementsByStationId = new Map();
 let stationsByWaterBody = new Map();
+let riverColoringEnabled = false; // Controls river coloring and dataset grouping
 
 // Projection for Germany/Bavaria
 const projection = d3.geoMercator()
@@ -74,8 +75,11 @@ async function addRiversFromGeoJSON(lod = currentLOD) {
         
         let filteredRiversData;
         
-        // Load the rivers file for the selected LOD
-        const fileName = `data/hydro-data/eu_hydro_${lod}.geo.json`;
+        // Choose dataset based on coloring state
+        // If coloring is enabled, use ungrouped data for better station matching
+        // If coloring is disabled, use grouped data for cleaner visualization
+        const groupingSuffix = riverColoringEnabled ? '_ungrouped' : '_grouped';
+        const fileName = `data/hydro-data/eu_hydro_${lod}${groupingSuffix}.geo.json`;
         
         try {
             const response = await fetch('./' + fileName);
@@ -132,21 +136,39 @@ async function addRiversFromGeoJSON(lod = currentLOD) {
                 const riverLength = (d.properties.Shape_Length || -1) / 1000; // Convert to kilometers
                 const segmentCount = d.properties.segmentCount || 1;
                 
-                const debugInfo = `
-                        <br>Coordinates: ${coordinateAmount}
+                let tooltipText = `
+                        <p><strong>${name}</strong>
+                        <br><em>(${featureType})</em>
+                        ${this.dataset.closestStation ? `<br>Closest Station: ${this.dataset.closestStation}` : ''}`;
+
+                if (riverColoringEnabled && this.dataset.warningLevel) {
+                    let warningText = 'Normal';
+                    switch(this.dataset.warningLevel) {
+                        case 'warning1': warningText = 'Meldestufe 1'; break;
+                        case 'warning2': warningText = 'Meldestufe 2'; break;
+                        case 'warning3': warningText = 'Meldestufe 3'; break;
+                        case 'warning4': warningText = 'Meldestufe 4'; break;
+                        case 'no-data': warningText = 'No Data'; break;
+                        case 'normal': warningText = 'Normal'; break;
+                    }
+                    tooltipText += `<br>Warning Level: ${warningText}`;
+                } 
+                if (!riverColoringEnabled || window.debug) {
+                    tooltipText += `<br>Length: ${riverLength.toFixed(0)} km`;
+                }
+                tooltipText += `</p>`;
+
+                if (window.debug) {
+                    tooltipText += `
+                        <p><br>Coordinates: ${coordinateAmount}
                         ${segmentCount > 1 ? `<br>Combined from ${segmentCount} segments` : ''}
                         <br>Original Points: ${d.properties.originalPointNumber || 0}
                         <br>Target Points: ${d.properties.targetPointCount || 0}
                         <br>Simplified Points: ${d.properties.simplifiedPointNumber || 0}
-                        <br><strong>Strahler: ${d.properties.strahler || 0}</strong>
-                        `;
+                        <br><strong>Strahler: ${d.properties.strahler || 0}</strong></p>`;
+                }
 
-                tooltip.html(`
-                        <strong>${name}</strong>
-                        <br><em>${featureType}</em>
-                        <br>Length: ${riverLength.toFixed(0)} km
-                        ${window.debug ? debugInfo : ''}
-                        `)
+                tooltip.html(tooltipText)
                     .style("left", (event.pageX + 10) + "px")
                     .style("top", (event.pageY - 28) + "px");
             })
@@ -194,20 +216,39 @@ async function addRiversFromGeoJSON(lod = currentLOD) {
                 const lakeArea = (d.properties.AREA_GEO || -1) / 1e6; // Convert to square kilometers
                 const segmentCount = d.properties.segmentCount || 1;
 
-                const debugInfo = `
+                let tooltipText = `
+                        <p>
+                        <strong>${name}</strong>
+                        <br><em>(${featureType})</em>
+                        <br>Lake Area: ${lakeArea.toFixed(2)} km²
+                        ${this.dataset.closestStation ? `<br>Closest Station: ${this.dataset.closestStation}` : ''}
+                        </p>`;
+
+                if (riverColoringEnabled && this.dataset.warningLevel) {
+                    let warningText = 'Normal';
+                    switch(this.dataset.warningLevel) {
+                        case 'warning1': warningText = 'Meldestufe 1'; break;
+                        case 'warning2': warningText = 'Meldestufe 2'; break;
+                        case 'warning3': warningText = 'Meldestufe 3'; break;
+                        case 'warning4': warningText = 'Meldestufe 4'; break;
+                        case 'no-data': warningText = 'No Data'; break;
+                        case 'normal': warningText = 'Normal'; break;
+                    }
+                    tooltipText += `<br>Warning Level: ${warningText}`;
+                }
+
+                if (window.debug) {
+                    tooltipText += `
+                        <p>
                         <br>Coordinates: ${coordinateAmount}
                         ${segmentCount > 1 ? `<br>Combined from ${segmentCount} segments` : ''}
                         <br>Original Points: ${d.properties.originalPointNumber || 0}
                         <br>Target Points: ${d.properties.targetPointCount || 0}
                         <br>Simplified Points: ${d.properties.simplifiedPointNumber || 0}
-                        `;
+                        </p>`;
+                }
 
-                tooltip.html(`
-                        <strong>${name}</strong>
-                        <br><em>${featureType}</em>
-                        <br>Lake Area: ${lakeArea.toFixed(2)} km²
-                        ${window.debug ? debugInfo : ''}
-                        `)
+                tooltip.html(tooltipText)
                     .style("left", (event.pageX + 10) + "px")
                     .style("top", (event.pageY - 28) + "px");
             })
@@ -256,6 +297,9 @@ async function changeLevelOfDetail() {
             await addRiversFromGeoJSON(newLOD);
             // render stations again (have to be on top)
             await addWaterLevelStations();
+            // water body colors
+            initWaterBodyStationRelationships();
+            updateWaterBodyColors();
         } catch (error) {
             console.error('Error changing LOD:', error);
             updateLODInfo('Error');
@@ -359,6 +403,13 @@ function initStationData() {
     });
 }
 
+function initWaterBodyStationRelationships() {
+    mapGroup.selectAll(".lake, .river")
+        .attr("data-closest-station", d => {
+            return getClosestStationForWaterBody(d.properties.name, d.geometry)?.id || '';
+        });
+}
+
 // Function to add water level stations to the map
 async function addWaterLevelStations() {
     try {
@@ -419,8 +470,13 @@ async function addWaterLevelStations() {
                     .duration(200)
                     .style("opacity", .9);
 
-                let waterLevel = Number(currentMeasurementsByStationId.get(d.id).value); //cm
-                waterLevel = (waterLevel / 100).toFixed(2) + ' m';
+                let waterlevel = currentMeasurementsByStationId.get(d.id);
+                if (waterlevel) {
+                    waterlevel = Number(waterlevel.value); //cm
+                    waterlevel = (waterlevel / 100).toFixed(2) + ' m';
+                } else {
+                    waterlevel = 'No Data';
+                }
 
                 // Get warning level for tooltip
                 let warningText = 'Unknown';
@@ -434,13 +490,17 @@ async function addWaterLevelStations() {
                 }
                     
                 tooltip.html(`
-                        <strong>${d.name}</strong>
-                        <br><em>${d.waterBody}</em>
-                        <br>Station ID: ${d.id}
-                        <br>Water Level: ${waterLevel}
-                        <br>Warning Level: ${warningText}
-                        <br>Coordinates: ${d.lat.toFixed(4)}°N, ${d.lon.toFixed(4)}°E
-                        <br><em>Click to select this station</em>
+                        <p>
+                        <strong>${d.name}</strong><br>
+                        <em>${d.waterBody}</em>
+                        </p><p>
+                        Water Level: ${waterlevel}<br>
+                        Warning Level: ${warningText}
+                        </p><p>
+                        Coordinates: ${d.lat.toFixed(4)}°N, ${d.lon.toFixed(4)}°E<br>
+                        Station ID: ${d.id}<br>
+                        <em>Click to select this station</em>
+                        </p>
                         `)
                     .style("left", (event.pageX + 10) + "px")
                     .style("top", (event.pageY - 28) + "px");
@@ -596,6 +656,7 @@ window.zoomOut = zoomOut;
 window.changeLevelOfDetail = changeLevelOfDetail;
 window.updateStationSelection = updateStationSelection;
 window.refreshWaterLevelStations = refreshWaterLevelStations;
+window.toggleRiverColoring = toggleRiverColoring;
 
 // Initialize LOD info on page load
 document.addEventListener('DOMContentLoaded', function() {
@@ -712,16 +773,19 @@ window.updateStationColors = updateStationColors;
 window.addEventListener('waterDataLoaded', function() {
     console.log('Water data loaded, updating current measurements and adding stations...');
     updateCurrentMeasurements();
+    updateWaterBodyColors();
 });
 
 window.addEventListener('dateSelected', function(e) {
     updateCurrentMeasurements();
     updateStationColors();
+    updateWaterBodyColors();
 });
 
 window.addEventListener('sensorChanged', function(e) {
     console.log(`Sensor changed to: `, e);
     updateStationSelection(e.detail.selectedSensorId);
+    updateWaterBodyColors();
 });
 
 // Function to populate currentMeasurementsByStationId map with current date measurements
@@ -783,3 +847,169 @@ function updateCurrentMeasurements() {
         }
     });
 }
+
+// Function to calculate distance between two points (in projected coordinates)
+function calculateDistance(point1, point2) {
+    return Math.sqrt(
+        Math.pow(point2.x - point1.x, 2) + 
+        Math.pow(point2.y - point1.y, 2)
+    );
+}
+
+// Function to get the center point of a water body geometry
+function getWaterBodyCenter(geometry) {
+    let centerX = 0;
+    let centerY = 0;
+    let pointCount = 0;
+    
+    if (geometry.type === "LineString") {
+        const coords = geometry.coordinates;
+        coords.forEach(coord => {
+            const projected = projection(coord);
+            if (projected) {
+                centerX += projected[0];
+                centerY += projected[1];
+                pointCount++;
+            }
+        });
+    } else if (geometry.type === "MultiLineString") {
+        const coords = geometry.coordinates[0]; // First line string
+        coords.forEach(coord => {
+            const projected = projection(coord);
+            if (projected) {
+                centerX += projected[0];
+                centerY += projected[1];
+                pointCount++;
+            }
+        });
+    } else if (geometry.type === "Polygon") {
+        const coords = geometry.coordinates[0]; // Exterior ring
+        coords.forEach(coord => {
+            const projected = projection(coord);
+            if (projected) {
+                centerX += projected[0];
+                centerY += projected[1];
+                pointCount++;
+            }
+        });
+    } else if (geometry.type === "MultiPolygon") {
+        const coords = geometry.coordinates[0][0]; // First polygon's exterior ring
+        coords.forEach(coord => {
+            const projected = projection(coord);
+            if (projected) {
+                centerX += projected[0];
+                centerY += projected[1];
+                pointCount++;
+            }
+        });
+    }
+    
+    if (pointCount === 0) return null;
+    
+    return {
+        x: centerX / pointCount,
+        y: centerY / pointCount
+    };
+}
+
+const maxDistance = 60; // Maximum distance to consider for closest station
+// Function to get the warning level from the closest station for a water body
+function getClosestStationForWaterBody(waterBodyName, waterBodyGeometry) {
+    const stations = stationsByWaterBody.get(waterBodyName);
+    if (!stations || stations.length === 0) {
+        return null; // No stations associated with this water body
+    }
+    
+    // Filter stations that have current measurement data
+    const stationsWithData = stations.filter(station => {
+        const measurement = currentMeasurementsByStationId.get(station.id);
+        const warningLevels = dateSelector.dataService.warningLevelsData?.sensors?.[station.id]?.warningLevels ?? {};
+        return measurement && measurement.value && Object.entries(warningLevels).length > 0;
+    });
+    
+    if (stationsWithData.length === 0) {
+        return null; // No stations have valid measurements
+    }
+    
+    // For multiple stations with data, find the closest one to the water body center
+    const waterBodyCenter = getWaterBodyCenter(waterBodyGeometry);
+    if (!waterBodyCenter) return null;
+    
+    let closestStation = stationsWithData[0];
+    let closestDistance = calculateDistance(waterBodyCenter, closestStation);
+    
+    for (let i = 1; i < stationsWithData.length; i++) {
+        const station = stationsWithData[i];
+        const distance = calculateDistance(waterBodyCenter, station);
+        
+        if (distance < closestDistance) {
+            closestDistance = distance;
+            closestStation = station;
+        }
+    }
+    
+    if (window.debug) {
+        console.log(`Water body ${waterBodyName} using closest station: ${closestStation.name} (distance: ${closestDistance.toFixed(2)})`);
+    }
+    
+    if (closestDistance > maxDistance) {
+        console.warn(`Closest station ${closestStation.name} is too far from water body ${waterBodyName} (${closestDistance.toFixed(2)} > ${maxDistance})`);
+        return null; // Closest station is too far away
+    }
+    
+    return closestStation;
+}
+
+// Function to update water body colors based on closest station warning levels
+function updateWaterBodyColors() {
+    if (!riverColoringEnabled) {
+        // Reset to default colors when coloring is disabled
+        mapGroup.selectAll(".lake").style("fill", null).attr("data-warning-level", null);
+        mapGroup.selectAll(".river").style("stroke", null).attr("data-warning-level", null);
+        return;
+    }
+    
+    // Update lakes
+    mapGroup.selectAll(".lake")
+        .attr("data-warning-level", function(d) {
+            if (!this.dataset.closestStation) return 'no-data';
+            return getCurrentStationWarningLevel(this.dataset.closestStation);
+        })
+        .style("fill", function(d) {
+            return getWarningLevelColor(this.dataset.warningLevel);
+        });
+    
+    // Update rivers
+    mapGroup.selectAll(".river")
+        .attr("data-warning-level", function(d) {
+            if (!this.dataset.closestStation) return 'no-data';
+            return getCurrentStationWarningLevel(this.dataset.closestStation);
+        })
+        .style("stroke", function(d) {
+            return getWarningLevelColor(this.dataset.warningLevel);
+        });
+}
+
+// Function to toggle river coloring on/off
+async function toggleRiverColoring() {
+    riverColoringEnabled = !riverColoringEnabled;
+    
+    if (window.debug) {
+        console.log(`River coloring ${riverColoringEnabled ? 'enabled' : 'disabled'}`);
+    }
+    
+    // Update button text
+    const toggleButton = document.getElementById('riverColoringToggle');
+    if (toggleButton) {
+        toggleButton.textContent = riverColoringEnabled ? 'Disable River Coloring' : 'Enable River Coloring';
+    }
+
+    if (riverColoringEnabled) {
+        initWaterBodyStationRelationships();
+    }
+    
+    updateWaterBodyColors();
+}
+
+// Make the function globally available for external calls
+window.toggleRiverColoring = toggleRiverColoring;

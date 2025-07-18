@@ -142,7 +142,7 @@ class TwoWeekWaterLevelGraph {
     }
     
     /**
-     * Show graph without animation
+     * Show graph with smooth D3 fade-in animation
      */
     showGraphWithAnimation() {
         const loadingElement = document.getElementById('two-week-graph-loading');
@@ -152,27 +152,151 @@ class TwoWeekWaterLevelGraph {
         // Hide loading immediately
         if (loadingElement) loadingElement.style.display = 'none';
         
-        // Show elements immediately
+        // Show elements but make them invisible for D3 animation
+        if (svgElement) svgElement.style.display = 'block';
+        if (statsElement) statsElement.style.display = 'flex';
+        
+        // Use D3 to animate the SVG container
         if (svgElement) {
-            svgElement.style.display = 'block';
-            svgElement.style.opacity = '1';
+            d3.select(svgElement)
+                .style('opacity', 0)
+                .style('transform', 'translateY(10px)')
+                .transition()
+                .duration(400)
+                .ease(d3.easeQuadOut)
+                .style('opacity', 1)
+                .style('transform', 'translateY(0px)');
         }
+        
+        // Use D3 to animate the stats container
         if (statsElement) {
-            statsElement.style.display = 'flex';
-            statsElement.style.opacity = '1';
+            d3.select(statsElement)
+                .style('opacity', 0)
+                .style('transform', 'translateY(10px)')
+                .transition()
+                .duration(400)
+                .delay(100)
+                .ease(d3.easeQuadOut)
+                .style('opacity', 1)
+                .style('transform', 'translateY(0px)');
         }
+        
+        // Animate individual graph elements
+        this.animateGraphElementsIn();
     }
     
     /**
-     * No animation for graph elements - removed
+     * Animate individual graph elements when first creating the graph
      */
     animateGraphElementsIn() {
-        // No animations - elements are already visible
-        return;
+        const container = document.getElementById('two-week-water-level-graph-svg');
+        if (!container) return;
+        
+        const svg = d3.select(container).select('svg');
+        if (svg.empty()) return;
+        
+        const g = svg.select('g');
+        
+        // Animate grid lines
+        g.selectAll('.grid-line')
+            .style('opacity', 0)
+            .transition()
+            .duration(300)
+            .delay((d, i) => i * 20)
+            .ease(d3.easeQuadOut)
+            .style('opacity', 1);
+        
+        // Animate warning level lines
+        g.selectAll('.warning-level-line')
+            .style('opacity', 0)
+            .style('stroke-dashoffset', '20px')
+            .transition()
+            .duration(500)
+            .delay(200)
+            .ease(d3.easeQuadOut)
+            .style('opacity', 0.8)
+            .style('stroke-dashoffset', '0px');
+        
+        // Animate warning level labels
+        g.selectAll('.warning-level-label, .warning-level-label-bg')
+            .style('opacity', 0)
+            .transition()
+            .duration(300)
+            .delay(400)
+            .ease(d3.easeQuadOut)
+            .style('opacity', 1);
+        
+        // Animate main water line with path drawing effect
+        const waterLine = g.select('.two-week-water-line');
+        if (!waterLine.empty()) {
+            const totalLength = waterLine.node().getTotalLength();
+            waterLine
+                .style('stroke-dasharray', totalLength + ' ' + totalLength)
+                .style('stroke-dashoffset', totalLength)
+                .style('opacity', 1)
+                .transition()
+                .duration(800)
+                .delay(300)
+                .ease(d3.easeQuadInOut)
+                .style('stroke-dashoffset', 0)
+                .on('end', function() {
+                    // Remove dash array after animation
+                    d3.select(this).style('stroke-dasharray', 'none');
+                });
+        }
+        
+        // Animate data points with staggered entrance
+        g.selectAll('.data-point')
+            .style('opacity', 0)
+            .attr('r', 0)
+            .transition()
+            .duration(400)
+            .delay((d, i) => 600 + i * 50)
+            .ease(d3.easeBackOut.overshoot(1.2))
+            .style('opacity', 1)
+            .attr('r', d => d.isSelectedDate ? 6 : 3);
+        
+        // Animate selected date line
+        g.select('.selected-date-line')
+            .style('opacity', 0)
+            .transition()
+            .duration(400)
+            .delay(800)
+            .ease(d3.easeQuadOut)
+            .style('opacity', 0.7);
+        
+        // Animate axes
+        g.selectAll('.axis')
+            .style('opacity', 0)
+            .transition()
+            .duration(400)
+            .delay(100)
+            .ease(d3.easeQuadOut)
+            .style('opacity', 1);
+        
+        // Animate axis labels
+        g.selectAll('.axis-label')
+            .style('opacity', 0)
+            .transition()
+            .duration(400)
+            .delay(500)
+            .ease(d3.easeQuadOut)
+            .style('opacity', 1);
+        
+        // Animate legend
+        g.select('.two-week-graph-legend')
+            .style('opacity', 0)
+            .style('transform', 'translateX(20px)')
+            .transition()
+            .duration(400)
+            .delay(700)
+            .ease(d3.easeQuadOut)
+            .style('opacity', 1)
+            .style('transform', 'translateX(0px)');
     }
     
     /**
-     * Update graph data immediately without transitions
+     * Animate transition between different data sets
      */
     animateGraphTransition(data, sensorName, selectedDate, warningLevelsData, selectedSensor) {
         const container = document.getElementById('two-week-water-level-graph-svg');
@@ -185,12 +309,238 @@ class TwoWeekWaterLevelGraph {
             return;
         }
         
-        // Store current data for reference
+        // Store current data for comparison
         this.currentData = data;
-        this.lastSelectedDate = selectedDate;
         
-        // Just re-render the entire graph immediately
-        this.renderTwoWeekGraph(data, sensorName, selectedDate, warningLevelsData, selectedSensor);
+        // Get scales and dimensions (reuse from renderTwoWeekGraph)
+        const margin = { top: 20, right: 120, bottom: 80, left: 80 };
+        const containerWidth = Math.min(container.offsetWidth || 800, 900);
+        const width = containerWidth - margin.left - margin.right;
+        const height = 350 - margin.top - margin.bottom;
+        
+        const g = svg.select('g');
+        
+        // Get warning level values for domain calculation
+        const warningLevelValues = this.getWarningLevelValues(warningLevelsData, selectedSensor);
+        
+        // Create new scales
+        const xScale = d3.scaleTime()
+            .domain(d3.extent(data, d => d.date))
+            .range([0, width]);
+        
+        const dataExtent = d3.extent(data, d => d.value);
+        const yMin = Math.min(dataExtent[0] || 0, ...warningLevelValues);
+        const yMax = Math.max(dataExtent[1] || 0, ...warningLevelValues);
+        const padding = (yMax - yMin) * 0.1;
+        
+        const yScale = d3.scaleLinear()
+            .domain([yMin - padding, yMax + padding])
+            .nice()
+            .range([height, 0]);
+        
+        // Create line generator
+        const line = d3.line()
+            .x(d => xScale(d.date))
+            .y(d => yScale(d.value))
+            .curve(d3.curveMonotoneX);
+        
+        // Animate main line transition with morphing effect
+        const waterLine = g.select('.two-week-water-line');
+        if (!waterLine.empty()) {
+            waterLine
+                .transition()
+                .duration(600)
+                .ease(d3.easeQuadInOut)
+                .attr('d', line(data))
+                .style('stroke-width', '4px')
+                .transition()
+                .duration(200)
+                .ease(d3.easeQuadOut)
+                .style('stroke-width', '3px');
+        }
+        
+        // Enhanced data points animation with better enter/exit/update pattern
+        const points = g.selectAll('.data-point')
+            .data(data, d => d.dateStr);
+        
+        // Remove old points with shrinking animation
+        points.exit()
+            .transition()
+            .duration(300)
+            .ease(d3.easeQuadIn)
+            .attr('r', 0)
+            .style('opacity', 0)
+            .remove();
+        
+        // Add new points with growing animation
+        const newPoints = points.enter()
+            .append('circle')
+            .attr('class', 'data-point')
+            .attr('cx', d => xScale(d.date))
+            .attr('cy', d => yScale(d.value))
+            .attr('r', 0)
+            .style('fill', d => d.color)
+            .style('stroke', 'white')
+            .style('stroke-width', d => d.isSelectedDate ? 3 : 1)
+            .style('cursor', 'pointer')
+            .style('opacity', 0)
+            .on('mouseover', (event, d) => {
+                this.showGraphTooltip(event, d);
+                // Add hover effect
+                d3.select(event.target)
+                    .transition()
+                    .duration(150)
+                    .attr('r', d => (d.isSelectedDate ? 8 : 5));
+            })
+            .on('mouseout', (event, d) => {
+                this.hideGraphTooltip();
+                // Remove hover effect
+                d3.select(event.target)
+                    .transition()
+                    .duration(150)
+                    .attr('r', d => (d.isSelectedDate ? 6 : 3));
+            });
+        
+        // Animate new points in with staggered effect
+        newPoints
+            .transition()
+            .duration(400)
+            .delay((d, i) => i * 30 + 200)
+            .ease(d3.easeBackOut.overshoot(1.1))
+            .attr('r', d => d.isSelectedDate ? 6 : 3)
+            .style('opacity', 1);
+        
+        // Update existing points with smooth transitions
+        points
+            .transition()
+            .duration(500)
+            .ease(d3.easeQuadInOut)
+            .attr('cx', d => xScale(d.date))
+            .attr('cy', d => yScale(d.value))
+            .style('fill', d => d.color)
+            .attr('r', d => d.isSelectedDate ? 6 : 3)
+            .style('stroke-width', d => d.isSelectedDate ? 3 : 1);
+        
+        // Update selected date line with smooth transition
+        const selectedData = data.find(d => d.isSelectedDate);
+        const selectedDateLineColor = selectedData ? selectedData.color : '#ff6b6b';
+        const selectedDateX = xScale(selectedDate);
+        
+        const selectedDateLine = g.select('.selected-date-line');
+        if (!selectedDateLine.empty()) {
+            selectedDateLine
+                .transition()
+                .duration(500)
+                .ease(d3.easeQuadInOut)
+                .attr('x1', selectedDateX)
+                .attr('x2', selectedDateX)
+                .style('stroke', selectedDateLineColor)
+                .style('opacity', 0.9)
+                .transition()
+                .duration(200)
+                .ease(d3.easeQuadOut)
+                .style('opacity', 0.7);
+        }
+        
+        // Update axes with smooth transitions
+        const xAxis = g.selectAll('.axis').filter(function() {
+            return d3.select(this).attr('transform') === `translate(0,${height})`;
+        });
+        const yAxis = g.selectAll('.axis').filter(function() {
+            return !d3.select(this).attr('transform') || d3.select(this).attr('transform') === 'translate(0,0)';
+        });
+        
+        xAxis.transition()
+            .duration(500)
+            .ease(d3.easeQuadInOut)
+            .call(d3.axisBottom(xScale).tickFormat(d3.timeFormat('%m/%d')));
+        
+        yAxis.transition()
+            .duration(500)
+            .ease(d3.easeQuadInOut)
+            .call(d3.axisLeft(yScale));
+        
+        // Animate grid line updates
+        const verticalGridLines = g.selectAll('.grid-line').filter(function() {
+            return d3.select(this).attr('y1') === '0';
+        });
+        const horizontalGridLines = g.selectAll('.grid-line').filter(function() {
+            return d3.select(this).attr('y1') !== '0';
+        });
+        
+        verticalGridLines.transition()
+            .duration(500)
+            .ease(d3.easeQuadInOut)
+            .attr('x1', d => xScale(d))
+            .attr('x2', d => xScale(d));
+        
+        horizontalGridLines.transition()
+            .duration(500)
+            .ease(d3.easeQuadInOut)
+            .attr('y1', d => yScale(d))
+            .attr('y2', d => yScale(d));
+        
+        // Re-render warning level lines and legend with smooth transitions
+        const warningLevelElements = g.selectAll('.warning-level-line, .warning-level-label, .warning-level-label-bg');
+        
+        // Fade out old warning level elements
+        warningLevelElements
+            .transition()
+            .duration(250)
+            .ease(d3.easeQuadIn)
+            .style('opacity', 0)
+            .remove();
+        
+        // Add new warning level lines after a short delay
+        setTimeout(() => {
+            this.addWarningLevelLines(g, yScale, width, warningLevelsData, selectedSensor);
+            
+            // Animate new warning level elements in
+            g.selectAll('.warning-level-line')
+                .style('opacity', 0)
+                .style('stroke-dashoffset', '10px')
+                .transition()
+                .duration(400)
+                .ease(d3.easeQuadOut)
+                .style('opacity', 0.8)
+                .style('stroke-dashoffset', '0px');
+            
+            g.selectAll('.warning-level-label, .warning-level-label-bg')
+                .style('opacity', 0)
+                .transition()
+                .duration(300)
+                .delay(200)
+                .ease(d3.easeQuadOut)
+                .style('opacity', 1);
+        }, 250);
+        
+        // Handle legend transition
+        const existingLegend = g.select('.two-week-graph-legend');
+        if (!existingLegend.empty()) {
+            existingLegend
+                .transition()
+                .duration(250)
+                .ease(d3.easeQuadIn)
+                .style('opacity', 0)
+                .style('transform', 'translateX(10px)')
+                .remove();
+        }
+        
+        // Add new legend after delay
+        setTimeout(() => {
+            this.addLegend(g, width, height, warningLevelsData, selectedSensor, data);
+            
+            // Animate legend in
+            g.select('.two-week-graph-legend')
+                .style('opacity', 0)
+                .style('transform', 'translateX(10px)')
+                .transition()
+                .duration(400)
+                .delay(100)
+                .ease(d3.easeQuadOut)
+                .style('opacity', 1)
+                .style('transform', 'translateX(0px)');
+        }, 250);
     }
     
     /**

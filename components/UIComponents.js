@@ -187,12 +187,12 @@ class UIComponents {
         legend.innerHTML = '';
         legend.appendChild(legendTitle);
         
-        // Always add Normal level
+        // Add Normal level with gradient explanation
         const normalItem = document.createElement('div');
         normalItem.className = 'legend-item';
         normalItem.innerHTML = `
             <div class="legend-color level-normal"></div>
-            <span>Normal</span>
+            <span>Normal (shades indicate deviation from yearly average)</span>
         `;
         legend.appendChild(normalItem);
         

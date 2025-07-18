@@ -99,8 +99,25 @@ class Calendar {
             const waterData = this.waterLevels[dateKey];
             
             if (waterData && waterData.level) {
-                dayElement.classList.add(`level-${waterData.level}`);
-                dayElement.dataset.level = waterData.level;
+                const level = waterData.level;
+                
+                // Handle both string and object level types
+                if (typeof level === 'object' && level.isNormal) {
+                    // Continuous normal level with deviation
+                    dayElement.classList.add('level-normal');
+                    dayElement.dataset.level = 'normal';
+                    dayElement.dataset.deviation = level.deviation.toFixed(1);
+                    
+                    // Apply continuous color based on deviation
+                    const color = this.calculateNormalColor(level.deviation);
+                    dayElement.style.backgroundColor = color;
+                } else {
+                    // Standard warning levels or simple normal
+                    const levelClass = typeof level === 'string' ? level : level.className;
+                    dayElement.classList.add(`level-${levelClass}`);
+                    dayElement.dataset.level = levelClass;
+                }
+                
                 dayElement.dataset.value = waterData.value.toFixed(1);
             } else {
                 dayElement.classList.add('level-no-data');
@@ -203,13 +220,33 @@ class Calendar {
             const dateKey = dayElement.dataset.date;
             const waterData = waterLevels[dateKey];
             
-            // Clear previous level classes
-            dayElement.className = dayElement.className.replace(/level-\w+/g, '').trim();
+            // Clear previous level classes and inline styles
+            dayElement.className = dayElement.className
+                .replace(/level-\w+(-\w+)*(-\w+)*/g, '')
+                .trim();
             dayElement.classList.add('calendar-day');
+            dayElement.style.backgroundColor = ''; // Clear inline styles
             
             if (waterData && waterData.level) {
-                dayElement.classList.add(`level-${waterData.level}`);
-                dayElement.dataset.level = waterData.level;
+                const level = waterData.level;
+                
+                // Handle both string and object level types
+                if (typeof level === 'object' && level.isNormal) {
+                    // Continuous normal level with deviation
+                    dayElement.classList.add('level-normal');
+                    dayElement.dataset.level = 'normal';
+                    dayElement.dataset.deviation = level.deviation.toFixed(1);
+                    
+                    // Apply continuous color based on deviation
+                    const color = this.calculateNormalColor(level.deviation);
+                    dayElement.style.backgroundColor = color;
+                } else {
+                    // Standard warning levels or simple normal
+                    const levelClass = typeof level === 'string' ? level : level.className;
+                    dayElement.classList.add(`level-${levelClass}`);
+                    dayElement.dataset.level = levelClass;
+                }
+                
                 dayElement.dataset.value = waterData.value.toFixed(1);
             } else {
                 dayElement.classList.add('level-no-data');
@@ -217,6 +254,43 @@ class Calendar {
                 dayElement.dataset.value = 'No data';
             }
         });
+    }
+
+    /**
+     * Calculate continuous blue color based on deviation from yearly average
+     */
+    calculateNormalColor(deviation) {
+        // Clamp deviation to reasonable range (-50% to +50%)
+        const clampedDeviation = Math.max(-50, Math.min(50, deviation));
+        
+        // Use a more neutral blue base color
+        const baseR = 30;   
+        const baseG = 120;  
+        const baseB = 200;  
+        const baseAlpha = 0.85;
+        
+        // Calculate more subtle color variations
+        let r, g, b, alpha;
+        
+        if (clampedDeviation >= 0) {
+            // Above average: slightly darker blue (reduce variation)
+            const factor = 1 - (clampedDeviation / 50) * 0.2; // Reduced from 0.4 to 0.2
+            r = Math.max(20, Math.round(baseR * factor));
+            g = Math.max(80, Math.round(baseG * factor)); 
+            b = Math.max(160, Math.round(baseB * factor));
+            alpha = Math.min(0.95, baseAlpha + (clampedDeviation / 50) * 0.1);
+        } else {
+            // Below average: slightly lighter blue (more subtle)
+            const lightnessFactor = 1 + Math.abs(clampedDeviation / 50) * 0.6; // Reduced from 1.2 to 0.6
+            r = Math.min(120, Math.round(baseR * lightnessFactor));
+            g = Math.min(160, Math.round(baseG * lightnessFactor));
+            b = Math.min(240, Math.round(baseB * lightnessFactor));
+            
+            // Less aggressive alpha reduction
+            alpha = Math.max(0.5, baseAlpha - Math.abs(clampedDeviation / 50) * 0.35); // Reduced from 0.6 to 0.35
+        }
+        
+        return `rgba(${r}, ${g}, ${b}, ${alpha})`;
     }
 
     /**
@@ -264,7 +338,13 @@ class Calendar {
         if (level === 'no-data') {
             levelText = 'No Data';
         } else if (level === 'normal') {
-            levelText = 'Normal';
+            if (element.dataset.deviation) {
+                const deviation = parseFloat(element.dataset.deviation);
+                const sign = deviation >= 0 ? '+' : '';
+                levelText = `Normal (${sign}${deviation.toFixed(1)}% from avg)`;
+            } else {
+                levelText = 'Normal';
+            }
         }
 
         return {

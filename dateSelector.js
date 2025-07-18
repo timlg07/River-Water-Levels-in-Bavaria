@@ -307,8 +307,8 @@ class DateSelector {
     }
 
     // Backward compatibility method for warning level calculation
-    getWarningLevel(waterLevelValue, sensorId) {
-        return this.dataService.getWarningLevel(waterLevelValue, sensorId);
+    getWarningLevel(waterLevelValue, sensorId, yearlyAverage = null) {
+        return this.dataService.getWarningLevel(waterLevelValue, sensorId, yearlyAverage);
     }
 
     /**

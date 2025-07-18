@@ -219,7 +219,7 @@
 
 /* Water level colors */
 .level-normal {
-    background-color: rgba(33, 150, 243, 0.85); /* Blue - normal water level */
+    background-color: rgba(30, 120, 200, 0.85); /* More neutral blue - normal water level (fallback) */
 }
 
 .level-warning1 {

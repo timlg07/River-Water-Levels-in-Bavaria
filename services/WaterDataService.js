@@ -162,12 +162,24 @@ class WaterDataService {
                 if (dateKey && waterLevel !== null && waterLevel !== undefined && !isNaN(waterLevel)) {
                     processedData[dateKey] = {
                         value: parseFloat(waterLevel),
-                        level: this.getWarningLevel(parseFloat(waterLevel), sensorId)
+                        level: null // Will be set after calculating yearly average
                     };
                 }
             });
             
             console.log(`Processed ${Object.keys(processedData).length} measurements for ${sensorName}`);
+            
+            // Calculate yearly average and update levels
+            const yearlyAverage = this.calculateYearlyAverage(processedData);
+            console.log(`Yearly average for ${sensorName}:`, yearlyAverage);
+            
+            // Update levels with yearly average consideration
+            Object.keys(processedData).forEach(dateKey => {
+                const data = processedData[dateKey];
+                data.level = this.getWarningLevel(data.value, sensorId, yearlyAverage);
+                data.yearlyAverage = yearlyAverage; // Store for reference
+            });
+            
         } else {
             console.log(`No valid measurements array found for ${sensorName}`);
             return this.generateSampleData(year);
@@ -188,6 +200,7 @@ class WaterDataService {
      */
     generateSampleData(year) {
         const sampleData = {};
+        const baseYearlyAverage = 180; // Base average for sample data
         
         // Generate data for the entire year
         for (let month = 0; month < 12; month++) {
@@ -204,7 +217,8 @@ class WaterDataService {
                 
                 sampleData[dateKey] = {
                     value: value,
-                    level: this.getWarningLevel(value, null) // null sensorId for sample data
+                    level: this.getWarningLevel(value, null, baseYearlyAverage), // Use yearly average for sample data
+                    yearlyAverage: baseYearlyAverage
                 };
             }
         }
@@ -213,9 +227,23 @@ class WaterDataService {
     }
 
     /**
-     * Determine warning level based on water level value and sensor thresholds
+     * Calculate yearly average for a sensor's water level data
      */
-    getWarningLevel(waterLevelValue, sensorId) {
+    calculateYearlyAverage(processedData) {
+        const values = Object.values(processedData)
+            .filter(data => data && data.value && !isNaN(data.value))
+            .map(data => data.value);
+        
+        if (values.length === 0) return null;
+        
+        const sum = values.reduce((acc, val) => acc + val, 0);
+        return sum / values.length;
+    }
+
+    /**
+     * Determine warning level and normal intensity based on water level value and sensor thresholds
+     */
+    getWarningLevel(waterLevelValue, sensorId, yearlyAverage = null) {
         // Return 'no-data' for invalid values
         if (!waterLevelValue || isNaN(waterLevelValue)) {
             return 'no-data';
@@ -225,6 +253,10 @@ class WaterDataService {
         const sensorWarningLevels = this.warningLevelsData?.sensors?.[sensorId]?.warningLevels;
         
         if (!sensorWarningLevels) {
+            // If no warning levels defined, determine normal intensity if yearly average is available
+            if (yearlyAverage !== null) {
+                return this.getNormalIntensity(waterLevelValue, yearlyAverage);
+            }
             return 'normal'; // Default if no warning levels defined
         }
         
@@ -242,8 +274,65 @@ class WaterDataService {
             }
         }
         
-        // If below all warning levels, it's normal
+        // If below all warning levels, determine normal intensity based on yearly average
+        if (yearlyAverage !== null) {
+            return this.getNormalIntensity(waterLevelValue, yearlyAverage);
+        }
         return 'normal';
+    }
+
+    /**
+     * Get normal intensity class based on deviation from yearly average
+     */
+    getNormalIntensity(waterLevelValue, yearlyAverage) {
+        if (!yearlyAverage || !waterLevelValue) return 'normal';
+        
+        const deviation = waterLevelValue - yearlyAverage;
+        const percentageDeviation = (deviation / yearlyAverage) * 100;
+        
+        // Return normal with deviation data for continuous coloring
+        return {
+            className: 'normal',
+            deviation: percentageDeviation,
+            isNormal: true
+        };
+    }
+
+    /**
+     * Calculate continuous blue color based on deviation from yearly average
+     */
+    calculateNormalColor(deviation) {
+        // Clamp deviation to reasonable range (-50% to +50%)
+        const clampedDeviation = Math.max(-50, Math.min(50, deviation));
+        
+        // Use a more neutral blue base color
+        const baseR = 30;   
+        const baseG = 120;  
+        const baseB = 200;  
+        const baseAlpha = 0.85;
+        
+        // Calculate more subtle color variations
+        let r, g, b, alpha;
+        
+        if (clampedDeviation >= 0) {
+            // Above average: slightly darker blue (reduce variation)
+            const factor = 1 - (clampedDeviation / 50) * 0.2; // Reduced from 0.4 to 0.2
+            r = Math.max(20, Math.round(baseR * factor));
+            g = Math.max(80, Math.round(baseG * factor)); 
+            b = Math.max(160, Math.round(baseB * factor));
+            alpha = Math.min(0.95, baseAlpha + (clampedDeviation / 50) * 0.1);
+        } else {
+            // Below average: slightly lighter blue (more subtle)
+            const lightnessFactor = 1 + Math.abs(clampedDeviation / 50) * 0.6; // Reduced from 1.2 to 0.6
+            r = Math.min(120, Math.round(baseR * lightnessFactor));
+            g = Math.min(160, Math.round(baseG * lightnessFactor));
+            b = Math.min(240, Math.round(baseB * lightnessFactor));
+            
+            // Less aggressive alpha reduction
+            alpha = Math.max(0.5, baseAlpha - Math.abs(clampedDeviation / 50) * 0.35); // Reduced from 0.6 to 0.35
+        }
+        
+        return `rgba(${r}, ${g}, ${b}, ${alpha})`;
     }
 
     /**

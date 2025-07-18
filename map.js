@@ -867,8 +867,7 @@ function getWaterBodyCenter(geometry) {
     let pointCount = 0;
     
     if (geometry.type === "LineString") {
-        const coords = geometry.coordinates;
-        coords.forEach(coord => {
+        geometry.coordinates.forEach(coord => {
             const projected = projection(coord);
             if (projected) {
                 centerX += projected[0];
@@ -877,18 +876,18 @@ function getWaterBodyCenter(geometry) {
             }
         });
     } else if (geometry.type === "MultiLineString") {
-        const coords = geometry.coordinates[0]; // First line string
-        coords.forEach(coord => {
-            const projected = projection(coord);
-            if (projected) {
-                centerX += projected[0];
-                centerY += projected[1];
-                pointCount++;
-            }
-        });
+        geometry.coordinates.forEach(line =>
+            line.forEach(coord => {
+                const projected = projection(coord);
+                if (projected) {
+                    centerX += projected[0];
+                    centerY += projected[1];
+                    pointCount++;
+                }
+            })
+        );
     } else if (geometry.type === "Polygon") {
-        const coords = geometry.coordinates[0]; // Exterior ring
-        coords.forEach(coord => {
+        geometry.coordinates[0].forEach(coord => {
             const projected = projection(coord);
             if (projected) {
                 centerX += projected[0];
@@ -897,8 +896,7 @@ function getWaterBodyCenter(geometry) {
             }
         });
     } else if (geometry.type === "MultiPolygon") {
-        const coords = geometry.coordinates[0][0]; // First polygon's exterior ring
-        coords.forEach(coord => {
+        geometry.coordinates[0][0].forEach(coord => {
             const projected = projection(coord);
             if (projected) {
                 centerX += projected[0];

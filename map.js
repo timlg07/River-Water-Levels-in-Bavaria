@@ -135,11 +135,13 @@ async function addRiversFromGeoJSON(lod = currentLOD) {
                     (Array.isArray(d.geometry.coordinates[0]) ? d.geometry.coordinates.length : 1) : 0;
                 const riverLength = (d.properties.Shape_Length || -1) / 1000; // Convert to kilometers
                 const segmentCount = d.properties.segmentCount || 1;
+                const closestStation = this.dataset.closestStation ? 
+                    stationData.find(station => station.id === this.dataset.closestStation).displayName : null;
                 
                 let tooltipText = `
                         <p><strong>${name}</strong>
                         <br><em>(${featureType})</em>
-                        ${this.dataset.closestStation ? `<br>Closest Station: ${this.dataset.closestStation}` : ''}`;
+                        ${closestStation ? `<br>Closest Station: ${closestStation}` : ''}`;
 
                 if (riverColoringEnabled && this.dataset.warningLevel) {
                     let warningText = 'Normal';
@@ -215,13 +217,15 @@ async function addRiversFromGeoJSON(lod = currentLOD) {
                     (Array.isArray(d.geometry.coordinates[0]) ? d.geometry.coordinates.length : 1) : 0;
                 const lakeArea = (d.properties.AREA_GEO || -1) / 1e6; // Convert to square kilometers
                 const segmentCount = d.properties.segmentCount || 1;
+                const closestStation = this.dataset.closestStation ? 
+                    stationData.find(station => station.id === this.dataset.closestStation).displayName : null;
 
                 let tooltipText = `
                         <p>
                         <strong>${name}</strong>
                         <br><em>(${featureType})</em>
                         <br>Lake Area: ${lakeArea.toFixed(2)} km²
-                        ${this.dataset.closestStation ? `<br>Closest Station: ${this.dataset.closestStation}` : ''}
+                        ${closestStation ? `<br>Closest Station: ${closestStation}` : ''}
                         </p>`;
 
                 if (riverColoringEnabled && this.dataset.warningLevel) {

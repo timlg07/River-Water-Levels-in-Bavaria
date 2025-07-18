@@ -305,7 +305,7 @@ async function changeLevelOfDetail() {
             await addWaterLevelStations();
             // water body colors
             initWaterBodyStationRelationships();
-            updateWaterBodyColors();
+            updateRiverWarningLevels();
         } catch (error) {
             console.error('Error changing LOD:', error);
             updateLODInfo('Error');
@@ -742,19 +742,19 @@ window.updateStationColors = updateStationColors;
 window.addEventListener('waterDataLoaded', function() {
     console.log('Water data loaded, updating current measurements and adding stations...');
     updateCurrentMeasurements();
-    updateWaterBodyColors();
+    updateRiverWarningLevels();
 });
 
 window.addEventListener('dateSelected', function(e) {
     updateCurrentMeasurements();
     updateStationColors();
-    updateWaterBodyColors();
+    updateRiverWarningLevels();
 });
 
 window.addEventListener('sensorChanged', function(e) {
     console.log(`Sensor changed to: `, e);
     updateStationSelection(e.detail.selectedSensorId);
-    updateWaterBodyColors();
+    updateRiverWarningLevels();
 });
 
 // Function to populate currentMeasurementsByStationId map with current date measurements
@@ -819,64 +819,9 @@ function updateCurrentMeasurements() {
 
 // Function to calculate distance between two points (in projected coordinates)
 function calculateDistance(point1, point2) {
-    return Math.sqrt(
-        Math.pow(point2.x - point1.x, 2) + 
-        Math.pow(point2.y - point1.y, 2)
-    );
-}
-
-// Function to get the center point of a water body geometry
-function getWaterBodyCenter(geometry) {
-    let centerX = 0;
-    let centerY = 0;
-    let pointCount = 0;
-    
-    if (geometry.type === "LineString") {
-        geometry.coordinates.forEach(coord => {
-            const projected = projection(coord);
-            if (projected) {
-                centerX += projected[0];
-                centerY += projected[1];
-                pointCount++;
-            }
-        });
-    } else if (geometry.type === "MultiLineString") {
-        geometry.coordinates.forEach(line =>
-            line.forEach(coord => {
-                const projected = projection(coord);
-                if (projected) {
-                    centerX += projected[0];
-                    centerY += projected[1];
-                    pointCount++;
-                }
-            })
-        );
-    } else if (geometry.type === "Polygon") {
-        geometry.coordinates[0].forEach(coord => {
-            const projected = projection(coord);
-            if (projected) {
-                centerX += projected[0];
-                centerY += projected[1];
-                pointCount++;
-            }
-        });
-    } else if (geometry.type === "MultiPolygon") {
-        geometry.coordinates[0][0].forEach(coord => {
-            const projected = projection(coord);
-            if (projected) {
-                centerX += projected[0];
-                centerY += projected[1];
-                pointCount++;
-            }
-        });
-    }
-    
-    if (pointCount === 0) return null;
-    
-    return {
-        x: centerX / pointCount,
-        y: centerY / pointCount
-    };
+    const dx = point2.x - point1.x;
+    const dy = point2.y - point1.y;
+    return Math.sqrt(dx * dx + dy * dy);
 }
 
 const maxDistance = 60; // Maximum distance to consider for closest station
@@ -898,40 +843,78 @@ function getClosestStationForWaterBody(waterBodyName, waterBodyGeometry) {
         return null; // No stations have valid measurements
     }
     
-    // For multiple stations with data, find the closest one to the water body center
-    const waterBodyCenter = getWaterBodyCenter(waterBodyGeometry);
-    if (!waterBodyCenter) return null;
+    // Get all points from the water body geometry
+    const waterBodyPoints = getAllGeometryPoints(waterBodyGeometry);
+    if (waterBodyPoints.length === 0) return null;
     
-    let closestStation = stationsWithData[0];
-    let closestDistance = calculateDistance(waterBodyCenter, closestStation);
+    // For each station, find the minimum distance to any point of the water body
+    let closestStation = null;
+    let minDistance = Infinity;
     
-    for (let i = 1; i < stationsWithData.length; i++) {
-        const station = stationsWithData[i];
-        const distance = calculateDistance(waterBodyCenter, station);
+    stationsWithData.forEach(station => {
+        let stationMinDistance = Infinity;
         
-        if (distance < closestDistance) {
-            closestDistance = distance;
+        // Check distance from this station to every point of the water body
+        waterBodyPoints.forEach(point => {
+            const distance = calculateDistance(point, station);
+            if (distance < stationMinDistance) {
+                stationMinDistance = distance;
+            }
+        });
+        
+        // If this station is closer than any previous station, update the closest
+        if (stationMinDistance < minDistance) {
+            minDistance = stationMinDistance;
             closestStation = station;
         }
-    }
+    });
     
     if (window.debug) {
-        console.log(`Water body ${waterBodyName} using closest station: ${closestStation.name} (distance: ${closestDistance.toFixed(2)})`);
+        console.log(`Water body ${waterBodyName} using closest station: ${closestStation.name} (min distance: ${minDistance.toFixed(2)})`);
     }
     
-    if (closestDistance > maxDistance) {
-        console.warn(`Closest station ${closestStation.name} is too far from water body ${waterBodyName} (${closestDistance.toFixed(2)} > ${maxDistance})`);
+    if (minDistance > maxDistance) {
+        console.warn(`Closest station ${closestStation.name} is too far from water body ${waterBodyName} (${minDistance.toFixed(2)} > ${maxDistance})`);
         return null; // Closest station is too far away
     }
     
     return closestStation;
 }
 
+// Helper function to extract all points from a geometry and project them
+function getAllGeometryPoints(geometry) {
+    const points = [];
+    
+    function addProjectedPoints(coordinates) {
+        coordinates.forEach(coord => {
+            const projected = projection(coord);
+            if (projected && !isNaN(projected[0]) && !isNaN(projected[1])) {
+                points.push({
+                    x: projected[0],
+                    y: projected[1]
+                });
+            }
+        });
+    }
+    
+    switch (geometry.type) {
+        case "LineString":
+            addProjectedPoints(geometry.coordinates);
+            break;
+            
+        case "MultiLineString":
+            geometry.coordinates.forEach(addProjectedPoints);
+            break;
+    }
+    
+    return points;
+}
+
 // Function to update water body colors based on closest station warning levels
-function updateWaterBodyColors() {
+function updateRiverWarningLevels() {
     if (!riverColoringEnabled) {
         // Reset to default colors when coloring is disabled
-        mapGroup.selectAll(".river").style("stroke", null).attr("data-warning-level", null);
+        mapGroup.selectAll(".river").attr("data-warning-level", null);
         return;
     }
     
@@ -957,11 +940,14 @@ async function toggleRiverColoring() {
         toggleButton.textContent = riverColoringEnabled ? 'Disable River Coloring' : 'Enable River Coloring';
     }
 
+    await addRiversFromGeoJSON();
+    await addWaterLevelStations();
+
     if (riverColoringEnabled) {
         initWaterBodyStationRelationships();
     }
     
-    updateWaterBodyColors();
+    updateRiverWarningLevels();
 }
 
 // Make the function globally available for external calls

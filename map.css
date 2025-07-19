@@ -213,7 +213,7 @@ body {
 }
 
 .station {
-    transition: all 0.3s ease;
+    transition: fill 0.3s ease;
     cursor: pointer;
 }
 

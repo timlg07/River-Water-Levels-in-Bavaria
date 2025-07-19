@@ -432,6 +432,8 @@ async function addWaterLevelStations() {
                 // Highlight the station with white color on hover
                 const sizes = window.currentStationSizes;
                 d3.select(this)
+                    .transition()
+                    .duration(200)
                     .attr("r", function() {
                         return this.dataset.selected === 'true' ? sizes.selected : sizes.hover;
                     })
@@ -472,6 +474,8 @@ async function addWaterLevelStations() {
                 // Reset station appearance to original warning level color
                 const sizes = window.currentStationSizes;
                 d3.select(this)
+                    .transition()
+                    .duration(200)
                     .attr("r", function() {
                         return this.dataset.selected === 'true' ? sizes.selected : sizes.base;
                     })

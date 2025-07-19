@@ -372,6 +372,7 @@ h1.graph-title {
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-direction: column;
     height: 400px;
     color: #586069;
     font-size: 16px;

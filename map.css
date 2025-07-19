@@ -17,6 +17,15 @@ body {
     width: 100%;
     height: 100%;
 }
+.map-footer {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+}
+.map-footer p {
+    margin: 0;
+}
 
 .map-tooltip {
     position: absolute;

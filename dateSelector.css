@@ -102,6 +102,120 @@
     text-overflow: ellipsis;
 }
 
+/* Custom dropdown styles */
+.dropdown-container {
+    position: relative;
+    width: 100%;
+}
+
+.dropdown-selected {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border: 2px solid #e1e4e8;
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    min-height: 42px;
+    box-sizing: border-box;
+}
+
+.dropdown-selected:hover {
+    border-color: #b3d9ff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.dropdown-selected:focus,
+.dropdown-selected.open {
+    outline: none;
+    border-color: #007acc;
+    box-shadow: 0 0 0 3px rgba(0, 122, 204, 0.15), 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.dropdown-arrow {
+    transition: transform 0.2s ease;
+    font-size: 12px;
+    color: #586069;
+}
+
+.dropdown-selected.open .dropdown-arrow {
+    transform: rotate(180deg);
+}
+
+.dropdown-content {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 2px solid #007acc;
+    border-top: none;
+    border-radius: 0 0 6px 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    display: none;
+    max-height: 200px;
+    overflow: hidden;
+}
+
+.dropdown-content.open {
+    display: block;
+}
+
+.dropdown-content input[type="text"] {
+    width: 100%;
+    padding: 8px 12px;
+    border: none;
+    border-bottom: 1px solid #e1e4e8;
+    font-size: 13px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.dropdown-content input[type="text"]:focus {
+    border-bottom-color: #007acc;
+}
+
+.dropdown-options {
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.dropdown-option {
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 13px;
+    border-bottom: 1px solid #f6f8fa;
+    transition: background-color 0.15s ease;
+}
+
+.dropdown-option:hover {
+    background-color: #f6f8fa;
+}
+
+.dropdown-option:last-child {
+    border-bottom: none;
+}
+
+.dropdown-option.selected {
+    background-color: #007acc;
+    color: white;
+}
+
+.dropdown-option.no-results {
+    color: #586069;
+    font-style: italic;
+    cursor: default;
+}
+
+.dropdown-option.no-results:hover {
+    background-color: transparent;
+}
+
 /* Animate button specific styles */
 .animate-button {
     display: flex;

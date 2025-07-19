@@ -44,8 +44,19 @@ class UIComponents {
                 <div class="control-group">
                     <label for="measuring-points">Measuring Points:</label>
                     <div class="sensor-selection">
-                        <input type="text" id="sensor-search" placeholder="Search sensors..." />
-                        <select id="measuring-points" size="5">
+                        <div class="dropdown-container">
+                            <div class="dropdown-selected" id="dropdown-selected">
+                                <span id="selected-text">Select a measuring point...</span>
+                                <span class="dropdown-arrow">▼</span>
+                            </div>
+                            <div class="dropdown-content" id="dropdown-content">
+                                <input type="text" id="sensor-search" placeholder="Search sensors..." />
+                                <div class="dropdown-options" id="dropdown-options">
+                                    <div class="dropdown-option" data-value="">Loading sensors...</div>
+                                </div>
+                            </div>
+                        </div>
+                        <select id="measuring-points" style="display: none;">
                             <option value="">Loading sensors...</option>
                         </select>
                     </div>
@@ -94,26 +105,40 @@ class UIComponents {
      */
     populateSensorDropdown(sensors, selectedSensorId = null) {
         const select = document.getElementById(this.config.sensorSelectId);
+        const dropdownOptions = document.getElementById('dropdown-options');
+        const dropdownSelected = document.getElementById('dropdown-selected');
+        const selectedText = document.getElementById('selected-text');
         const searchInput = document.getElementById(this.config.sensorSearchId);
         
-        if (!select) return;
+        if (!select || !dropdownOptions) return;
         
         this.availableSensors = sensors;
         this.selectedSensor = selectedSensorId;
         
         // Clear existing options
         select.innerHTML = '';
+        dropdownOptions.innerHTML = '';
         
         if (sensors.length === 0) {
+            // Update hidden select for compatibility
             const option = document.createElement('option');
             option.value = '';
             option.textContent = 'No sensors available';
             select.appendChild(option);
+            
+            // Update custom dropdown
+            const dropdownOption = document.createElement('div');
+            dropdownOption.className = 'dropdown-option no-results';
+            dropdownOption.textContent = 'No sensors available';
+            dropdownOptions.appendChild(dropdownOption);
+            
+            selectedText.textContent = 'No sensors available';
             return;
         }
         
-        // Add all sensors to dropdown
+        // Add all sensors to both dropdowns
         sensors.forEach(sensor => {
+            // Hidden select for compatibility
             const option = document.createElement('option');
             option.value = sensor.id;
             option.textContent = sensor.displayName;
@@ -121,53 +146,180 @@ class UIComponents {
                 option.selected = true;
             }
             select.appendChild(option);
+            
+            // Custom dropdown option
+            const dropdownOption = document.createElement('div');
+            dropdownOption.className = 'dropdown-option';
+            dropdownOption.dataset.value = sensor.id;
+            dropdownOption.textContent = sensor.displayName;
+            if (sensor.id === selectedSensorId) {
+                dropdownOption.classList.add('selected');
+                selectedText.textContent = sensor.displayName;
+            }
+            dropdownOptions.appendChild(dropdownOption);
         });
+        
+        // Set default text if no sensor is selected
+        if (!selectedSensorId) {
+            selectedText.textContent = 'Select a measuring point...';
+        }
+        
+        // Initialize dropdown functionality
+        this.initializeDropdown();
+    }
 
-        // Bind sensor search functionality
+    /**
+     * Initialize dropdown functionality
+     */
+    initializeDropdown() {
+        const dropdownSelected = document.getElementById('dropdown-selected');
+        const dropdownContent = document.getElementById('dropdown-content');
+        const searchInput = document.getElementById(this.config.sensorSearchId);
+        const dropdownOptions = document.getElementById('dropdown-options');
+        
+        if (!dropdownSelected || !dropdownContent) return;
+        
+        // Toggle dropdown on click
+        dropdownSelected.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isOpen = dropdownContent.classList.contains('open');
+            this.closeAllDropdowns();
+            
+            if (!isOpen) {
+                dropdownContent.classList.add('open');
+                dropdownSelected.classList.add('open');
+                if (searchInput) {
+                    searchInput.focus();
+                    searchInput.value = '';
+                    this.filterDropdownSensors('');
+                }
+            }
+        });
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', () => {
+            this.closeAllDropdowns();
+        });
+        
+        // Prevent dropdown from closing when clicking inside
+        dropdownContent.addEventListener('click', (e) => {
+            e.stopPropagation();
+        });
+        
+        // Handle search functionality
         if (searchInput) {
             searchInput.addEventListener('input', (e) => {
-                this.filterSensors(e.target.value);
+                this.filterDropdownSensors(e.target.value);
+            });
+            
+            // Prevent search input from triggering dropdown close
+            searchInput.addEventListener('click', (e) => {
+                e.stopPropagation();
             });
         }
-
-        // Bind sensor change event
-        select.addEventListener('change', (e) => {
-            if (e.target.value && this.onSensorChangeCallback) {
-                this.onSensorChangeCallback(e.target.value);
+        
+        // Handle option selection
+        dropdownOptions.addEventListener('click', (e) => {
+            if (e.target.classList.contains('dropdown-option') && !e.target.classList.contains('no-results')) {
+                const value = e.target.dataset.value;
+                const text = e.target.textContent;
+                this.selectDropdownOption(value, text);
             }
         });
     }
 
     /**
-     * Filter sensors based on search term
+     * Filter dropdown sensors based on search term
      */
-    filterSensors(searchTerm) {
-        const select = document.getElementById(this.config.sensorSelectId);
-        if (!select) return;
+    filterDropdownSensors(searchTerm) {
+        const dropdownOptions = document.getElementById('dropdown-options');
+        if (!dropdownOptions) return;
         
         const filteredSensors = this.availableSensors.filter(sensor => 
             sensor.displayName.toLowerCase().includes(searchTerm.toLowerCase())
         );
         
-        select.innerHTML = '';
+        dropdownOptions.innerHTML = '';
         
         if (filteredSensors.length === 0) {
-            const option = document.createElement('option');
-            option.value = '';
-            option.textContent = 'No matching sensors';
-            select.appendChild(option);
+            const dropdownOption = document.createElement('div');
+            dropdownOption.className = 'dropdown-option no-results';
+            dropdownOption.textContent = 'No matching sensors';
+            dropdownOptions.appendChild(dropdownOption);
             return;
         }
         
         filteredSensors.forEach(sensor => {
-            const option = document.createElement('option');
-            option.value = sensor.id;
-            option.textContent = sensor.displayName;
+            const dropdownOption = document.createElement('div');
+            dropdownOption.className = 'dropdown-option';
+            dropdownOption.dataset.value = sensor.id;
+            dropdownOption.textContent = sensor.displayName;
             if (sensor.id === this.selectedSensor) {
-                option.selected = true;
+                dropdownOption.classList.add('selected');
             }
-            select.appendChild(option);
+            dropdownOptions.appendChild(dropdownOption);
         });
+    }
+
+    /**
+     * Select a dropdown option
+     */
+    selectDropdownOption(value, text) {
+        const selectedText = document.getElementById('selected-text');
+        const select = document.getElementById(this.config.sensorSelectId);
+        const dropdownOptions = document.getElementById('dropdown-options');
+        
+        // Update display text
+        if (selectedText) {
+            selectedText.textContent = text;
+        }
+        
+        // Update hidden select for compatibility
+        if (select) {
+            select.value = value;
+        }
+        
+        // Update selected option styling
+        if (dropdownOptions) {
+            dropdownOptions.querySelectorAll('.dropdown-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            const selectedOption = dropdownOptions.querySelector(`[data-value="${value}"]`);
+            if (selectedOption) {
+                selectedOption.classList.add('selected');
+            }
+        }
+        
+        // Close dropdown
+        this.closeAllDropdowns();
+        
+        // Update internal state and trigger callback
+        this.selectedSensor = value;
+        if (value && this.onSensorChangeCallback) {
+            this.onSensorChangeCallback(value);
+        }
+    }
+
+    /**
+     * Close all dropdowns
+     */
+    closeAllDropdowns() {
+        const dropdownContent = document.getElementById('dropdown-content');
+        const dropdownSelected = document.getElementById('dropdown-selected');
+        
+        if (dropdownContent) {
+            dropdownContent.classList.remove('open');
+        }
+        if (dropdownSelected) {
+            dropdownSelected.classList.remove('open');
+        }
+    }
+
+    /**
+     * Filter sensors based on search term (legacy method for compatibility)
+     */
+    filterSensors(searchTerm) {
+        this.filterDropdownSensors(searchTerm);
     }
 
     /**
@@ -249,9 +401,35 @@ class UIComponents {
      */
     setSelectedSensor(sensorId) {
         const select = document.getElementById(this.config.sensorSelectId);
+        const selectedText = document.getElementById('selected-text');
+        const dropdownOptions = document.getElementById('dropdown-options');
+        
         if (select) {
             select.value = sensorId;
             this.selectedSensor = sensorId;
+        }
+        
+        // Update custom dropdown display
+        if (selectedText && sensorId) {
+            const sensor = this.availableSensors.find(s => s.id === sensorId);
+            if (sensor) {
+                selectedText.textContent = sensor.displayName;
+            }
+        } else if (selectedText) {
+            selectedText.textContent = 'Select a measuring point...';
+        }
+        
+        // Update selected option styling
+        if (dropdownOptions) {
+            dropdownOptions.querySelectorAll('.dropdown-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            if (sensorId) {
+                const selectedOption = dropdownOptions.querySelector(`[data-value="${sensorId}"]`);
+                if (selectedOption) {
+                    selectedOption.classList.add('selected');
+                }
+            }
         }
     }
 

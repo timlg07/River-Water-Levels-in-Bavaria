@@ -15,12 +15,11 @@ class WaterLevelGraph {
         const graphContainer = document.getElementById('water-level-graph');
         if (graphContainer) {
             graphContainer.innerHTML = `
-                <div class="water-level-graph-container">
-                    <div class="graph-header">
-                        <h2 class="graph-title" id="graph-title">Water Level Trends</h2>
-                        <p class="graph-subtitle" id="graph-subtitle">Select a measuring station to view annual water level data</p>
-                    </div>
                     <div class="graph-content" id="graph-content">
+                        <div class="graph-header">
+                            <h2 class="graph-title" id="graph-title">Water Level Trends</h2>
+                            <p class="graph-subtitle" id="graph-subtitle">Select a measuring station to view annual water level data</p>
+                        </div>
                         <div class="graph-loading" id="graph-loading">Loading water level data...</div>
                         <div class="water-level-graph" id="water-level-graph-svg" style="display: none;"></div>
                         <div class="graph-stats" id="graph-stats" style="display: none;">
@@ -36,13 +35,8 @@ class WaterLevelGraph {
                                 <span class="stat-value" id="stat-max">--</span>
                                 <span class="stat-label">Maximum (cm)</span>
                             </div>
-                            <div class="stat-item">
-                                <span class="stat-value" id="stat-measurements">--</span>
-                                <span class="stat-label">Measurements</span>
-                            </div>
                         </div>
                     </div>
-                </div>
             `;
         }
     }
@@ -182,7 +176,6 @@ class WaterLevelGraph {
         document.getElementById('stat-min').textContent = min.toFixed(1);
         document.getElementById('stat-avg').textContent = avg.toFixed(1);
         document.getElementById('stat-max').textContent = max.toFixed(1);
-        document.getElementById('stat-measurements').textContent = data.length;
     }
     
     renderGraph(currentYearData, yearlyAverageData, sensorName, year, selectedDate, 
@@ -192,15 +185,15 @@ class WaterLevelGraph {
         
         // Set up dimensions
         const margin = { top: 20, right: 120, bottom: 60, left: 80 };
-        const containerWidth = container.offsetWidth || 800;
+        const containerWidth = 1100;
         const width = containerWidth - margin.left - margin.right;
-        const height = 400 - margin.top - margin.bottom;
+        const height = 350 - margin.top - margin.bottom;
         
         // Create SVG
         const svg = d3.select(container)
             .append('svg')
             .attr('width', containerWidth)
-            .attr('height', 400);
+            .attr('height', 350);
             
         const g = svg.append('g')
             .attr('transform', `translate(${margin.left},${margin.top})`);

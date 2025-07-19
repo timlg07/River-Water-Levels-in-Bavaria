@@ -37,7 +37,7 @@ class UIComponents {
                         <label for="date-input">Date:</label>
                         <input type="date" id="date-input" value="${formattedDate}" />
                     </div>
-                    <div class="control-group">
+                    <div class="control-group control-group-no-label">
                         <button type="button" id="animate-btn" class="animate-button">
                             <span class="animate-text">▶ Animate</span>
                         </button>
@@ -55,7 +55,6 @@ class UIComponents {
                 
                 <div class="calendar-container">
                     <div class="calendar-title" id="calendar-title">Water Level History (${year})</div>
-                    <div class="data-indicator" id="data-indicator">Loading sensors...</div>
                     <div class="calendar-wrapper">
                         <div class="weekday-labels">
                             <div>Mon</div>
@@ -108,7 +107,6 @@ class UIComponents {
             option.value = '';
             option.textContent = 'No sensors available';
             select.appendChild(option);
-            this.updateDataIndicator('No sensors available');
             return;
         }
         
@@ -136,8 +134,6 @@ class UIComponents {
                 this.onSensorChangeCallback(e.target.value);
             }
         });
-
-        this.updateDataIndicator(`${sensors.length} sensors available`);
     }
 
     /**
@@ -187,15 +183,6 @@ class UIComponents {
         legend.innerHTML = '';
         legend.appendChild(legendTitle);
         
-        // Add Normal level with gradient explanation
-        const normalItem = document.createElement('div');
-        normalItem.className = 'legend-item';
-        normalItem.innerHTML = `
-            <div class="legend-color level-normal"></div>
-            <span>Normal (shades indicate deviation from yearly average)</span>
-        `;
-        legend.appendChild(normalItem);
-        
         // Add warning levels based on selected sensor
         if (selectedSensorId && warningLevelsData?.sensors?.[selectedSensorId]?.warningLevels) {
             const warningLevels = warningLevelsData.sensors[selectedSensorId].warningLevels;
@@ -218,19 +205,10 @@ class UIComponents {
                 }
             });
         }
-        
-        // Always add No Data level
-        const noDataItem = document.createElement('div');
-        noDataItem.className = 'legend-item';
-        noDataItem.innerHTML = `
-            <div class="legend-color level-no-data"></div>
-            <span>No Data</span>
-        `;
-        legend.appendChild(noDataItem);
     }
 
     /**
-     * Update the data indicator text
+     * Update the data indicator text (now optional since indicator may not exist)
      */
     updateDataIndicator(text) {
         const indicator = document.getElementById(this.config.dataIndicatorId);

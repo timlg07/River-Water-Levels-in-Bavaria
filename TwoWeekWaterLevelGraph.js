@@ -3,7 +3,7 @@
  * Displays water level data for ±2 weeks around the selected date
  */
 class TwoWeekWaterLevelGraph {
-    constructor(containerId = 'two-week-water-level-graph') {
+    constructor(containerId = 'two-week-graph-container') {
         this.containerId = containerId;
         this.currentGraphElements = {};
         this.tooltip = null;
@@ -21,25 +21,11 @@ class TwoWeekWaterLevelGraph {
     }
     
     createGraphContainer() {
-        let graphContainer = document.getElementById(this.containerId);
+        const graphContainer = document.getElementById(this.containerId);
         
-        // Create container if it doesn't exist
         if (!graphContainer) {
-            graphContainer = document.createElement('div');
-            graphContainer.id = this.containerId;
-            // Insert directly after the calendar container
-            const calendarContainer = document.querySelector('.calendar-container');
-            if (calendarContainer && calendarContainer.parentNode) {
-                calendarContainer.parentNode.insertBefore(graphContainer, calendarContainer.nextSibling);
-            } else {
-                // Fallback: insert after the main date selector container
-                const dateSelector = document.getElementById('date-selector');
-                if (dateSelector && dateSelector.parentNode) {
-                    dateSelector.parentNode.insertBefore(graphContainer, dateSelector.nextSibling);
-                } else {
-                    document.body.appendChild(graphContainer);
-                }
-            }
+            console.error(`Two Week Graph container '${this.containerId}' not found`);
+            return;
         }
         
         graphContainer.innerHTML = `
@@ -182,10 +168,10 @@ class TwoWeekWaterLevelGraph {
         this.currentData = data;
         
         // Get scales and dimensions (reuse from renderTwoWeekGraph)
-        const margin = { top: 20, right: 120, bottom: 80, left: 80 };
-        const containerWidth = Math.min(container.offsetWidth || 800, 900);
+        const margin = { top: 15, right: 80, bottom: 60, left: 60 };
+        const containerWidth = 600;
         const width = containerWidth - margin.left - margin.right;
-        const height = 350 - margin.top - margin.bottom;
+        const height = 300 - margin.top - margin.bottom;
         
         const g = svg.select('g');
         
@@ -431,16 +417,16 @@ class TwoWeekWaterLevelGraph {
         
         
         // Set up dimensions
-        const margin = { top: 20, right: 120, bottom: 80, left: 80 };
-        const containerWidth = Math.min(container.offsetWidth || 800, 900); // Limit max width
+        const margin = { top: 15, right: 80, bottom: 60, left: 60 };
+        const containerWidth = 630; // Fixed width for grid layout
         const width = containerWidth - margin.left - margin.right;
-        const height = 350 - margin.top - margin.bottom; // Slightly smaller height
+        const height = 300 - margin.top - margin.bottom; // Fixed height for grid layout
         
         // Create SVG
         const svg = d3.select(container)
             .append('svg')
             .attr('width', containerWidth)
-            .attr('height', 430);
+            .attr('height', 300);
             
         const g = svg.append('g')
             .attr('transform', `translate(${margin.left},${margin.top})`);
@@ -704,59 +690,59 @@ class TwoWeekWaterLevelGraph {
     addLegend(g, width, height, warningLevelsData, selectedSensor, data) {
         const legend = g.append('g')
             .attr('class', 'two-week-graph-legend')
-            .attr('transform', `translate(${width + 10}, 20)`);
+            .attr('transform', `translate(20, ${height + 40})`);
         
-        let legendYOffset = 0;
+        let legendXOffset = 0;
         
         // Add current data line legend
         const currentLegend = legend.append('g')
-            .attr('transform', `translate(0, ${legendYOffset})`);
+            .attr('transform', `translate(${legendXOffset}, 0)`);
         
         currentLegend.append('line')
             .attr('x1', 0)
-            .attr('x2', 20)
+            .attr('x2', 15)
             .attr('y1', 0)
             .attr('y2', 0)
             .style('stroke', '#0366d6')
-            .style('stroke-width', '3px');
+            .style('stroke-width', '2px');
         
         currentLegend.append('text')
-            .attr('x', 25)
+            .attr('x', 20)
             .attr('y', 0)
             .attr('dy', '0.35em')
-            .style('font-size', '12px')
+            .style('font-size', '11px')
             .style('fill', '#24292f')
             .text('Water Level');
         
-        legendYOffset += 20;
+        legendXOffset += 100;
         
         // Add selected date legend
         const selectedData = data.find(d => d.isSelectedDate);
         const selectedDateColor = selectedData ? selectedData.color : '#ff6b6b';
         
         const selectedDateLegend = legend.append('g')
-            .attr('transform', `translate(0, ${legendYOffset})`);
+            .attr('transform', `translate(${legendXOffset}, 0)`);
         
         selectedDateLegend.append('circle')
-            .attr('cx', 10)
+            .attr('cx', 8)
             .attr('cy', 0)
-            .attr('r', 6)
+            .attr('r', 4)
             .style('fill', selectedDateColor)
             .style('stroke', 'white')
-            .style('stroke-width', '3px');
+            .style('stroke-width', '2px');
         
         selectedDateLegend.append('text')
-            .attr('x', 25)
+            .attr('x', 18)
             .attr('y', 0)
             .attr('dy', '0.35em')
-            .style('font-size', '12px')
+            .style('font-size', '11px')
             .style('fill', '#24292f')
             .text('Selected Date');
         
-        legendYOffset += 25;
+        legendXOffset += 120;
         
         // Add warning levels to legend
-        this.addWarningLevelsToLegend(legend, legendYOffset, warningLevelsData, selectedSensor);
+        this.addWarningLevelsToLegend(legend, legendXOffset, warningLevelsData, selectedSensor);
     }
     
     /**
@@ -776,22 +762,22 @@ class TwoWeekWaterLevelGraph {
         const warningLevelConfig = [
             { 
                 key: 'meldestufe1', 
-                label: 'Level 1',
+                label: 'L1',
                 color: '#FFC107'
             },
             { 
                 key: 'meldestufe2', 
-                label: 'Level 2',
+                label: 'L2',
                 color: '#FF9800'
             },
             { 
                 key: 'meldestufe3', 
-                label: 'Level 3',
+                label: 'L3',
                 color: '#FF5722'
             },
             { 
                 key: 'meldestufe4', 
-                label: 'Level 4',
+                label: 'L4',
                 color: '#F44336'
             }
         ];
@@ -802,26 +788,26 @@ class TwoWeekWaterLevelGraph {
             const levelValue = sensorWarningLevels[config.key];
             if (levelValue !== null && levelValue !== undefined && !isNaN(levelValue)) {
                 const warningLevelLegend = legend.append('g')
-                    .attr('transform', `translate(0, ${currentOffset})`);
+                    .attr('transform', `translate(${currentOffset}, 0)`);
                 
                 warningLevelLegend.append('line')
                     .attr('x1', 0)
-                    .attr('x2', 20)
+                    .attr('x2', 15)
                     .attr('y1', 0)
                     .attr('y2', 0)
                     .style('stroke', config.color)
                     .style('stroke-width', '2px')
-                    .style('stroke-dasharray', '8,4');
+                    .style('stroke-dasharray', '4,2');
                 
                 warningLevelLegend.append('text')
-                    .attr('x', 25)
+                    .attr('x', 18)
                     .attr('y', 0)
                     .attr('dy', '0.35em')
-                    .style('font-size', '12px')
+                    .style('font-size', '10px')
                     .style('fill', '#24292f')
-                    .text(`${config.label} (${levelValue} cm)`);
+                    .text(`${config.label} (${levelValue})`);
                 
-                currentOffset += 18;
+                currentOffset += 70;
             }
         });
         

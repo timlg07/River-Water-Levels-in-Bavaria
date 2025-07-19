@@ -22,7 +22,6 @@
     gap: 5px;
     align-items: flex-start;
     justify-content: flex-start;
-    min-height: 80px; /* Ensures consistent baseline */
 }
 
 .control-group-no-label {

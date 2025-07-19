@@ -270,10 +270,10 @@ body {
 
 /** warning levels **/
 
-.river[data-warning-level="warning1"] {stroke: #f4c63d;}
-.river[data-warning-level="warning2"] {stroke: #d17905;}
-.river[data-warning-level="warning3"] {stroke: #f05b4f;}
-.river[data-warning-level="warning4"] {stroke: #d70206;}
+.river[data-warning-level="warning1"] {stroke: #FFC107;}
+.river[data-warning-level="warning2"] {stroke: #FF9800;}
+.river[data-warning-level="warning3"] {stroke: #FF5722;}
+.river[data-warning-level="warning4"] {stroke: #ca1104;}
 .river[data-warning-level="normal"] {stroke: #2196F3;}
 .river[data-warning-level="no-data"] {stroke: #9E9E9E;}
 .river[data-warning-level="no-warning-levels"] {stroke: #9E9E9E;}
@@ -286,10 +286,10 @@ body {
 .river[data-warning-level="no-data"]:hover {stroke: #b8b8b8;}
 .river[data-warning-level="no-warning-levels"]:hover {stroke: #b8b8b8;}
 
-.station[data-warning-level="warning1"] {fill: #f4c63d;}
-.station[data-warning-level="warning2"] {fill: #d17905;}
-.station[data-warning-level="warning3"] {fill: #f05b4f;}
-.station[data-warning-level="warning4"] {fill: #d70206;}
+.station[data-warning-level="warning1"] {fill: #FFC107;}
+.station[data-warning-level="warning2"] {fill: #FF9800;}
+.station[data-warning-level="warning3"] {fill: #FF5722;}
+.station[data-warning-level="warning4"] {fill: #ca1104;}
 .station[data-warning-level="normal"] {fill: #2196F3;}
 .station[data-warning-level="no-data"] {fill: #9E9E9E;}
 .station[data-warning-level="no-warning-levels"] {fill: #9E9E9E;}
@@ -301,3 +301,11 @@ body {
 .station[data-warning-level="normal"]:is([data-selected="true"],:hover) {fill: #1B86DE;}
 .station[data-warning-level="no-data"]:is([data-selected="true"],:hover) {fill: #b8b8b8;}
 .station[data-warning-level="no-warning-levels"]:is([data-selected="true"],:hover) {fill: #b8b8b8;}
+
+/* for legends */
+.level-normal {background-color: #2196F3;}
+.level-warning1 {background-color: #FFC107;}
+.level-warning2 {background-color: #FF9800;}
+.level-warning3 {background-color: #FF5722;}
+.level-warning4 {background-color: #ca1104;}
+.level-no-data {background-color: #9E9E9E;}

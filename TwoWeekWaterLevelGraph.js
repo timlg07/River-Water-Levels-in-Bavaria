@@ -357,7 +357,7 @@ class TwoWeekWaterLevelGraph {
         
         // Check warning levels from highest to lowest
         if (sensorWarningLevels.meldestufe4 !== null && value >= sensorWarningLevels.meldestufe4) {
-            return '#F44336'; // Red - Level 4
+            return '#ca1104'; // Red - Level 4
         } else if (sensorWarningLevels.meldestufe3 !== null && value >= sensorWarningLevels.meldestufe3) {
             return '#FF5722'; // Deep Orange - Level 3
         } else if (sensorWarningLevels.meldestufe2 !== null && value >= sensorWarningLevels.meldestufe2) {
@@ -632,7 +632,7 @@ class TwoWeekWaterLevelGraph {
             { 
                 key: 'meldestufe4', 
                 label: 'Warning Level 4',
-                color: '#F44336', // Red
+                color: '#ca1104', // Red
                 dashArray: '8,4'
             }
         ];
@@ -777,7 +777,7 @@ class TwoWeekWaterLevelGraph {
             { 
                 key: 'meldestufe4', 
                 label: 'L4',
-                color: '#F44336'
+                color: '#ca1104'
             }
         ];
         

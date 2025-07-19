@@ -206,30 +206,7 @@
     opacity: 1;
 }
 
-/* Water level colors */
-.level-normal {
-    background-color: rgba(30, 120, 200, 0.85); /* More neutral blue - normal water level (fallback) */
-}
 
-.level-warning1 {
-    background-color: rgba(255, 193, 7, 0.9); /* Yellow - meldestufe 1 */
-}
-
-.level-warning2 {
-    background-color: rgba(255, 152, 0, 0.9); /* Orange - meldestufe 2 */
-}
-
-.level-warning3 {
-    background-color: rgba(255, 87, 34, 0.9); /* Deep Orange - meldestufe 3 */
-}
-
-.level-warning4 {
-    background-color: rgba(244, 67, 54, 0.9); /* Red - meldestufe 4+ */
-}
-
-.level-no-data {
-    background-color: rgba(235, 237, 240, 0.6); /* Light gray - no data */
-}
 
 /* Tooltip Styles */
 .tooltip {

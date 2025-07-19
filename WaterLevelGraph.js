@@ -755,7 +755,7 @@ class WaterLevelGraph {
             { 
                 key: 'meldestufe4', 
                 label: 'Warning Level 4',
-                color: '#F44336', // Red
+                color: '#ca1104', // Red
                 dashArray: '8,4'
             }
         ];
@@ -840,7 +840,7 @@ class WaterLevelGraph {
             { 
                 key: 'meldestufe4', 
                 label: 'Level 4',
-                color: '#F44336'
+                color: '#ca1104'
             }
         ];
         

@@ -9,8 +9,11 @@ const svg = d3.select("#map")
     .attr("height", height);
 
 // Create main group for map content that will be transformed
-const mapGroup = svg.append("g")
-    .attr("id", "mapGroup");
+const mapGroup = svg.append("g").attr("id", "map-content");
+const basemapGroup = mapGroup.append("g").attr("id", "basemap");
+const cityGroup = mapGroup.append("g").attr("id", "cities");
+const hydroGroup = mapGroup.append("g").attr("id", "hydro");
+const stationGroup = mapGroup.append("g").attr("id", "stations");
 
 // Create tooltip
 const tooltip = d3.select("#map-tooltip");
@@ -109,8 +112,8 @@ async function addRiversFromGeoJSON(lod = currentLOD) {
         console.log(`Found ${filteredRiversData.features.length} pre-filtered named rivers from ${fileName}`);
         
         // Remove existing rivers and lakes
-        mapGroup.selectAll(".river").remove();
-        mapGroup.selectAll(".lake").remove();
+        hydroGroup.selectAll(".river").remove();
+        hydroGroup.selectAll(".lake").remove();
         
         // Separate features by type
         const rivers = [];
@@ -127,7 +130,7 @@ async function addRiversFromGeoJSON(lod = currentLOD) {
         console.log(`Separated: ${rivers.length} rivers, ${lakes.length} lakes`);
         
         // Render rivers as paths (lines)
-        mapGroup.selectAll(".river")
+        hydroGroup.selectAll(".river")
             .data(rivers)
             .enter()
             .append("path")
@@ -187,7 +190,7 @@ async function addRiversFromGeoJSON(lod = currentLOD) {
             });
         
         // Render lakes as svg polygon elements
-        mapGroup.selectAll(".lake")
+        hydroGroup.selectAll(".lake")
             .data(lakes)
             .enter()
             .append("polygon")
@@ -298,8 +301,6 @@ async function changeLevelOfDetail() {
         try {
             // Reload rivers with new LOD
             await addRiversFromGeoJSON(newLOD);
-            // render stations again (have to be on top)
-            await addWaterLevelStations();
             // water body colors
             initWaterBodyStationRelationships();
             updateRiverWarningLevels();
@@ -317,7 +318,7 @@ function drawMap(features) {
     d3.select("#loading").remove();
     
     // Draw states/regions in the map group
-    mapGroup.selectAll(".state")
+    basemapGroup.selectAll(".state")
         .data(features)
         .enter()
         .append("path")
@@ -333,7 +334,7 @@ async function addCitiesFromGeoJSON() {
         console.log(`Found ${bavariaCities.features.length} cities in Bavaria`);
 
         // Add city polygons to the map group
-        mapGroup.selectAll(".city")
+        cityGroup.selectAll(".city")
             .data(bavariaCities.features)
             .enter()
             .append("path")
@@ -407,7 +408,7 @@ function initStationData() {
 }
 
 function initWaterBodyStationRelationships() {
-    mapGroup.selectAll(".river")
+    hydroGroup.selectAll(".river")
         .attr("data-closest-station", d => {
             return getClosestStationForWaterBody(d.properties.name, d.geometry)?.id || '';
         });
@@ -431,10 +432,10 @@ async function addWaterLevelStations() {
         }
         
         // Remove existing stations
-        mapGroup.selectAll(".station").remove();
+        stationGroup.selectAll(".station").remove();
         
         // Add stations as circles
-        mapGroup.selectAll(".station")
+        stationGroup.selectAll(".station")
             .data(stationData)
             .enter()
             .append("circle")
@@ -545,13 +546,13 @@ function updateStationSelection(selectedSensorId) {
     const sizes = window.currentStationSizes;
     
     // Reset all stations to normal appearance with their warning level colors
-    mapGroup.selectAll(".station")
+    stationGroup.selectAll(".station")
         .attr("data-selected", false)
         .attr("r", sizes.base)
         .style("stroke-width", sizes.strokeWidth);
     
     // Find and highlight the selected station
-    const selectedStation = mapGroup.selectAll(".station")
+    const selectedStation = stationGroup.selectAll(".station")
         .filter(d => d.id === selectedSensorId);
     
     if (!selectedStation.empty()) {
@@ -657,14 +658,14 @@ function updateStationSizes(zoomScale) {
     const adjustedSelectedSize = Math.max(.8, selectedSize * scaleFactor);
     
     // Update all station circles with smooth transitions, preserving their warning level colors
-    mapGroup.selectAll(".station")
+    stationGroup.selectAll(".station")
         .transition()
         .duration(200)
         .attr("r", adjustedBaseSize)
         .style("stroke-width", Math.max(0.2, 0.5 * scaleFactor));
     
     // Update any currently selected stations to maintain their highlighting
-    const selectedStations = mapGroup.selectAll(".station")
+    const selectedStations = stationGroup.selectAll(".station")
         .filter(function() { 
             return this.dataset.selected === 'true';
         });
@@ -708,7 +709,7 @@ function getCurrentStationWarningLevel(stationId) {
 
 // Function to update station colors based on current warning levels
 function updateStationColors() {
-    mapGroup.selectAll(".station")
+    stationGroup.selectAll(".station")
         .attr("data-warning-level", d => getCurrentStationWarningLevel(d.id));
     
     if (window.debug) {
@@ -895,12 +896,12 @@ function getAllGeometryPoints(geometry) {
 function updateRiverWarningLevels() {
     if (!riverColoringEnabled) {
         // Reset to default colors when coloring is disabled
-        mapGroup.selectAll(".river").attr("data-warning-level", null);
+        hydroGroup.selectAll(".river").attr("data-warning-level", null);
         return;
     }
     
     // Update rivers
-    mapGroup.selectAll(".river")
+    hydroGroup.selectAll(".river")
         .attr("data-warning-level", function(d) {
             if (!this.dataset.closestStation) return 'no-data';
             return getCurrentStationWarningLevel(this.dataset.closestStation);
@@ -922,7 +923,6 @@ async function toggleRiverColoring() {
     }
 
     await addRiversFromGeoJSON();
-    await addWaterLevelStations();
 
     if (riverColoringEnabled) {
         initWaterBodyStationRelationships();

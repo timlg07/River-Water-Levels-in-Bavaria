@@ -251,13 +251,14 @@ class WaterDataService {
         
         // Get warning levels for this sensor
         const sensorWarningLevels = this.warningLevelsData?.sensors?.[sensorId]?.warningLevels;
+        console.log(`Sensor ${sensorId} warning levels:`, sensorWarningLevels, sensorWarningLevels&&Object.keys(sensorWarningLevels));
         
-        if (!sensorWarningLevels) {
+        if (!sensorWarningLevels || Object.keys(sensorWarningLevels).length === 0) {
             // If no warning levels defined, determine normal intensity if yearly average is available
             if (yearlyAverage !== null) {
                 return this.getNormalIntensity(waterLevelValue, yearlyAverage);
             }
-            return 'normal'; // Default if no warning levels defined
+            return 'no-warning-levels'; // Default if no warning levels defined
         }
         
         // Check against warning levels in descending order (highest first)

@@ -65,6 +65,19 @@ function showError(message) {
 let currentLOD = 'high';
 let currentRiversData = null;
 
+function getWarningLevelText(warningLevel) {
+    switch (warningLevel) {
+        case 'normal': return 'Normal';
+        case 'warning1': return 'Meldestufe 1';
+        case 'warning2': return 'Meldestufe 2';
+        case 'warning3': return 'Meldestufe 3';
+        case 'warning4': return 'Meldestufe 4';
+        case 'no-warning-levels': return 'No Warning Levels';
+        case 'no-data': return 'No Data';
+        default: return warningLevel || 'No Data';
+    }
+}
+
 // Function to add rivers from GeoJSON
 async function addRiversFromGeoJSON(lod = currentLOD) {
     try {
@@ -145,15 +158,7 @@ async function addRiversFromGeoJSON(lod = currentLOD) {
                         ${closestStation ? `<br>Closest Station: ${closestStation}` : ''}`;
 
                 if (riverColoringEnabled && this.dataset.warningLevel) {
-                    let warningText = 'Normal';
-                    switch(this.dataset.warningLevel) {
-                        case 'warning1': warningText = 'Meldestufe 1'; break;
-                        case 'warning2': warningText = 'Meldestufe 2'; break;
-                        case 'warning3': warningText = 'Meldestufe 3'; break;
-                        case 'warning4': warningText = 'Meldestufe 4'; break;
-                        case 'no-data': warningText = 'No Data'; break;
-                        case 'normal': warningText = 'Normal'; break;
-                    }
+                    let warningText = getWarningLevelText(this.dataset.warningLevel);
                     tooltipText += `<br>Warning Level: ${warningText}`;
                 } 
                 if (!riverColoringEnabled || window.debug) {
@@ -231,15 +236,7 @@ async function addRiversFromGeoJSON(lod = currentLOD) {
                         </p>`;
 
                 if (riverColoringEnabled && this.dataset.warningLevel) {
-                    let warningText = 'Normal';
-                    switch(this.dataset.warningLevel) {
-                        case 'warning1': warningText = 'Meldestufe 1'; break;
-                        case 'warning2': warningText = 'Meldestufe 2'; break;
-                        case 'warning3': warningText = 'Meldestufe 3'; break;
-                        case 'warning4': warningText = 'Meldestufe 4'; break;
-                        case 'no-data': warningText = 'No Data'; break;
-                        case 'normal': warningText = 'Normal'; break;
-                    }
+                    let warningText = getWarningLevelText(this.dataset.warningLevel);
                     tooltipText += `<br>Warning Level: ${warningText}`;
                 }
 
@@ -436,17 +433,6 @@ async function addWaterLevelStations() {
         // Remove existing stations
         mapGroup.selectAll(".station").remove();
         
-        // Add stations as circles with warning level colors
-        // Stations are colored based on their current warning level:
-        // - Blue: Normal water level
-        // - Yellow: Meldestufe 1 (Warning Level 1)
-        // - Orange: Meldestufe 2 (Warning Level 2) 
-        // - Deep Orange: Meldestufe 3 (Warning Level 3)
-        // - Red: Meldestufe 4+ (Warning Level 4+)
-        // - Gray: No data available
-        // - White: On hover (temporary)
-        // - Orange: When selected (temporary)
-        
         // Add stations as circles
         mapGroup.selectAll(".station")
             .data(stationData)
@@ -483,15 +469,7 @@ async function addWaterLevelStations() {
                 }
 
                 // Get warning level for tooltip
-                let warningText = 'Unknown';
-                switch(this.dataset.warningLevel) {
-                    case 'normal': warningText = 'Normal'; break;
-                    case 'warning1': warningText = 'Meldestufe 1'; break;
-                    case 'warning2': warningText = 'Meldestufe 2'; break;
-                    case 'warning3': warningText = 'Meldestufe 3'; break;
-                    case 'warning4': warningText = 'Meldestufe 4'; break;
-                    case 'no-data': warningText = 'No Data'; break;
-                }
+                let warningText = getWarningLevelText(this.dataset.warningLevel);
                     
                 tooltip.html(`
                         <p>
@@ -721,8 +699,11 @@ function getCurrentStationWarningLevel(stationId) {
         return 'no-data'; // No measurement available
     }
     const value = Number(measurement.value);
-    return window.dateSelector.getWarningLevel ?
-        window.dateSelector.getWarningLevel(value, stationId) : 'no-data';
+    const warninglevel = window.dateSelector.getWarningLevel(value, stationId);
+    if (window.debug) {
+        console.log(`Station ${stationId} current value: ${value}, warning level: ${warninglevel}`);
+    }
+    return warninglevel || 'no-data'; 
 }
 
 // Function to update station colors based on current warning levels

@@ -92,6 +92,33 @@ class BoxplotGraph {
             .range([this.height, 0]);
 
         // --- Axes ---
+
+        this.svg.append('g')
+            .selectAll('.grid-line-x')
+            .data(xScale.domain())
+            .enter()
+            .append('line')
+            .attr('class', 'grid-line')
+            .attr('x1', d => xScale(d))
+            .attr('x2', d => xScale(d))
+            .attr('y1', 0)
+            .attr('y2', height)
+            .style('stroke', '#e1e5e9')
+            .style('stroke-width', '1px');
+            
+        this.svg.append('g')
+            .selectAll('.grid-line-y')
+            .data(yScale.ticks(5))
+            .enter()
+            .append('line')
+            .attr('class', 'grid-line')
+            .attr('x1', 0)
+            .attr('x2', width)
+            .attr('y1', d => yScale(d))
+            .attr('y2', d => yScale(d))
+            .style('stroke', '#e1e5e9')
+            .style('stroke-width', '1px');
+
         this.svg.append("g")
             .attr("transform", `translate(0, ${this.height})`)
             .call(d3.axisBottom(xScale));

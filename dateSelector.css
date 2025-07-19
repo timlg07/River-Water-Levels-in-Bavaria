@@ -713,6 +713,11 @@ h1.graph-title {
     flex-direction: column;
 }
 
+/* Fixed height for two-week graph container to prevent layout shifts */
+#two-week-graph-container {
+    min-height: 510px;
+}
+
 
 /* Two week graph specific styles */
 .two-week-water-level-graph {

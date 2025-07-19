@@ -84,7 +84,7 @@ class TwoWeekWaterLevelGraph {
     /**
      * Create the two week water level graph
      */
-    createTwoWeekGraph(waterLevels, selectedSensor, availableSensors, selectedDate, warningLevelsData) {
+    createTwoWeekGraph(waterLevels, selectedSensor, availableSensors, selectedDate, warningLevelsData, onDateSelected, updateSelectedDateHighlight) {
         if (!selectedSensor || Object.keys(waterLevels || {}).length === 0) {
             this.showGraphNoData();
             return;
@@ -116,11 +116,11 @@ class TwoWeekWaterLevelGraph {
         
         if (existingGraph) {
             // Animate transition to new data
-            this.animateGraphTransition(twoWeekData, sensorName, selectedDate, warningLevelsData, selectedSensor);
+            this.animateGraphTransition(twoWeekData, sensorName, selectedDate, warningLevelsData, selectedSensor, onDateSelected, updateSelectedDateHighlight);
         } else {
             setTimeout(() => {
                 // Create the D3 visualization for the first time
-                this.renderTwoWeekGraph(twoWeekData, sensorName, selectedDate, warningLevelsData, selectedSensor);
+                this.renderTwoWeekGraph(twoWeekData, sensorName, selectedDate, warningLevelsData, selectedSensor, onDateSelected, updateSelectedDateHighlight, false);
                 
                 // Show graph and hide loading with fade in animation
             this.showGraphWithAnimation();
@@ -154,14 +154,14 @@ class TwoWeekWaterLevelGraph {
     /**
      * Update graph data instantly without animations
      */
-    animateGraphTransition(data, sensorName, selectedDate, warningLevelsData, selectedSensor) {
+    animateGraphTransition(data, sensorName, selectedDate, warningLevelsData, selectedSensor, onDateSelected, updateSelectedDateHighlight) {
         const container = document.getElementById('two-week-water-level-graph-svg');
         if (!container) return;
         
         const svg = d3.select(container).select('svg');
         if (svg.empty()) {
             // Fallback to regular render if no existing SVG
-            this.renderTwoWeekGraph(data, sensorName, selectedDate, warningLevelsData, selectedSensor);
+            this.renderTwoWeekGraph(data, sensorName, selectedDate, warningLevelsData, selectedSensor, onDateSelected, updateSelectedDateHighlight, false);
             return;
         }
         
@@ -406,7 +406,7 @@ class TwoWeekWaterLevelGraph {
     /**
      * Render the two week graph using D3
      */
-    renderTwoWeekGraph(data, sensorName, selectedDate, warningLevelsData, selectedSensor) {
+    renderTwoWeekGraph(data, sensorName, selectedDate, warningLevelsData, selectedSensor, onDateSelected, updateSelectedDateHighlight, isRetry = false) {
         const container = document.getElementById('two-week-water-level-graph-svg');
         if (!container) {
             console.error('TwoWeekGraph: Container element not found');
@@ -420,6 +420,16 @@ class TwoWeekWaterLevelGraph {
         const containerBounds = container.getBoundingClientRect();
         const width = containerBounds.width - margin.left - margin.right;
         const height = containerBounds.height - margin.top - margin.bottom; // Fixed height for grid layout
+        
+        if (width <= 0 || height <= 0) {
+            if (!isRetry) {
+                // Retry after a short delay to allow CSS layout to complete
+                setTimeout(() => {
+                    this.renderTwoWeekGraph(data, sensorName, selectedDate, warningLevelsData, selectedSensor, onDateSelected, updateSelectedDateHighlight, true);
+                }, 50);
+            }
+            return;
+        }
         
         // Create SVG
         const svg = d3.select(container)
@@ -528,6 +538,98 @@ class TwoWeekWaterLevelGraph {
             .style('stroke-width', '2px')
             .style('stroke-dasharray', '5,5')
             .style('opacity', 0.7);
+        
+        // Add hover line for interactive feedback
+        const hoverLine = g.append('line')
+            .attr('class', 'hover-line')
+            .attr('y1', 0)
+            .attr('y2', height)
+            .style('stroke', '#666')
+            .style('stroke-width', '1px')
+            .style('stroke-dasharray', '3,3')
+            .style('opacity', 0);
+            
+        const hoverPoint = g.append('circle')
+            .attr('class', 'hover-point')
+            .attr('r', 5)
+            .style('fill', '#0366d6')
+            .style('stroke', 'white')
+            .style('stroke-width', '2px')
+            .style('opacity', 0);
+        
+        // Create interactive overlay for mouse tracking and clicking
+        const graphTooltip = this.createGraphTooltip();
+        
+        // Safety check to prevent negative dimensions
+        const safeWidth = Math.max(1, width);
+        const safeHeight = Math.max(1, height);
+        
+        g.append('rect')
+            .attr('class', 'graph-overlay')
+            .attr('width', safeWidth)
+            .attr('height', safeHeight)
+            .style('fill', 'none')
+            .style('pointer-events', 'all')
+            .style('cursor', 'pointer')
+            .on('mousemove', (event) => {
+                if (!onDateSelected) return; // Only show hover effects if clicking is enabled
+                
+                const [mouseX] = d3.pointer(event);
+                const mouseDate = xScale.invert(mouseX);
+                
+                // Find closest data point
+                const closestData = this.findClosestDataPoint(data, mouseDate);
+                
+                if (closestData) {
+                    // Update hover line position
+                    hoverLine
+                        .attr('x1', xScale(closestData.date))
+                        .attr('x2', xScale(closestData.date))
+                        .style('opacity', 0.6);
+                    
+                    // Update hover point
+                    hoverPoint
+                        .attr('cx', xScale(closestData.date))
+                        .attr('cy', yScale(closestData.value))
+                        .style('opacity', 0.8);
+                    
+                    // Show tooltip
+                    this.showGraphTooltip(event, closestData, graphTooltip);
+                }
+            })
+            .on('click', (event) => {
+                if (!onDateSelected) return; // Only handle clicks if callback is provided
+                
+                const [mouseX] = d3.pointer(event);
+                const mouseDate = xScale.invert(mouseX);
+                
+                // Find closest data point
+                const closestData = this.findClosestDataPoint(data, mouseDate);
+                
+                if (closestData) {
+                    // Create the new selected date
+                    const newSelectedDate = new Date(closestData.date);
+                    
+                    // Update the date input
+                    const dateInput = document.getElementById('date-input');
+                    if (dateInput) {
+                        dateInput.value = this.formatDate(newSelectedDate);
+                    }
+                    
+                    // Update calendar highlighting
+                    if (updateSelectedDateHighlight) {
+                        updateSelectedDateHighlight();
+                    }
+                    
+                    // Trigger date selected event
+                    onDateSelected(this.formatDate(newSelectedDate));
+                }
+            })
+            .on('mouseout', () => {
+                hoverLine.style('opacity', 0);
+                hoverPoint.style('opacity', 0);
+                this.hideGraphTooltip(graphTooltip);
+            });
         
         // Add axes
         g.append('g')
@@ -662,23 +764,8 @@ class TwoWeekWaterLevelGraph {
                     .style('font-size', '11px')
                     .style('font-weight', 'bold')
                     .style('fill', config.color)
+                    .style('text-shadow', '1px 1px 2px rgba(255,255,255,0.8), -1px -1px 2px rgba(255,255,255,0.8), 1px -1px 2px rgba(255,255,255,0.8), -1px 1px 2px rgba(255,255,255,0.8)')
                     .text(`${config.label} (${levelValue} cm)`);
-                
-                // Add background rect for better text readability
-                const textElement = g.select(`.warning-level-label.${config.key}`);
-                const bbox = textElement.node().getBBox();
-                
-                g.insert('rect', `.warning-level-label.${config.key}`)
-                    .attr('class', `warning-level-label-bg ${config.key}`)
-                    .attr('x', bbox.x - 2)
-                    .attr('y', bbox.y - 1)
-                    .attr('width', bbox.width + 4)
-                    .attr('height', bbox.height + 2)
-                    .style('fill', 'white')
-                    .style('fill-opacity', 0.9)
-                    .style('stroke', config.color)
-                    .style('stroke-width', '1px')
-                    .style('stroke-opacity', 0.3);
             }
         });
     }
@@ -830,7 +917,7 @@ class TwoWeekWaterLevelGraph {
     /**
      * Show tooltip with data information
      */
-    showGraphTooltip(event, data) {
+    showGraphTooltip(event, data, tooltip = null) {
         const formattedDate = data.date.toLocaleDateString('en-US', {
             weekday: 'long',
             year: 'numeric',
@@ -840,31 +927,34 @@ class TwoWeekWaterLevelGraph {
         
         const selectedIndicator = data.isSelectedDate ? '<br><span style="color: #ff6b6b; font-weight: bold;">Selected Date</span>' : '';
         
-        this.tooltip.innerHTML = `
+        const targetTooltip = tooltip || this.tooltip;
+        targetTooltip.innerHTML = `
             <strong>${formattedDate}</strong>${selectedIndicator}<br>
             Water Level: ${data.value.toFixed(1)} cm
         `;
         
-        this.tooltip.classList.add('visible');
-        this.updateTooltipPosition(event);
+        targetTooltip.classList.add('visible');
+        this.updateTooltipPosition(event, targetTooltip);
     }
     
     /**
      * Hide tooltip
      */
-    hideGraphTooltip() {
-        if (this.tooltip) {
-            this.tooltip.classList.remove('visible');
+    hideGraphTooltip(tooltip = null) {
+        const targetTooltip = tooltip || this.tooltip;
+        if (targetTooltip) {
+            targetTooltip.classList.remove('visible');
         }
     }
     
     /**
      * Update tooltip position
      */
-    updateTooltipPosition(event) {
-        if (!this.tooltip) return;
+    updateTooltipPosition(event, tooltip = null) {
+        const targetTooltip = tooltip || this.tooltip;
+        if (!targetTooltip) return;
         
-        const rect = this.tooltip.getBoundingClientRect();
+        const rect = targetTooltip.getBoundingClientRect();
         
         let left = event.pageX - rect.width / 2;
         let top = event.pageY - rect.height - 10;
@@ -876,8 +966,8 @@ class TwoWeekWaterLevelGraph {
         }
         if (top < 5) top = event.pageY + 10;
         
-        this.tooltip.style.left = left + 'px';
-        this.tooltip.style.top = top + 'px';
+        targetTooltip.style.left = left + 'px';
+        targetTooltip.style.top = top + 'px';
     }
     
     /**
@@ -914,12 +1004,18 @@ class TwoWeekWaterLevelGraph {
             
             
             if (state.selectedSensor && state.waterLevels && Object.keys(state.waterLevels).length > 0) {
+                // Get callbacks from dateSelector
+                const onDateSelected = window.dateSelector ? (dateString) => window.dateSelector.onDateSelected(dateString) : null;
+                const updateSelectedDateHighlight = window.dateSelector && window.dateSelector.calendar ? () => window.dateSelector.calendar.updateSelectedDateHighlight() : null;
+                
                 this.updateGraph(
                     state.waterLevels,
                     state.selectedSensor,
                     state.availableSensors,
                     state.selectedDate,
-                    window.dateSelector.warningLevelsData
+                    window.dateSelector.warningLevelsData,
+                    onDateSelected,
+                    updateSelectedDateHighlight
                 );
             } else {
                 
@@ -931,14 +1027,14 @@ class TwoWeekWaterLevelGraph {
     /**
      * Update the graph when date or sensor changes
      */
-    updateGraph(waterLevels, selectedSensor, availableSensors, selectedDate, warningLevelsData) {
+    updateGraph(waterLevels, selectedSensor, availableSensors, selectedDate, warningLevelsData, onDateSelected, updateSelectedDateHighlight) {
         // Don't show loading state during updates to prevent flash
         
         // Ensure container is created/updated first
         this.createGraphContainer(); // TODO: why is this done here again?
         
         // Immediately create the graph without delay to ensure smooth transitions
-        this.createTwoWeekGraph(waterLevels, selectedSensor, availableSensors, selectedDate, warningLevelsData);
+        this.createTwoWeekGraph(waterLevels, selectedSensor, availableSensors, selectedDate, warningLevelsData, onDateSelected, updateSelectedDateHighlight);
     }
     
     /**
@@ -954,6 +1050,33 @@ class TwoWeekWaterLevelGraph {
             container.parentNode.removeChild(container);
         }
     }
+    
+    /**
+     * Find the closest data point to a target date
+     */
+    findClosestDataPoint(data, targetDate) {
+        if (!data || data.length === 0) return null;
+        
+        let closest = null;
+        let closestDistance = Infinity;
+        
+        data.forEach(point => {
+            const distance = Math.abs(point.date - targetDate);
+            if (distance < closestDistance) {
+                closestDistance = distance;
+                closest = point;
+            }
+        });
+        
+        return closest;
+    }
+    
+    /**
+     * Format date as YYYY-MM-DD string
+     */
+    formatDate(date) {
+        return date.toISOString().split('T')[0];
+    }
 }
 
 // Auto-initialize if included in a page with the date selector
@@ -966,12 +1089,18 @@ document.addEventListener('DOMContentLoaded', function() {
             // Initial load if dateSelector already has data
             const initialState = window.dateSelector.getCurrentState();
             if (initialState.selectedSensor && initialState.waterLevels && Object.keys(initialState.waterLevels).length > 0) {
+                // Get callbacks from dateSelector
+                const onDateSelected = window.dateSelector ? (dateString) => window.dateSelector.onDateSelected(dateString) : null;
+                const updateSelectedDateHighlight = window.dateSelector && window.dateSelector.calendar ? () => window.dateSelector.calendar.updateSelectedDateHighlight() : null;
+                
                 window.twoWeekWaterLevelGraph.updateGraph(
                     initialState.waterLevels,
                     initialState.selectedSensor,
                     initialState.availableSensors,
                     initialState.selectedDate,
-                    window.dateSelector.warningLevelsData
+                    window.dateSelector.warningLevelsData,
+                    onDateSelected,
+                    updateSelectedDateHighlight
                 );
             }
             
@@ -980,12 +1109,18 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (window.twoWeekWaterLevelGraph && window.dateSelector) {
                     const state = window.dateSelector.getCurrentState();
                     if (state.selectedSensor && state.waterLevels) {
+                        // Get callbacks from dateSelector
+                        const onDateSelected = window.dateSelector ? (dateString) => window.dateSelector.onDateSelected(dateString) : null;
+                        const updateSelectedDateHighlight = window.dateSelector && window.dateSelector.calendar ? () => window.dateSelector.calendar.updateSelectedDateHighlight() : null;
+                        
                         window.twoWeekWaterLevelGraph.updateGraph(
                             state.waterLevels,
                             state.selectedSensor,
                             state.availableSensors,
                             state.selectedDate,
-                            window.dateSelector.warningLevelsData
+                            window.dateSelector.warningLevelsData,
+                            onDateSelected,
+                            updateSelectedDateHighlight
                         );
                     }
                 }
@@ -995,12 +1130,18 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (window.twoWeekWaterLevelGraph && window.dateSelector) {
                     const state = window.dateSelector.getCurrentState();
                     if (state.selectedSensor && state.waterLevels) {
+                        // Get callbacks from dateSelector
+                        const onDateSelected = window.dateSelector ? (dateString) => window.dateSelector.onDateSelected(dateString) : null;
+                        const updateSelectedDateHighlight = window.dateSelector && window.dateSelector.calendar ? () => window.dateSelector.calendar.updateSelectedDateHighlight() : null;
+                        
                         window.twoWeekWaterLevelGraph.updateGraph(
                             state.waterLevels,
                             state.selectedSensor,
                             state.availableSensors,
                             state.selectedDate,
-                            window.dateSelector.warningLevelsData
+                            window.dateSelector.warningLevelsData,
+                            onDateSelected,
+                            updateSelectedDateHighlight
                         );
                     }
                 }
@@ -1011,12 +1152,18 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (window.twoWeekWaterLevelGraph && window.dateSelector) {
                     const state = window.dateSelector.getCurrentState();
                     if (state.selectedSensor && state.waterLevels) {
+                        // Get callbacks from dateSelector
+                        const onDateSelected = window.dateSelector ? (dateString) => window.dateSelector.onDateSelected(dateString) : null;
+                        const updateSelectedDateHighlight = window.dateSelector && window.dateSelector.calendar ? () => window.dateSelector.calendar.updateSelectedDateHighlight() : null;
+                        
                         window.twoWeekWaterLevelGraph.updateGraph(
                             state.waterLevels,
                             state.selectedSensor,
                             state.availableSensors,
                             state.selectedDate,
-                            window.dateSelector.warningLevelsData
+                            window.dateSelector.warningLevelsData,
+                            onDateSelected,
+                            updateSelectedDateHighlight
                         );
                     }
                 }

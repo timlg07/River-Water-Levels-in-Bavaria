@@ -292,7 +292,7 @@ class TwoWeekWaterLevelGraph {
         existingLegend.remove();
         
         // Add new legend
-        this.addLegend(g, width, height, warningLevelsData, selectedSensor, data);
+        //this.addLegend(g, width, height, warningLevelsData, selectedSensor, data);
     }
     
     /**
@@ -567,7 +567,7 @@ class TwoWeekWaterLevelGraph {
             .text('Date');
         
         // Add legend
-        this.addLegend(g, width, height, warningLevelsData, selectedSensor, data);
+        //this.addLegend(g, width, height, warningLevelsData, selectedSensor, data);
     }
     
     /**
@@ -689,7 +689,7 @@ class TwoWeekWaterLevelGraph {
     addLegend(g, width, height, warningLevelsData, selectedSensor, data) {
         const legend = g.append('g')
             .attr('class', 'two-week-graph-legend')
-            .attr('transform', `translate(20, ${height + 40})`);
+            .attr('transform', `translate(-40, ${height + 65})`);
         
         let legendXOffset = 0;
         

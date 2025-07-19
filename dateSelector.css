@@ -70,6 +70,68 @@
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
 }
 
+/* Date input container with navigation buttons */
+.date-input-container {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.date-input-container input[type="date"] {
+    flex: 1;
+    min-width: 150px;
+}
+
+.year-nav-button {
+    padding: 8px 10px;
+    border: 2px solid #e1e4e8;
+    border-radius: 4px;
+    font-size: 12px;
+    background-color: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    min-width: 32px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: #586069;
+}
+
+.year-nav-button:hover {
+    border-color: #b3d9ff;
+    background-color: #f8f9fa;
+    color: #24292e;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.year-nav-button:focus {
+    outline: none;
+    border-color: #007acc;
+    box-shadow: 0 0 0 3px rgba(0, 122, 204, 0.15);
+}
+
+.year-nav-button:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.year-nav-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: #f6f8fa;
+}
+
+.year-nav-button:disabled:hover {
+    border-color: #e1e4e8;
+    background-color: #f6f8fa;
+    color: #586069;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    transform: none;
+}
+
 /* Sensor selection specific styles */
 .sensor-selection {
     display: flex;

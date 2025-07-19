@@ -111,6 +111,20 @@ class DateSelector {
             this.onDateSelected(this.dataService.formatDate(newDate));
         }, this.selectedDate);
 
+        // Year navigation buttons
+        this.uiComponents.bindYearNavigation((newDate) => {
+            const currentYear = this.selectedDate.getFullYear();
+            this.selectedDate = newDate;
+            
+            // Load new data for the new year
+            this.loadWaterDataForYear(newDate.getFullYear());
+            
+            // Update date input to reflect the new date
+            this.uiComponents.setDateInputValue(newDate);
+            
+            this.onDateSelected(this.dataService.formatDate(newDate));
+        }, () => this.selectedDate);
+
         // Initialize animation controller
         this.animationController.init();
     }

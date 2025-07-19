@@ -34,9 +34,8 @@ class TwoWeekWaterLevelGraph {
                     <p class="graph-subtitle" id="two-week-graph-subtitle">±2 weeks around selected date</p>
                 </div>
                 <div class="graph-content" id="two-week-graph-content">
-                    <div class="graph-loading" id="two-week-graph-loading">Loading water level data...</div>
-                    <div class="two-week-water-level-graph" id="two-week-water-level-graph-svg" style="display: none;"></div>
-                    <div class="graph-stats" id="two-week-graph-stats" style="display: none;">
+                    <div class="two-week-water-level-graph" id="two-week-water-level-graph-svg"></div>
+                    <div class="graph-stats" id="two-week-graph-stats">
                         <div class="stat-item">
                             <span class="stat-value" id="two-week-stat-min">--</span>
                             <span class="stat-label">Minimum (cm)</span>
@@ -64,7 +63,6 @@ class TwoWeekWaterLevelGraph {
         const elementsToCheck = [
             'two-week-graph-title',
             'two-week-graph-subtitle', 
-            'two-week-graph-loading',
             'two-week-water-level-graph-svg',
             'two-week-graph-stats',
             'two-week-stat-min',
@@ -118,39 +116,11 @@ class TwoWeekWaterLevelGraph {
             // Animate transition to new data
             this.animateGraphTransition(twoWeekData, sensorName, selectedDate, warningLevelsData, selectedSensor, onDateSelected, updateSelectedDateHighlight);
         } else {
-            setTimeout(() => {
-                // Create the D3 visualization for the first time
-                this.renderTwoWeekGraph(twoWeekData, sensorName, selectedDate, warningLevelsData, selectedSensor, onDateSelected, updateSelectedDateHighlight, false);
-                
-                // Show graph and hide loading with fade in animation
-            this.showGraphWithAnimation();
-            }, 100); // delay needed because HTML is added dynamically :/
+            // Create the D3 visualization for the first time
+            this.renderTwoWeekGraph(twoWeekData, sensorName, selectedDate, warningLevelsData, selectedSensor, onDateSelected, updateSelectedDateHighlight, false);
         }
     }
     
-    /**
-     * Show graph immediately without animations
-     */
-    showGraphWithAnimation() {
-        const loadingElement = document.getElementById('two-week-graph-loading');
-        const svgElement = document.getElementById('two-week-water-level-graph-svg');
-        const statsElement = document.getElementById('two-week-graph-stats');
-        
-        // Hide loading immediately
-        if (loadingElement) loadingElement.style.display = 'none';
-        
-        // Show elements immediately without animations
-        if (svgElement) {
-            svgElement.style.display = 'block';
-            svgElement.style.opacity = '1';
-            svgElement.style.transform = 'translateY(0px)';
-        }
-        if (statsElement) {
-            statsElement.style.display = 'flex';
-            statsElement.style.opacity = '1';
-            statsElement.style.transform = 'translateY(0px)';
-        }
-    }
     /**
      * Update graph data instantly without animations
      */
@@ -1024,25 +994,21 @@ class TwoWeekWaterLevelGraph {
      * Show no data message
      */
     showGraphNoData() {
-        const loadingElement = document.getElementById('two-week-graph-loading');
         const svgElement = document.getElementById('two-week-water-level-graph-svg');
         const statsElement = document.getElementById('two-week-graph-stats');
         const contentElement = document.getElementById('two-week-graph-content');
         
-        if (loadingElement) loadingElement.style.display = 'none';
         if (svgElement) svgElement.style.display = 'none';
         if (statsElement) statsElement.style.display = 'none';
         
         if (contentElement) {
             contentElement.innerHTML = `
-                <div class="graph-loading">
+                <div class="no-data-message">
                     <p>No water level data available for the selected period.</p>
                     <p>Please select a different date or measuring station.</p>
                 </div>
             `;
         }
-        
-        
     }
     
     /**
@@ -1078,8 +1044,6 @@ class TwoWeekWaterLevelGraph {
      * Update the graph when date or sensor changes
      */
     updateGraph(waterLevels, selectedSensor, availableSensors, selectedDate, warningLevelsData, onDateSelected, updateSelectedDateHighlight) {
-        // Don't show loading state during updates to prevent flash
-        
         // Ensure container is created/updated first
         this.createGraphContainer(); // TODO: why is this done here again?
         

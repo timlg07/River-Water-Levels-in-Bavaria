@@ -33,17 +33,6 @@ class UIComponents {
         container.innerHTML = `
             <div class="controls-row graph-container w-100">
                 <div class="control-group">
-                    <label for="date-input">Date:</label>
-                    <input type="date" id="date-input" value="${formattedDate}" 
-                           min="${DateSelectorConfig.VALIDATION.MIN_YEAR}-01-01" 
-                           max="${DateSelectorConfig.VALIDATION.MAX_YEAR}-12-31" />
-                </div>
-                <div class="control-group control-group-no-label">
-                    <button type="button" id="animate-btn" class="animate-button">
-                        <span class="animate-text">▶ Animate</span>
-                    </button>
-                </div>
-                <div class="control-group">
                     <label for="measuring-points">Measuring Points:</label>
                     <div class="sensor-selection">
                         <div class="dropdown-container">
@@ -62,6 +51,21 @@ class UIComponents {
                             <option value="">Loading sensors...</option>
                         </select>
                     </div>
+                </div>
+                <div class="control-group">
+                    <label for="date-input">Date:</label>
+                    <div class="date-input-container">
+                        <button type="button" id="prev-year-btn" class="year-nav-button" title="Previous Year">◀</button>
+                        <input type="date" id="date-input" value="${formattedDate}" 
+                               min="${DateSelectorConfig.VALIDATION.MIN_YEAR}-01-01" 
+                               max="${DateSelectorConfig.VALIDATION.MAX_YEAR}-12-31" />
+                        <button type="button" id="next-year-btn" class="year-nav-button" title="Next Year">▶</button>
+                    </div>
+                </div>
+                <div class="control-group control-group-no-label">
+                    <button type="button" id="animate-btn" class="animate-button">
+                        <span class="animate-text">▶ Animate</span>
+                    </button>
                 </div>
             </div>
             
@@ -523,6 +527,52 @@ class UIComponents {
                     handleDateSubmit(e);
                 }
             });
+        }
+    }
+
+    /**
+     * Bind year navigation buttons
+     */
+    bindYearNavigation(callback, getCurrentDate) {
+        const prevYearBtn = document.getElementById('prev-year-btn');
+        const nextYearBtn = document.getElementById('next-year-btn');
+        
+        if (prevYearBtn && nextYearBtn) {
+            const updateButtonStates = () => {
+                const currentDate = getCurrentDate();
+                const currentYear = currentDate.getFullYear();
+                
+                // Disable buttons if at min/max year limits
+                prevYearBtn.disabled = currentYear <= DateSelectorConfig.VALIDATION.MIN_YEAR;
+                nextYearBtn.disabled = currentYear >= DateSelectorConfig.VALIDATION.MAX_YEAR;
+            };
+            
+            prevYearBtn.addEventListener('click', () => {
+                const currentDate = getCurrentDate();
+                const currentYear = currentDate.getFullYear();
+                
+                if (currentYear > DateSelectorConfig.VALIDATION.MIN_YEAR) {
+                    const newDate = new Date(currentDate);
+                    newDate.setFullYear(currentYear - 1);
+                    callback(newDate);
+                    updateButtonStates();
+                }
+            });
+            
+            nextYearBtn.addEventListener('click', () => {
+                const currentDate = getCurrentDate();
+                const currentYear = currentDate.getFullYear();
+                
+                if (currentYear < DateSelectorConfig.VALIDATION.MAX_YEAR) {
+                    const newDate = new Date(currentDate);
+                    newDate.setFullYear(currentYear + 1);
+                    callback(newDate);
+                    updateButtonStates();
+                }
+            });
+            
+            // Initial button state update
+            updateButtonStates();
         }
     }
 

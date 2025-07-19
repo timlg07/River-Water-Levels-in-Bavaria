@@ -74,7 +74,7 @@ class UIComponents {
                     </div>
                     
                     <div class="graph-stats legend" id="calendar-legend">
-                        <span>Water Levels:</span>
+                        <span>Warning Levels:</span>
                         <div class="legend-item">
                             <div class="legend-color level-normal"></div>
                             <span>Normal</span>

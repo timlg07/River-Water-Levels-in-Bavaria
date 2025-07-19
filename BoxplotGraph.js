@@ -1,0 +1,181 @@
+class BoxplotGraph {
+    constructor(containerId) {
+        this.containerId = containerId;
+        this.statsData = null;
+
+        this.init();
+        this.listenForStationChanges();
+    }
+
+    async init() {
+        this.setupSVG();
+        await this.loadData();
+        this.waitForSensorSelection();
+    }
+
+    waitForSensorSelection() {
+        if (window.dateSelector && window.dateSelector.selectedSensor) {
+            this.render(window.dateSelector.selectedSensor);
+        } else {
+            console.log("No sensor selected yet. Waiting for sensor selection...");
+            setTimeout(() => this.waitForSensorSelection(), 100);
+        }
+    }
+
+    setupSVG() {
+        const container = document.querySelector(this.containerId);
+        const bounds = container.getBoundingClientRect();
+
+        this.margin = { top: 20, right: 30, bottom: 40, left: 60 };
+        this.width = bounds.width - this.margin.left - this.margin.right;
+        this.height = bounds.height - this.margin.top - this.margin.bottom;
+
+        this.svg = d3.select(this.containerId)
+            .attr("width", this.width + this.margin.left + this.margin.right)
+            .attr("height", this.height + this.margin.top + this.margin.bottom)
+            .append("g")
+            .attr("transform", `translate(${this.margin.left},${this.margin.top})`);
+
+        this.tooltip = d3.select("#boxplot-tooltip");
+    }
+
+    async loadData() {
+        try {
+            const response = await fetch('data/aggregated-water-data/water_level_boxplot_stats.json');
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            this.statsData = await response.json();
+            document.querySelector("#boxplot-loading").style.display = 'none';
+            console.log('Boxplot statistics loaded successfully.');
+        } catch (error) {
+            console.error("Error loading boxplot statistics:", error);
+            document.querySelector("#boxplot-loading").textContent = 'Error loading data.';
+        }
+    }
+
+    listenForStationChanges() {
+        window.addEventListener('sensorChanged', (e) => {
+            const newStationId = e.detail.selectedSensorId;
+            if (newStationId) {
+                this.render(newStationId);
+            } else {
+                console.warn("No station ID provided in sensorChanged event.");
+            }
+        });
+    }
+
+    render(stationId) {
+        this.svg.selectAll("*").remove(); // Clear previous chart
+
+        if (!this.statsData || !this.statsData.stations[stationId]) {
+            console.warn(`No boxplot data available for station ${stationId}`);
+            return;
+        }
+
+        const stationStats = this.statsData.stations[stationId].monthlyStats;
+
+        // --- scales ---
+        const yDomain = [
+            d3.min(stationStats, d => d.min) * 0.95,
+            d3.max(stationStats, d => d.max) * 1.05
+        ];
+
+        const xScale = d3.scaleBand()
+            .range([0, this.width])
+            .domain(d3.range(1, 13).map(m => new Date(2000, m - 1, 1).toLocaleString('default', { month: 'short' })))
+            .paddingInner(0.2)
+            .paddingOuter(0.1);
+
+        const yScale = d3.scaleLinear()
+            .domain(yDomain)
+            .range([this.height, 0]);
+
+        // --- Axes ---
+        this.svg.append("g")
+            .attr("transform", `translate(0, ${this.height})`)
+            .call(d3.axisBottom(xScale));
+
+        this.svg.append("g")
+            .call(d3.axisLeft(yScale))
+            .append("text")
+            .attr("transform", "rotate(-90)")
+            .attr("y", -this.margin.left + 15)
+            .attr("x", -this.height / 2)
+            .attr("dy", "1em")
+            .style("text-anchor", "middle")
+            .style("fill", "#333")
+            .text("Water Level (cm)");
+
+        // --- Drawing Boxplots ---
+        const boxWidth = xScale.bandwidth();
+
+        // Vertical whisker lines
+        this.svg.selectAll(".whisker")
+            .data(stationStats)
+            .enter()
+            .append("line")
+            .attr("class", "whisker")
+            .attr("x1", d => xScale(new Date(2000, d.month - 1, 1).toLocaleString('default', { month: 'short' })) + boxWidth / 2)
+            .attr("x2", d => xScale(new Date(2000, d.month - 1, 1).toLocaleString('default', { month: 'short' })) + boxWidth / 2)
+            .attr("y1", d => yScale(d.min))
+            .attr("y2", d => yScale(d.max));
+
+        // IQR Boxes
+        this.svg.selectAll(".box")
+            .data(stationStats)
+            .enter()
+            .append("rect")
+            .attr("class", "box")
+            .attr("x", d => xScale(new Date(2000, d.month - 1, 1).toLocaleString('default', { month: 'short' })))
+            .attr("y", d => yScale(d.q3))
+            .attr("height", d => yScale(d.q1) - yScale(d.q3))
+            .attr("width", boxWidth);
+
+        // Median lines
+        this.svg.selectAll(".median")
+            .data(stationStats)
+            .enter()
+            .append("line")
+            .attr("class", "median")
+            .attr("x1", d => xScale(new Date(2000, d.month - 1, 1).toLocaleString('default', { month: 'short' })))
+            .attr("x2", d => xScale(new Date(2000, d.month - 1, 1).toLocaleString('default', { month: 'short' })) + boxWidth)
+            .attr("y1", d => yScale(d.median))
+            .attr("y2", d => yScale(d.median));
+            
+        // Tooltip hover area
+        this.svg.selectAll(".hover-area")
+            .data(stationStats)
+            .enter()
+            .append("rect")
+            .attr("class", "hover-area")
+            .attr("x", d => xScale(new Date(2000, d.month - 1, 1).toLocaleString('default', { month: 'short' })))
+            .attr("y", 0)
+            .attr("height", this.height)
+            .attr("width", boxWidth)
+            .style("fill", "none")
+            .style("pointer-events", "all")
+            .on("mouseover", (event, d) => {
+                this.tooltip.transition().duration(200).style("opacity", .9);
+                this.tooltip.html(`
+                    <strong>${new Date(2000, d.month - 1, 1).toLocaleString('default', { month: 'long' })}</strong><br>
+                    Max: ${d.max.toFixed(1)} cm<br>
+                    Q3: ${d.q3.toFixed(1)} cm<br>
+                    Median: ${d.median.toFixed(1)} cm<br>
+                    Q1: ${d.q1.toFixed(1)} cm<br>
+                    Min: ${d.min.toFixed(1)} cm<br>
+                    Count: ${d.count} days
+                `)
+                .style("left", (event.pageX + 15) + "px")
+                .style("top", (event.pageY - 28) + "px");
+            })
+            .on("mouseout", () => {
+                this.tooltip.transition().duration(500).style("opacity", 0);
+            });
+    }
+}
+
+// Initialize the graph once the DOM is loaded
+document.addEventListener("DOMContentLoaded", () => {
+    window.boxplotGraph = new BoxplotGraph("#boxplot-graph");
+});

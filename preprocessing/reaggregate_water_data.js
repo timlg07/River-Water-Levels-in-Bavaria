@@ -88,6 +88,23 @@ function extractYear(dateStr) {
 }
 
 /**
+ * Helper function to calculate quartiles from a sorted array of numbers.
+ * @param {number[]} arr - A sorted array of numbers.
+ * @param {number} q - The quantile to calculate (e.g., 0.25 for Q1, 0.5 for median).
+ * @returns {number} The calculated quantile value.
+ */
+function quantile(arr, q) {
+    const pos = (arr.length - 1) * q;
+    const base = Math.floor(pos);
+    const rest = pos - base;
+    if (arr[base + 1] !== undefined) {
+        return arr[base] + rest * (arr[base + 1] - arr[base]);
+    } else {
+        return arr[base];
+    }
+}
+
+/**
  * Main processing function
  */
 function processWaterLevelData() {
@@ -100,8 +117,10 @@ function processWaterLevelData() {
     
     console.log(`Found ${matchingFiles.length} matching CSV files to process`);
     
-    // Data structure: { year: { sensorId: { metadata, measurements } } }
+    // Data structure for yearly aggregation: { year: { sensorId: { metadata, measurements } } }
     const yearlyData = {};
+    // Data structure for boxplot aggregation: { sensorId: { month: [values] } }
+    const monthlyDataByStation = {};
     
     // Process each file
     matchingFiles.forEach((filename, index) => {
@@ -114,14 +133,33 @@ function processWaterLevelData() {
         const match = filename.match(FILE_PATTERN);
         const sensorId = match[1];
         
+        // Add metadata for boxplot stats if not present
+        if (!monthlyDataByStation[sensorId]) {
+            monthlyDataByStation[sensorId] = {
+                metadata: fileData.metadata,
+                monthlyValues: Array.from({ length: 12 }, () => []) // 12 months, 0-indexed
+            };
+        }
+        
         // Group measurements by year
         const measurementsByYear = {};
         fileData.measurements.forEach(measurement => {
-            const year = extractYear(measurement.datum);
-            if (!measurementsByYear[year]) {
-                measurementsByYear[year] = [];
+            const year = parseInt(extractYear(measurement.datum), 10);
+            const month = new Date(measurement.datum).getUTCMonth(); // 0-11
+            
+            // Add to yearly data structure
+            if (year >= MIN_YEAR) {
+                if (!measurementsByYear[year]) {
+                    measurementsByYear[year] = [];
+                }
+                measurementsByYear[year].push(measurement);
             }
-            measurementsByYear[year].push(measurement);
+
+            // Add to monthly data structure for boxplots (all years)
+            const value = parseFloat(measurement.mittelwert);
+            if (!isNaN(value)) {
+                monthlyDataByStation[sensorId].monthlyValues[month].push(value);
+            }
         });
         
         // Add to yearly data structure
@@ -174,6 +212,42 @@ function processWaterLevelData() {
         fs.writeFileSync(outputPath, JSON.stringify(outputData), 'utf-8');
         console.log(`✅ Created ${outputFilename} with ${outputData.totalSensors} sensors and ${outputData.totalMeasurements} measurements`);
     });
+
+    // Calculate and save boxplot statistics
+    console.log('\nCalculating boxplot statistics for all stations...');
+    const boxplotStats = {
+        generatedAt: new Date().toISOString(),
+        stations: {}
+    };
+
+    Object.keys(monthlyDataByStation).forEach(sensorId => {
+        const stationData = monthlyDataByStation[sensorId];
+        boxplotStats.stations[sensorId] = {
+            metadata: stationData.metadata,
+            monthlyStats: []
+        };
+
+        stationData.monthlyValues.forEach((values, monthIndex) => {
+            if (values.length > 0) {
+                values.sort((a, b) => a - b); // Sort numerically
+                
+                const stats = {
+                    month: monthIndex + 1, // 1-12
+                    count: values.length,
+                    min: values[0],
+                    q1: quantile(values, 0.25),
+                    median: quantile(values, 0.5),
+                    q3: quantile(values, 0.75),
+                    max: values[values.length - 1]
+                };
+                boxplotStats.stations[sensorId].monthlyStats.push(stats);
+            }
+        });
+    });
+
+    const boxplotOutputPath = path.join(OUTPUT_DIR, 'water_level_boxplot_stats.json');
+    fs.writeFileSync(boxplotOutputPath, JSON.stringify(boxplotStats), 'utf-8');
+    console.log(`✅ Created water_level_boxplot_stats.json with statistics for ${Object.keys(boxplotStats.stations).length} stations.`);
     
     console.log('\n🎉 Data reaggregation completed successfully!');
     console.log(`Output files created in: ${OUTPUT_DIR}/`);

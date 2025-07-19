@@ -1,0 +1,41 @@
+.boxplot-graph-container {
+    margin-top: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 15px;
+    background-color: #fff;
+}
+
+#boxplot-graph {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    position: relative;
+}
+
+#boxplot-graph .axis path,
+#boxplot-graph .axis line {
+    fill: none;
+    stroke: #333;
+    shape-rendering: crispEdges;
+}
+
+#boxplot-graph .axis text {
+    font-family: sans-serif;
+    font-size: 11px;
+}
+
+#boxplot-graph .box {
+    stroke: #333;
+    stroke-width: 1px;
+    fill: #87CEEB; /* Light Sky Blue */
+}
+
+#boxplot-graph .median {
+    stroke: #e41a1c; /* Red */
+    stroke-width: 2px;
+}
+
+#boxplot-graph .whisker {
+    stroke: #333;
+    stroke-width: 1.5px;
+}

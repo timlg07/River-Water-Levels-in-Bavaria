@@ -34,7 +34,9 @@ class UIComponents {
             <div class="controls-row graph-container w-100">
                 <div class="control-group">
                     <label for="date-input">Date:</label>
-                    <input type="date" id="date-input" value="${formattedDate}" />
+                    <input type="date" id="date-input" value="${formattedDate}" 
+                           min="${DateSelectorConfig.VALIDATION.MIN_YEAR}-01-01" 
+                           max="${DateSelectorConfig.VALIDATION.MAX_YEAR}-12-31" />
                 </div>
                 <div class="control-group control-group-no-label">
                     <button type="button" id="animate-btn" class="animate-button">
@@ -482,7 +484,7 @@ class UIComponents {
     /**
      * Bind date input change event
      */
-    bindDateInputChange(callback) {
+    bindDateInputChange(callback, currentDate) {
         const dateInput = document.getElementById('date-input');
         if (dateInput) {
             const handleDateSubmit = (e) => {
@@ -490,6 +492,20 @@ class UIComponents {
                 if (dateValue) {
                     // Parse date components to avoid timezone issues
                     const [year, month, day] = dateValue.split('-').map(num => parseInt(num, 10));
+                    
+                    // Validate year range
+                    if (year < DateSelectorConfig.VALIDATION.MIN_YEAR || year > DateSelectorConfig.VALIDATION.MAX_YEAR) {
+                        // Reset to previous valid date
+                        e.target.value = this.formatDate(currentDate);
+                        
+                        // Show user feedback
+                        this.showError(`Date must be between ${DateSelectorConfig.VALIDATION.MIN_YEAR} and ${DateSelectorConfig.VALIDATION.MAX_YEAR}`);
+                        setTimeout(() => {
+                            this.showLoading(''); // Clear error message
+                        }, 3000);
+                        return;
+                    }
+                    
                     const newDate = new Date(year, month - 1, day); // month is 0-based
                     
                     if (!isNaN(newDate)) {

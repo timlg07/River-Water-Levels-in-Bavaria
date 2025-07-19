@@ -109,7 +109,7 @@ class DateSelector {
             }
             
             this.onDateSelected(this.dataService.formatDate(newDate));
-        });
+        }, this.selectedDate);
 
         // Initialize animation controller
         this.animationController.init();
@@ -315,7 +315,16 @@ class DateSelector {
      * Set selected date programmatically
      */
     setSelectedDate(date) {
-        this.selectedDate = new Date(date);
+        const newDate = new Date(date);
+        const year = newDate.getFullYear();
+        
+        // Validate year range
+        if (year < DateSelectorConfig.VALIDATION.MIN_YEAR || year > DateSelectorConfig.VALIDATION.MAX_YEAR) {
+            console.warn(`Date year ${year} is outside valid range (${DateSelectorConfig.VALIDATION.MIN_YEAR}-${DateSelectorConfig.VALIDATION.MAX_YEAR}). Date not changed.`);
+            return;
+        }
+        
+        this.selectedDate = newDate;
         this.uiComponents.setDateInputValue(this.selectedDate);
         this.calendar.setSelectedDate(this.selectedDate);
         this.animationController.setCurrentDate(this.selectedDate);

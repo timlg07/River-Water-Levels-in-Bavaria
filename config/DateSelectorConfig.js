@@ -140,8 +140,8 @@ const DateSelectorConfig = {
 
     // Validation Rules
     VALIDATION: {
-        MIN_YEAR: 1900,
-        MAX_YEAR: 2100,
+        MIN_YEAR: 1954,
+        MAX_YEAR: 2024,
         DATE_FORMAT_REGEX: /^\d{4}-\d{2}-\d{2}$/,
         SENSOR_ID_REGEX: /^\d+$/
     },

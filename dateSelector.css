@@ -812,3 +812,7 @@ h1.graph-title {
     pointer-events: none;
 }
 
+
+#two-week-graph-stats {
+    margin-top: 40px;
+}

@@ -264,8 +264,7 @@ class WaterLevelGraph {
                 .attr('d', line)
                 .style('fill', 'none')
                 .style('stroke', '#86909c')
-                .style('stroke-width', '2px')
-                .style('stroke-dasharray', '5,5');
+                .style('stroke-width', '2px');
         }
         
         // Add current year line (if data exists)
@@ -500,8 +499,7 @@ class WaterLevelGraph {
                 .attr('y1', 0)
                 .attr('y2', 0)
                 .style('stroke', '#86909c')
-                .style('stroke-width', '2px')
-                .style('stroke-dasharray', '5,5');
+                .style('stroke-width', '2px');
             
             averageLegend.append('text')
                 .attr('x', 25)
@@ -509,7 +507,7 @@ class WaterLevelGraph {
                 .attr('dy', '0.35em')
                 .style('font-size', '12px')
                 .style('fill', '#24292f')
-                .text('Long-term Average');
+                .text('Average');
             
             legendYOffset += 20;
         }
@@ -812,12 +810,41 @@ class WaterLevelGraph {
      */
     addWarningLevelsToLegend(legend, startOffset, warningLevelsData, selectedSensor) {
         if (!warningLevelsData || !selectedSensor || !warningLevelsData.sensors || !warningLevelsData.sensors[selectedSensor]) {
-            return startOffset;
+            let currentOffset = startOffset + 10;
+            
+            const noDataLegend = legend.append('g')
+                .attr('transform', `translate(0, ${currentOffset})`);
+            
+            noDataLegend.append('text')
+                .attr('x', 0)
+                .attr('y', 0)
+                .attr('dy', '0.35em')
+                .style('font-size', '11px')
+                .style('fill', '#6c757d')
+                .style('font-style', 'italic')
+                .text('No warning levels defined');
+            
+            return currentOffset + 15;
         }
         
         const sensorWarningLevels = warningLevelsData.sensors[selectedSensor].warningLevels;
         if (!sensorWarningLevels) {
-            return startOffset;
+            // Show "No warning levels defined" when sensor has no warning levels
+            let currentOffset = startOffset + 10;
+            
+            const noDataLegend = legend.append('g')
+                .attr('transform', `translate(0, ${currentOffset})`);
+            
+            noDataLegend.append('text')
+                .attr('x', 0)
+                .attr('y', 0)
+                .attr('dy', '0.35em')
+                .style('font-size', '11px')
+                .style('fill', '#6c757d')
+                .style('font-style', 'italic')
+                .text('No warning levels defined');
+            
+            return currentOffset + 15;
         }
         
         // Define warning level configuration
@@ -846,22 +873,44 @@ class WaterLevelGraph {
         
         let currentOffset = startOffset + 10; // Add some spacing
         
-        // Add title for warning levels section
-        if (Object.keys(sensorWarningLevels).some(key => sensorWarningLevels[key] !== null && sensorWarningLevels[key] !== undefined)) {
-            const titleLegend = legend.append('g')
+        // Check if any warning levels are defined for this sensor
+        const hasWarningLevels = Object.keys(sensorWarningLevels).some(key => 
+            sensorWarningLevels[key] !== null && 
+            sensorWarningLevels[key] !== undefined && 
+            !isNaN(sensorWarningLevels[key])
+        );
+        
+        if (!hasWarningLevels) {
+            // Show "No warning levels defined" when all warning levels are null/undefined
+            const noDataLegend = legend.append('g')
                 .attr('transform', `translate(0, ${currentOffset})`);
             
-            titleLegend.append('text')
+            noDataLegend.append('text')
                 .attr('x', 0)
                 .attr('y', 0)
                 .attr('dy', '0.35em')
                 .style('font-size', '11px')
-                .style('font-weight', 'bold')
-                .style('fill', '#24292f')
-                .text('Warning Levels:');
+                .style('fill', '#6c757d')
+                .style('font-style', 'italic')
+                .text('No warning levels defined');
             
-            currentOffset += 15;
+            return currentOffset + 15;
         }
+        
+        // Add title for warning levels section
+        const titleLegend = legend.append('g')
+            .attr('transform', `translate(0, ${currentOffset})`);
+        
+        titleLegend.append('text')
+            .attr('x', 0)
+            .attr('y', 0)
+            .attr('dy', '0.35em')
+            .style('font-size', '11px')
+            .style('font-weight', 'bold')
+            .style('fill', '#24292f')
+            .text('Warning Levels:');
+        
+        currentOffset += 15;
         
         // Add warning level legend items
         warningLevelConfig.forEach(config => {

@@ -836,12 +836,62 @@ class TwoWeekWaterLevelGraph {
      */
     addWarningLevelsToLegend(legend, startOffset, warningLevelsData, selectedSensor) {
         if (!warningLevelsData || !selectedSensor || !warningLevelsData.sensors || !warningLevelsData.sensors[selectedSensor]) {
-            return startOffset;
+            // Show "No warning levels defined" when no data is available
+            const noDataLegend = legend.append('g')
+                .attr('transform', `translate(${startOffset}, 0)`);
+            
+            noDataLegend.append('text')
+                .attr('x', 0)
+                .attr('y', 0)
+                .attr('dy', '0.35em')
+                .style('font-size', '10px')
+                .style('fill', '#6c757d')
+                .style('font-style', 'italic')
+                .text('No warning levels defined');
+            
+            return startOffset + 150; // Give enough space for the text
         }
         
         const sensorWarningLevels = warningLevelsData.sensors[selectedSensor].warningLevels;
         if (!sensorWarningLevels) {
-            return startOffset;
+            // Show "No warning levels defined" when sensor has no warning levels
+            const noDataLegend = legend.append('g')
+                .attr('transform', `translate(${startOffset}, 0)`);
+            
+            noDataLegend.append('text')
+                .attr('x', 0)
+                .attr('y', 0)
+                .attr('dy', '0.35em')
+                .style('font-size', '10px')
+                .style('fill', '#6c757d')
+                .style('font-style', 'italic')
+                .text('No warning levels defined');
+            
+            return startOffset + 150; // Give enough space for the text
+        }
+        
+        // Check if any warning levels are defined for this sensor
+        const hasWarningLevels = Object.keys(sensorWarningLevels).some(key => 
+            sensorWarningLevels[key] !== null && 
+            sensorWarningLevels[key] !== undefined && 
+            !isNaN(sensorWarningLevels[key])
+        );
+        
+        if (!hasWarningLevels) {
+            // Show "No warning levels defined" when all warning levels are null/undefined
+            const noDataLegend = legend.append('g')
+                .attr('transform', `translate(${startOffset}, 0)`);
+            
+            noDataLegend.append('text')
+                .attr('x', 0)
+                .attr('y', 0)
+                .attr('dy', '0.35em')
+                .style('font-size', '10px')
+                .style('fill', '#6c757d')
+                .style('font-style', 'italic')
+                .text('No warning levels defined');
+            
+            return startOffset + 150; // Give enough space for the text
         }
         
         // Define warning level configuration

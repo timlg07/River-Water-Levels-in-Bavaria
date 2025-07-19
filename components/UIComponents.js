@@ -337,28 +337,56 @@ class UIComponents {
         legend.innerHTML = '';
         legend.appendChild(legendTitle);
         
-        // Add warning levels based on selected sensor
-        if (selectedSensorId && warningLevelsData?.sensors?.[selectedSensorId]?.warningLevels) {
-            const warningLevels = warningLevelsData.sensors[selectedSensorId].warningLevels;
-            const levels = [
-                { key: 'meldestufe1', className: 'warning1', label: 'Warning Level 1' },
-                { key: 'meldestufe2', className: 'warning2', label: 'Warning Level 2' },
-                { key: 'meldestufe3', className: 'warning3', label: 'Warning Level 3' },
-                { key: 'meldestufe4', className: 'warning4', label: 'Warning Level 4' }
-            ];
-            
-            levels.forEach(level => {
-                if (warningLevels[level.key]) {
-                    const levelItem = document.createElement('div');
-                    levelItem.className = 'legend-item';
-                    levelItem.innerHTML = `
-                        <div class="legend-color level-${level.className}"></div>
-                        <span>${level.label}</span>
-                    `;
-                    legend.appendChild(levelItem);
-                }
-            });
+        // Check if warning levels are available
+        if (!selectedSensorId || !warningLevelsData?.sensors?.[selectedSensorId]?.warningLevels) {
+            // Show "No warning levels defined" when no data is available
+            const noDataItem = document.createElement('div');
+            noDataItem.className = 'legend-item no-warning-levels';
+            noDataItem.innerHTML = `
+                <span style="color: #6c757d; font-style: italic; font-size: 12px;">No warning levels defined</span>
+            `;
+            legend.appendChild(noDataItem);
+            return;
         }
+        
+        const warningLevels = warningLevelsData.sensors[selectedSensorId].warningLevels;
+        const levels = [
+            { key: 'meldestufe1', className: 'warning1', label: 'Warning Level 1' },
+            { key: 'meldestufe2', className: 'warning2', label: 'Warning Level 2' },
+            { key: 'meldestufe3', className: 'warning3', label: 'Warning Level 3' },
+            { key: 'meldestufe4', className: 'warning4', label: 'Warning Level 4' }
+        ];
+        
+        // Check if any warning levels are actually defined (not null/undefined)
+        const hasAnyWarningLevels = levels.some(level => 
+            warningLevels[level.key] !== null && 
+            warningLevels[level.key] !== undefined && 
+            !isNaN(warningLevels[level.key])
+        );
+        
+        if (!hasAnyWarningLevels) {
+            // Show "No warning levels defined" when all warning levels are null/undefined
+            const noDataItem = document.createElement('div');
+            noDataItem.className = 'legend-item no-warning-levels';
+            noDataItem.innerHTML = `
+                <span style="color: #6c757d; font-style: italic; font-size: 12px;">No warning levels defined</span>
+            `;
+            legend.appendChild(noDataItem);
+            return;
+        }
+        
+        // Add warning levels based on selected sensor
+        levels.forEach(level => {
+            if (warningLevels[level.key] !== null && warningLevels[level.key] !== undefined && !isNaN(warningLevels[level.key])) {
+                const levelItem = document.createElement('div');
+                levelItem.className = 'legend-item';
+                levelItem.innerHTML = `
+                    <div class="legend-color level-${level.className}"></div>
+                    <span>${level.label}</span>
+                `;
+                legend.appendChild(levelItem);
+            }
+        });
     }
 
     /**

@@ -185,7 +185,7 @@ class BoxplotGraph {
             .on("mouseover", (event, d) => {
                 this.tooltip.transition().duration(200).style("opacity", .9);
                 this.tooltip.html(`
-                    <strong>${new Date(2000, d.month - 1, 1).toLocaleString('default', { month: 'long' })}</strong><br>
+                    <strong>${new Date(2000, d.month - 1, 1).toLocaleString('default', { month: 'long' })}</strong>
                     Max: ${d.max.toFixed(1)} cm<br>
                     Q3: ${d.q3.toFixed(1)} cm<br>
                     Median: ${d.median.toFixed(1)} cm<br>

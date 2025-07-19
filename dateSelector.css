@@ -627,6 +627,7 @@ h1.graph-title {
 /* Two week graph specific styles */
 .two-week-water-level-graph {
     width: 100%;
+    aspect-ratio: 16 / 9;
     display: flex;
     justify-content: center;
     align-items: center;

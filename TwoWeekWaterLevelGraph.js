@@ -14,10 +14,9 @@ class TwoWeekWaterLevelGraph {
         this.createGraphContainer();
         this.createGraphTooltip();
         
-        // Try to initialize with data if available - add more delay to ensure DOM is ready
         setTimeout(() => {
             this.initWithDateSelector();
-        }, 200);
+        }, 100); // wait because the html needs to be rendered :/
     }
     
     createGraphContainer() {
@@ -119,11 +118,13 @@ class TwoWeekWaterLevelGraph {
             // Animate transition to new data
             this.animateGraphTransition(twoWeekData, sensorName, selectedDate, warningLevelsData, selectedSensor);
         } else {
-            // Create the D3 visualization for the first time
-            this.renderTwoWeekGraph(twoWeekData, sensorName, selectedDate, warningLevelsData, selectedSensor);
-            
-            // Show graph and hide loading with fade in animation
+            setTimeout(() => {
+                // Create the D3 visualization for the first time
+                this.renderTwoWeekGraph(twoWeekData, sensorName, selectedDate, warningLevelsData, selectedSensor);
+                
+                // Show graph and hide loading with fade in animation
             this.showGraphWithAnimation();
+            }, 100); // delay needed because HTML is added dynamically :/
         }
     }
     
@@ -414,19 +415,17 @@ class TwoWeekWaterLevelGraph {
         
         container.innerHTML = ''; // Clear previous graph
         
-        
-        
         // Set up dimensions
         const margin = { top: 15, right: 80, bottom: 60, left: 60 };
-        const containerWidth = 630; // Fixed width for grid layout
-        const width = containerWidth - margin.left - margin.right;
-        const height = 300 - margin.top - margin.bottom; // Fixed height for grid layout
+        const containerBounds = container.getBoundingClientRect();
+        const width = containerBounds.width - margin.left - margin.right;
+        const height = containerBounds.height - margin.top - margin.bottom; // Fixed height for grid layout
         
         // Create SVG
         const svg = d3.select(container)
             .append('svg')
-            .attr('width', containerWidth)
-            .attr('height', 300);
+            .attr('width', containerBounds.width)
+            .attr('height', containerBounds.height);
             
         const g = svg.append('g')
             .attr('transform', `translate(${margin.left},${margin.top})`);
@@ -936,7 +935,7 @@ class TwoWeekWaterLevelGraph {
         // Don't show loading state during updates to prevent flash
         
         // Ensure container is created/updated first
-        this.createGraphContainer();
+        this.createGraphContainer(); // TODO: why is this done here again?
         
         // Immediately create the graph without delay to ensure smooth transitions
         this.createTwoWeekGraph(waterLevels, selectedSensor, availableSensors, selectedDate, warningLevelsData);

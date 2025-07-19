@@ -5,51 +5,62 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard</title>
     
-    <!-- include d3 -->
-    <script src="https://d3js.org/d3.v7.min.js"></script>
-    <!-- TopoJSON library for handling geographic data -->
-    <script src="https://unpkg.com/topojson@3"></script>
-
-    <!-- include jQueryUI -->
-    <script src="https://code.jquery.com/jquery-3.6.1.js"></script>
-    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
-    
     <!-- Styles -->
     <link rel="stylesheet" href="dateSelector.css">
     <link rel="stylesheet" type="text/css" href="map.css">
+    <link rel="stylesheet" type="text/css" href="boxplot.css">
+    <link rel="stylesheet" type="text/css" href="layout.css">
 </head>
 <body>
-    <div id="date-selector"></div>
-    
     <!-- Dashboard Grid Layout -->
     <div class="dashboard-container">
-        <!-- First Row: Two graphs side by side -->
-        <div class="graphs-row">
-            <div class="graph-container" id="two-week-graph-container">
-                <!-- Two week graph will be inserted here by TwoWeekWaterLevelGraph.js -->
-            </div>
-            <div class="graph-container" id="placeholder-graph-container">
-                <div class="placeholder-graph">
-                    <div class="placeholder-header">
-                        <h3>Additional Analysis</h3>
-                        <p>Future graph placeholder</p>
-                    </div>
-                    <div class="placeholder-content">
-                        <div class="placeholder-icon">📊</div>
-                        <p>This space is reserved for additional water level analysis visualization</p>
-                    </div>
+
+        <div class="graph-container w-100">
+            <div class="graph-header">
+                <h1 class="graph-title">River Water Levels in Bavaria</h1>
+                <div class="instructions">
+                    Select a date and monitoring station to view the respective water levels.
+                    Start an animation to see the water levels change over time.
                 </div>
             </div>
         </div>
 
-        <!-- Second Row: Map (full width, reduced height) -->
-        <div class="map-row">
-            <div class="map-container-wrapper">
-                <div class="map-controls">
-                    <button class="control-button" onclick="resetView()">Reset View</button>
-                    <button class="control-button" onclick="zoomIn()">Zoom In</button>
-                    <button class="control-button" onclick="zoomOut()">Zoom Out</button>
-                    <button class="control-button" id="riverColoringToggle" onclick="toggleRiverColoring()">Enable River Coloring</button>
+        <div class="graph-container w-100" id="date-selector" style="display: contents;"></div>
+
+        <div class="graph-container w-50" id="two-week-graph-container">
+            <!-- Two week graph will be inserted here by TwoWeekWaterLevelGraph.js -->
+        </div>
+        
+        <!-- Boxplot Graph Container -->
+        <div class="graph-container w-50">
+            <div class="graph-header">
+                <h2 class="graph-title">Monthly Water Level Distribution (All Years)</h2>
+                <div id="boxplot-loading" class="loading">Loading statistics...</div>
+                <div class="instructions">
+                    Distribution of daily average water levels for each month, aggregated across all available years.
+                </div>
+            </div>
+            <div class="graph-content">
+                <svg id="boxplot-graph"></svg>
+            </div>
+            <div class="graph-tooltip" id="boxplot-tooltip"></div>
+        </div>
+
+        <div class="graph-container w-100">
+            <div class="graph-header twocols">
+                <div class="left">
+                    <div class="instructions">
+                        💧 <span class="station-count">water level monitoring stations:</span> click to select<br>
+                        🔍 Use mouse wheel to zoom • Drag to pan • Click cities to zoom in
+                    </div>
+                    <div class="controls">
+                        <button class="control-button" onclick="resetView()">Reset View</button>
+                        <button class="control-button" onclick="zoomIn()">Zoom In</button>
+                        <button class="control-button" onclick="zoomOut()">Zoom Out</button>
+                        <button class="control-button" id="riverColoringToggle">Enable River Coloring</button>
+                    </div>
+                </div>
+                <div class="right controls">
                     <div class="lod-selector">
                         <label for="lodSelect">Level of Detail:</label>
                         <select id="lodSelect" class="lod-select" onchange="changeLevelOfDetail()">
@@ -60,20 +71,26 @@
                         </select>
                     </div>
                 </div>
-                <div class="map-container">
-                    <svg id="map"></svg>
-                </div>
-                <div class="map-tooltip" id="map-tooltip"></div>
             </div>
+            <div class="map-container">
+                <svg id="map"></svg>
+            </div>
+            <div class="map-tooltip" id="map-tooltip"></div>
         </div>
 
-        <!-- Third Row: Yearly water level graph (full width) -->
-        <div class="yearly-graph-row">
-            <div id="water-level-graph"></div>
+        <div class="graph-container w-100" id="water-level-graph">
+            <!-- Water Level Graph will be inserted here by js -->
         </div>
     </div>
     
-    <!-- JavaScript -->
+    <!-- include d3 -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <!-- TopoJSON library for handling geographic data -->
+    <script src="https://unpkg.com/topojson@3"></script>
+    <!-- include jQueryUI -->
+    <script src="https://code.jquery.com/jquery-3.6.1.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
+    <!-- custom JavaScript -->
     <script src="config/DateSelectorConfig.js"></script>
     <script src="services/WaterDataService.js"></script>
     <script src="components/Calendar.js"></script>
@@ -85,5 +102,6 @@
     <script src="dateSelector.js"></script>
     <script src="coordinates.js"></script>
     <script src="map.js"></script>
+    <script src="BoxplotGraph.js"></script>
 </body>
 </html>

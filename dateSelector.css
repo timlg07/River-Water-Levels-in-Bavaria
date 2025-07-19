@@ -1,17 +1,7 @@
 /* Date Selector Styles */
 :root {
     --dashboard-max-width: 1200px;
-}
-
-.date-selector-container {
-    max-width: var(--dashboard-max-width);
-    margin: 20px auto;
-    padding: 30px;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-    border-radius: 12px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-    overflow: visible;
 }
 
 .controls-row {
@@ -19,7 +9,6 @@
     align-items: flex-start;
     justify-content: space-evenly;
     gap: 25px;
-    margin-bottom: 40px;
     flex-wrap: wrap;
     background: white;
     padding: 20px;
@@ -37,14 +26,14 @@
 }
 
 .control-group-no-label {
-    padding-top: 32px; /* Push down to align with input elements below labels */
+    padding-top: 25px; /* Push down to align with input elements below labels */
 }
 
 .control-group label {
     font-weight: 600;
     font-size: 14px;
     color: #24292e;
-    margin-bottom: 6px;
+    margin-bottom: 0;
     text-transform: uppercase;
     letter-spacing: 0.5px;
 }
@@ -142,24 +131,6 @@
 .animate-button.animating:hover {
     border-color: #1e7e34;
     background: linear-gradient(135deg, #1e7e34 0%, #17a2b8 100%);
-}
-
-/* Calendar Grid Styles */
-.calendar-container {
-    margin-top: 20px;
-    background: white;
-    padding: 25px 30px;
-    border-radius: 8px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-    overflow: visible;
-}
-
-.calendar-title {
-    font-size: 18px;
-    font-weight: 600;
-    margin-bottom: 10px;
-    color: #24292e;
-    text-align: center;
 }
 
 .data-indicator {
@@ -370,32 +341,17 @@
     max-width: 100%;
 }
 
-/* Water Level Graph Styles */
-.water-level-graph-container {
-    max-width: var(--dashboard-max-width);
-    margin: 30px auto;
-    padding: 30px;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-    border-radius: 12px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-    overflow: visible;
-}
-
-.graph-header {
-    background: white;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-    margin-bottom: 20px;
-}
 
 .graph-title {
-    font-size: 24px;
-    font-weight: 700;
+    font-size: 18px;
+    font-weight: 600;
     color: #24292e;
     margin: 0 0 10px 0;
     text-align: center;
+}
+h1.graph-title {
+    font-size: 24px;
+    font-weight: 700;
 }
 
 .graph-subtitle {
@@ -404,15 +360,6 @@
     margin: 0;
     text-align: center;
 }
-
-.graph-content {
-    background: white;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-    min-height: 500px;
-}
-
 .graph-footer {
     background: white;
     padding: 20px;
@@ -582,6 +529,10 @@
     border-radius: 6px;
     font-size: 14px;
 }
+.graph-stats.legend {
+    justify-content: center;
+    gap: 20px;
+}
 
 .stat-item {
     text-align: center;
@@ -671,34 +622,6 @@
     flex-direction: column;
 }
 
-.two-week-water-level-graph-container .graph-header {
-    background: #f6f8fa;
-    border-bottom: 1px solid #d1d9e0;
-    border-radius: 8px 8px 0 0;
-    padding: 12px 15px;
-    flex-shrink: 0;
-}
-
-.two-week-water-level-graph-container .graph-title {
-    margin: 0 0 3px 0;
-    font-size: 14px;
-    font-weight: 600;
-    color: #24292f;
-}
-
-.two-week-water-level-graph-container .graph-subtitle {
-    margin: 0;
-    font-size: 12px;
-    color: #656d76;
-    font-weight: normal;
-}
-
-.two-week-water-level-graph-container .graph-content {
-    position: relative;
-    flex: 1;
-    padding: 15px;
-    overflow: hidden;
-}
 
 /* Two week graph specific styles */
 .two-week-water-level-graph {
@@ -778,198 +701,17 @@
 }
 
 /* Warning level styles for two week graph */
-.two-week-water-level-graph-container .warning-level-line {
+#two-week-water-level-graph .warning-level-line {
     pointer-events: none;
 }
 
-.two-week-water-level-graph-container .warning-level-label {
+#two-week-water-level-graph .warning-level-label {
     pointer-events: none;
     font-size: 11px;
     font-weight: bold;
 }
 
-.two-week-water-level-graph-container .warning-level-label-bg {
+#two-week-water-level-graph .warning-level-label-bg {
     pointer-events: none;
 }
 
-/* Responsive design for two week graph */
-@media (max-width: 768px) {
-    .two-week-water-level-graph-container {
-        margin: 15px 0;
-    }
-    
-    .two-week-water-level-graph-container .graph-content {
-        padding: 15px;
-    }
-    
-    .two-week-water-level-graph-container .graph-title {
-        font-size: 14px;
-    }
-    
-    .two-week-water-level-graph-container .graph-subtitle {
-        font-size: 12px;
-    }
-}
-
-/* Dashboard Grid Layout Styles */
-.dashboard-container {
-    max-width: var(--dashboard-max-width);
-    margin: 0 auto;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-    border-radius: 12px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-}
-
-/* First Row: Two graphs side by side */
-.graphs-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    height: 400px;
-}
-
-.graph-container {
-    background: white;
-    border-radius: 8px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-}
-
-/* Placeholder graph styles */
-.placeholder-graph {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-}
-
-.placeholder-header {
-    background: #f6f8fa;
-    border-bottom: 1px solid #d1d9e0;
-    padding: 15px 20px;
-    text-align: center;
-}
-
-.placeholder-header h3 {
-    margin: 0 0 5px 0;
-    font-size: 16px;
-    font-weight: 600;
-    color: #24292f;
-}
-
-.placeholder-header p {
-    margin: 0;
-    font-size: 14px;
-    color: #656d76;
-}
-
-.placeholder-content {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 40px 20px;
-    color: #656d76;
-}
-
-.placeholder-icon {
-    font-size: 48px;
-    margin-bottom: 20px;
-    opacity: 0.6;
-}
-
-.placeholder-content p {
-    text-align: center;
-    max-width: 250px;
-    line-height: 1.5;
-}
-
-/* Second Row: Map (full width, reduced height) */
-.map-row {
-    height: 533px; /* 400px * 4/3 = 533px */
-}
-
-.map-container-wrapper {
-    background: white;
-    border-radius: 8px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-}
-
-.map-controls {
-    background: #f6f8fa;
-    border-bottom: 1px solid #d1d9e0;
-    padding: 15px 20px;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-.map-container {
-    flex: 1;
-    position: relative;
-    overflow: hidden;
-}
-
-.map-container svg {
-    width: 100%;
-    height: 100%;
-}
-
-/* Third Row: Yearly graph (full width) */
-.yearly-graph-row {
-    width: 100%;
-}
-
-/* Responsive design */
-@media (max-width: 1200px) {
-    .dashboard-container {
-        max-width: var(--dashboard-max-width);
-        padding: 15px;
-    }
-    
-    .graphs-row {
-        height: 350px;
-    }
-    
-    .map-row {
-        height: 467px; /* 350px * 4/3 = 467px */
-    }
-}
-
-@media (max-width: 768px) {
-    .graphs-row {
-        grid-template-columns: 1fr;
-        height: auto;
-    }
-    
-    .graph-container {
-        height: 300px;
-    }
-    
-    .map-row {
-        height: 400px; /* 300px * 4/3 = 400px */
-    }
-    
-    .map-controls {
-        flex-direction: column;
-        gap: 10px;
-    }
-    
-    .dashboard-container {
-        padding: 10px;
-        gap: 15px;
-        max-width: var(--dashboard-max-width);
-    }
-}

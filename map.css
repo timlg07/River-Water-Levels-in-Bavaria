@@ -10,6 +10,12 @@ body {
     padding: 0;
     overflow: hidden;
     height: 600px;
+    border-radius: 8px;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
 }
 
 .map-tooltip {

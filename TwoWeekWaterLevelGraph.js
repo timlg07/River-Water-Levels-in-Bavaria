@@ -169,9 +169,9 @@ class TwoWeekWaterLevelGraph {
         
         // Get scales and dimensions (reuse from renderTwoWeekGraph)
         const margin = { top: 15, right: 80, bottom: 60, left: 60 };
-        const containerWidth = 600;
-        const width = containerWidth - margin.left - margin.right;
-        const height = 300 - margin.top - margin.bottom;
+        const bounds = container.getBoundingClientRect();
+        const width = bounds.width - margin.left - margin.right;
+        const height = bounds.height - margin.top - margin.bottom;
         
         const g = svg.select('g');
         

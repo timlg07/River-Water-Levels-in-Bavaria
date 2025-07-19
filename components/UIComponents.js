@@ -31,30 +31,32 @@ class UIComponents {
         const year = selectedDate.getFullYear();
 
         container.innerHTML = `
-            <div class="date-selector-container">
-                <div class="controls-row">
-                    <div class="control-group">
-                        <label for="date-input">Date:</label>
-                        <input type="date" id="date-input" value="${formattedDate}" />
-                    </div>
-                    <div class="control-group control-group-no-label">
-                        <button type="button" id="animate-btn" class="animate-button">
-                            <span class="animate-text">▶ Animate</span>
-                        </button>
-                    </div>
-                    <div class="control-group">
-                        <label for="measuring-points">Measuring Points:</label>
-                        <div class="sensor-selection">
-                            <input type="text" id="sensor-search" placeholder="Search sensors..." />
-                            <select id="measuring-points" size="5">
-                                <option value="">Loading sensors...</option>
-                            </select>
-                        </div>
+            <div class="controls-row graph-container w-100">
+                <div class="control-group">
+                    <label for="date-input">Date:</label>
+                    <input type="date" id="date-input" value="${formattedDate}" />
+                </div>
+                <div class="control-group control-group-no-label">
+                    <button type="button" id="animate-btn" class="animate-button">
+                        <span class="animate-text">▶ Animate</span>
+                    </button>
+                </div>
+                <div class="control-group">
+                    <label for="measuring-points">Measuring Points:</label>
+                    <div class="sensor-selection">
+                        <input type="text" id="sensor-search" placeholder="Search sensors..." />
+                        <select id="measuring-points" size="5">
+                            <option value="">Loading sensors...</option>
+                        </select>
                     </div>
                 </div>
-                
-                <div class="calendar-container">
-                    <div class="calendar-title" id="calendar-title">Water Level History (${year})</div>
+            </div>
+            
+            <div class="calendar-container graph-container w-100">
+                <div class="graph-header">
+                    <div class="graph-title" id="calendar-title">Water Level History (${year})</div>
+                </div>
+                <div class="graph-content">
                     <div class="calendar-wrapper">
                         <div class="weekday-labels">
                             <div>Mon</div>
@@ -71,7 +73,7 @@ class UIComponents {
                         </div>
                     </div>
                     
-                    <div class="legend" id="calendar-legend">
+                    <div class="graph-stats legend" id="calendar-legend">
                         <span>Water Levels:</span>
                         <div class="legend-item">
                             <div class="legend-color level-normal"></div>

@@ -262,7 +262,8 @@ async function addRiversFromGeoJSON(lod = currentLOD) {
         // Update LOD info with metadata
         if (filteredRiversData.metadata) {
             const meta = filteredRiversData.metadata;
-            updateLODInfo(`${meta.filtered_feature_count} features, ${meta.total_points} points`);
+            const lodText = lod === 'high' ? 'High' : lod === 'medium' ? 'Medium' : lod === 'low' ? 'Low' : 'Maximum';
+            updateLODInfo(`${lodText} level of detail, ${meta.filtered_feature_count} features, ${meta.total_points} points`);
         } else {
             updateLODInfo(`${filteredRiversData.features.length} features loaded`);
         }

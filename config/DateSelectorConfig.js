@@ -155,11 +155,6 @@ const DateSelectorConfig = {
 
     // Integration Settings
     INTEGRATION: {
-        MAP_FUNCTIONS: {
-            REFRESH_STATIONS: 'refreshWaterLevelStations',
-            UPDATE_STATION_COLORS: 'updateStationColors',
-            UPDATE_STATION_SELECTION: 'updateStationSelection'
-        },
         WINDOW_VARIABLES: {
             DATE_SELECTOR: 'dateSelector',
             DATE_INPUT: 'dateInput'

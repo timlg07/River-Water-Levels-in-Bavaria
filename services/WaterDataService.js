@@ -115,7 +115,9 @@ class WaterDataService {
         // Sort sensors by name for better UX
         this.availableSensors.sort((a, b) => a.name.localeCompare(b.name));
         
-        console.log(`Extracted ${this.availableSensors.length} sensors:`, this.availableSensors);
+        if (window.debug) {
+            console.log(`Extracted ${this.availableSensors.length} sensors:`, this.availableSensors);
+        }
     }
 
     /**
@@ -251,7 +253,6 @@ class WaterDataService {
         
         // Get warning levels for this sensor
         const sensorWarningLevels = this.warningLevelsData?.sensors?.[sensorId]?.warningLevels;
-        console.log(`Sensor ${sensorId} warning levels:`, sensorWarningLevels, sensorWarningLevels&&Object.keys(sensorWarningLevels));
         
         if (!sensorWarningLevels || Object.keys(sensorWarningLevels).length === 0) {
             // If no warning levels defined, determine normal intensity if yearly average is available

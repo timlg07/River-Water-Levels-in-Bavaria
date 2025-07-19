@@ -22,7 +22,7 @@ const tooltip = d3.select("#map-tooltip");
 window.currentStationSizes = {
     base: 3,
     hover: 3.25,
-    selected: 6,
+    selected: 4.5,
     strokeWidth: 1,
     hoverStrokeWidth: 1
 };
@@ -43,18 +43,17 @@ const path = d3.geoPath().projection(projection);
 // Map zoom and pan behavior
 const zoom = d3.zoom()
     .scaleExtent([0.75, 9]) // Allow zooming from 75% to 900%
-    .on("zoom", zoomed);
-
-function zoomed(event) {
-    const { transform } = event;
-    // Apply transform to the map group
-    mapGroup.attr("transform", transform.toString());
-    
-    // Update station sizes based on zoom level
-    updateStationSizes(transform.k);
-}
-
+    .on("zoom", function (event) {
+        const { transform } = event;
+        mapGroup.attr("transform", transform.toString());
+        updateStationSizes(transform.k);
+    });
 svg.call(zoom);
+
+
+// Current level of detail
+let currentLOD = 'high';
+let currentRiversData = null;
 
 
 function showError(message) {
@@ -63,10 +62,6 @@ function showError(message) {
         .attr("class", "error")
         .text(message);
 }
-
-// Current level of detail
-let currentLOD = 'high';
-let currentRiversData = null;
 
 function getWarningLevelText(warningLevel) {
     switch (warningLevel) {
@@ -312,26 +307,11 @@ async function changeLevelOfDetail() {
         }
     }
 }
-
-// Function to draw the map
-function drawMap(features) {
-    d3.select("#loading").remove();
-    
-    // Draw states/regions in the map group
-    basemapGroup.selectAll(".state")
-        .data(features)
-        .enter()
-        .append("path")
-        .attr("class", "state")
-        .attr("d", path);
-}
 async function addCitiesFromGeoJSON() {
     try {
         // pre filtered data from https://raw.githubusercontent.com/drei01/geojson-world-cities/master/cities.geojson
         const response = await fetch('./data/cities_bavaria.geo.json');
         const bavariaCities = await response.json();
-
-        console.log(`Found ${bavariaCities.features.length} cities in Bavaria`);
 
         // Add city polygons to the map group
         cityGroup.selectAll(".city")
@@ -371,7 +351,7 @@ async function addCitiesFromGeoJSON() {
                     .call(zoom.transform, d3.zoomIdentity.translate(translate[0], translate[1]).scale(scale));
             });
         
-        console.log("Cities added to map");
+        console.log(`Loaded ${bavariaCities.features.length} cities in Bavaria`);
         
     } catch (error) {
         console.error("Error loading cities data:", error);
@@ -574,36 +554,30 @@ function updateStationSelection(selectedSensorId) {
     }
 }
 
-// Function to refresh stations when sensor data is updated
-function refreshWaterLevelStations() {
-    console.log('Refreshing water level stations...');
-    addWaterLevelStations();
-}
-
-async function loadMap() {
+async function addBavariaFromGeoJSON() {
     // filtered data from https://raw.githubusercontent.com/isellsoap/deutschlandGeoJSON/main/2_bundeslaender/1_sehr_hoch.geo.json
     const response = await fetch('./data/bavaria.geo.json');
     const bavaria = await response.json();
-    
-    if (bavaria.length > 0) {
-        console.log(bavaria);
-        return bavaria;
+    if (bavaria.features && bavaria.features.length > 0) {
+        d3.select("#loading").remove();
+        
+        basemapGroup.selectAll(".state")
+            .data(bavaria.features)
+            .enter()
+            .append("path")
+            .attr("class", "state")
+            .attr("d", path);
     }
-    return false;
 }
 
-// Main loading function
+// Load everything async, because order doesn't matter as they're separated in groups (<g>)
 async function initMap() {
-    const bavaria = await loadMap();
-    if (bavaria) {
-        drawMap(bavaria);
-        await addCitiesFromGeoJSON();
-        await addRiversFromGeoJSON();
-        await addWaterLevelStations();
-    } else {
-        showError("Failed to load Bavaria map data. Please check your internet connection or try again later.");
-    }
+    addBavariaFromGeoJSON();
+    addCitiesFromGeoJSON();
+    addRiversFromGeoJSON();
+    addWaterLevelStations();
 }
+
 
 // Interactive control functions
 
@@ -625,58 +599,28 @@ function zoomOut() {
         .call(zoom.scaleBy, 1 / 1.5);
 }
 
-// Make functions globally available
-window.resetView = resetView;
-window.zoomIn = zoomIn;
-window.zoomOut = zoomOut;
-window.changeLevelOfDetail = changeLevelOfDetail;
-window.updateStationSelection = updateStationSelection;
-window.refreshWaterLevelStations = refreshWaterLevelStations;
-window.toggleRiverColoring = toggleRiverColoring;
-
-// Initialize LOD info on page load
-document.addEventListener('DOMContentLoaded', function() {
-    updateLODInfo('Loading map...');
-});
-
-// Initialize the map
-initMap();
-
-// Function to update station sizes based on zoom level
+// Calculate size inversely proportional to zoom level
 function updateStationSizes(zoomScale) {
-    // Calculate size inversely proportional to zoom level
-    // Base size is 2, but it scales down as we zoom in
     const baseSize = 3;
     const hoverSize = 3.25;
-    const selectedSize = 6;
+    const selectedSize = 4.5;
     
-    // Scale factor - as zoom increases, size decreases
-    // Using a smoother curve for better visual experience
     const scaleFactor = Math.max(0.05, Math.min(4, 1 / Math.pow(zoomScale, 0.5)));
     const adjustedBaseSize = Math.max(.5, baseSize * scaleFactor);
     const adjustedHoverSize = Math.max(.55, hoverSize * scaleFactor);
     const adjustedSelectedSize = Math.max(.8, selectedSize * scaleFactor);
     
-    // Update all station circles with smooth transitions, preserving their warning level colors
     stationGroup.selectAll(".station")
-        .transition()
-        .duration(200)
         .attr("r", adjustedBaseSize)
         .style("stroke-width", Math.max(0.2, 0.5 * scaleFactor));
     
     // Update any currently selected stations to maintain their highlighting
-    const selectedStations = stationGroup.selectAll(".station")
+    stationGroup.selectAll(".station")
         .filter(function() { 
             return this.dataset.selected === 'true';
-        });
-    
-    if (!selectedStations.empty()) {
-        selectedStations
-            .transition()
-            .duration(200)
-            .attr("r", adjustedSelectedSize)
-            .style("stroke-width", Math.max(0.3, 0.75 * scaleFactor));
-    }
+        })
+        .attr("r", adjustedSelectedSize)
+        .style("stroke-width", Math.max(0.3, 0.75 * scaleFactor));
     
     // Store the current sizes for hover/selection events
     window.currentStationSizes = {
@@ -687,7 +631,6 @@ function updateStationSizes(zoomScale) {
         hoverStrokeWidth: Math.max(0.3, 0.75 * scaleFactor)
     };
     
-    // Debug logging for development
     if (window.debug) {
         console.log(`Zoom: ${zoomScale.toFixed(2)}, Scale Factor: ${scaleFactor.toFixed(2)}, Base Size: ${adjustedBaseSize.toFixed(2)}`);
     }
@@ -697,7 +640,7 @@ function updateStationSizes(zoomScale) {
 function getCurrentStationWarningLevel(stationId) {
     const measurement = currentMeasurementsByStationId.get(stationId);
     if (!measurement || !measurement.value) {
-        return 'no-data'; // No measurement available
+        return 'no-data';
     }
     const value = Number(measurement.value);
     const warninglevel = window.dateSelector.getWarningLevel(value, stationId);
@@ -717,27 +660,6 @@ function updateStationColors() {
     }
 }
 
-// Make the function globally available for external calls
-window.updateStationColors = updateStationColors;
-
-
-window.addEventListener('waterDataLoaded', function() {
-    console.log('Water data loaded, updating current measurements and adding stations...');
-    updateCurrentMeasurements();
-    updateRiverWarningLevels();
-});
-
-window.addEventListener('dateSelected', function(e) {
-    updateCurrentMeasurements();
-    updateStationColors();
-    updateRiverWarningLevels();
-});
-
-window.addEventListener('sensorChanged', function(e) {
-    console.log(`Sensor changed to: `, e);
-    updateStationSelection(e.detail.selectedSensorId);
-    updateRiverWarningLevels();
-});
 
 // Function to populate currentMeasurementsByStationId map with current date measurements
 function updateCurrentMeasurements() {
@@ -807,7 +729,6 @@ function calculateDistance(point1, point2) {
 }
 
 const maxDistance = 60; // Maximum distance to consider for closest station
-// Function to get the warning level from the closest station for a water body
 function getClosestStationForWaterBody(waterBodyName, waterBodyGeometry) {
     const stations = stationsByWaterBody.get(waterBodyName);
     if (!stations || stations.length === 0) {
@@ -851,13 +772,15 @@ function getClosestStationForWaterBody(waterBodyName, waterBodyGeometry) {
         }
     });
     
-    if (window.debug) {
-        console.log(`Water body ${waterBodyName} using closest station: ${closestStation.name} (min distance: ${minDistance.toFixed(2)})`);
+    if (minDistance > maxDistance) {
+        if (window.debug) {
+            console.warn(`Closest station ${closestStation.name} is too far from water body ${waterBodyName} (${minDistance.toFixed(2)} > ${maxDistance})`);
+        }
+        return null;
     }
     
-    if (minDistance > maxDistance) {
-        console.warn(`Closest station ${closestStation.name} is too far from water body ${waterBodyName} (${minDistance.toFixed(2)} > ${maxDistance})`);
-        return null; // Closest station is too far away
+    if (window.debug) {
+        console.log(`Water body ${waterBodyName} using closest station: ${closestStation.name} (min distance: ${minDistance.toFixed(2)})`);
     }
     
     return closestStation;
@@ -909,6 +832,7 @@ function updateRiverWarningLevels() {
 }
 
 // Function to toggle river coloring on/off
+const toggleButton = document.getElementById('riverColoringToggle');
 async function toggleRiverColoring() {
     riverColoringEnabled = !riverColoringEnabled;
     
@@ -917,7 +841,6 @@ async function toggleRiverColoring() {
     }
     
     // Update button text
-    const toggleButton = document.getElementById('riverColoringToggle');
     if (toggleButton) {
         toggleButton.textContent = riverColoringEnabled ? 'Disable River Coloring' : 'Enable River Coloring';
     }
@@ -930,6 +853,37 @@ async function toggleRiverColoring() {
     
     updateRiverWarningLevels();
 }
+toggleButton.addEventListener('click', toggleRiverColoring);
 
-// Make the function globally available for external calls
-window.toggleRiverColoring = toggleRiverColoring;
+
+// Make functions globally available to use as listeners in HTML
+window.resetView = resetView;
+window.zoomIn = zoomIn;
+window.zoomOut = zoomOut;
+window.changeLevelOfDetail = changeLevelOfDetail;
+window.updateStationSelection = updateStationSelection;
+
+
+// Listen to custom events triggered by the date selector.
+
+window.addEventListener('waterDataLoaded', function() {
+    console.log('Water data loaded, updating current measurements and adding stations...');
+    updateCurrentMeasurements();
+    updateRiverWarningLevels();
+});
+
+window.addEventListener('dateSelected', function(e) {
+    updateCurrentMeasurements();
+    updateStationColors();
+    updateRiverWarningLevels();
+});
+
+window.addEventListener('sensorChanged', function(e) {
+    console.log(`Sensor changed to: `, e);
+    updateStationSelection(e.detail.selectedSensorId);
+    updateRiverWarningLevels();
+});
+
+
+// Initialize the map
+initMap();

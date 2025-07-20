@@ -4,10 +4,7 @@
   "description": "Pre-filter rivers data for Bavaria map visualization",
   "main": "filter_rivers.js",
   "scripts": {
-    "preprocess": "node preprocess_river_data.js",
-    "preprocess-grouped": "node preprocess_hydro_data.js --group",
-    "preprocess-separate": "node preprocess_hydro_data.js --no-group",
-    "filter": "node preprocess_river_data.js",
+    "preprocess": "node preprocess_hydro_data.js",
     "reaggregate": "node reaggregate_water_data.js"
   },
   "keywords": [

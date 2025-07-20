@@ -25,7 +25,9 @@
             </div>
         </div>
 
-        <div class="graph-container w-100" id="date-selector" style="display: contents;"></div>
+        <div class="graph-container w-100" id="date-selector" style="display: contents;">
+            <!-- This renders 2 elemnts and to fit them in the grid, this container exposes its children directly -->
+        </div>
 
         <div class="graph-container w-50" id="two-week-graph-container">
             <!-- Two week graph will be inserted here by TwoWeekWaterLevelGraph.js -->
@@ -42,6 +44,24 @@
             </div>
             <div class="graph-content">
                 <svg id="boxplot-graph"></svg>
+                <div class="graph-stats" id="boxplot-graph-stats">
+                    <div class="stat-item">
+                        <span class="stat-value" id="station-min">&hellip;</span>
+                        <span class="stat-label">Minimum (cm)</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="station-mean">&hellip;</span>
+                        <span class="stat-label">Average (cm)</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="station-median">&hellip;</span>
+                        <span class="stat-label">Median (cm)</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="station-max">&hellip;</span>
+                        <span class="stat-label">Maximum (cm)</span>
+                    </div>
+                </div>
             </div>
             <div class="graph-tooltip" id="boxplot-tooltip"></div>
         </div>

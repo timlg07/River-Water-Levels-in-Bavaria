@@ -198,6 +198,22 @@ class BoxplotGraph {
             .on("mouseout", () => {
                 this.tooltip.transition().duration(500).style("opacity", 0);
             });
+
+        this.updateStats(stationId);
+    }
+
+    updateStats(stationId) {
+        const stats = this.statsData.stations[stationId];
+        if (!stats.overallStats) {
+            document.getElementById("boxplot-graph-stats").style.display = 'none';
+            return;
+        }
+
+        document.getElementById("boxplot-graph-stats").style.display = 'flex';
+        document.getElementById("station-min").textContent = stats.overallStats.min.toFixed(1);
+        document.getElementById("station-mean").textContent = stats.overallStats.MW.toFixed(1);
+        document.getElementById("station-median").textContent = stats.overallStats.median.toFixed(1);
+        document.getElementById("station-max").textContent = stats.overallStats.max.toFixed(1);
     }
 }
 

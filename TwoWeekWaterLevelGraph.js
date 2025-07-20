@@ -393,10 +393,10 @@ class TwoWeekWaterLevelGraph {
         
         if (width <= 0 || height <= 0) {
             if (!isRetry) {
-                // Retry after a short delay to allow CSS layout to complete
-                setTimeout(() => {
+                // Retry next frame to allow CSS layout to complete
+                requestAnimationFrame(() => {
                     this.renderTwoWeekGraph(data, sensorName, selectedDate, warningLevelsData, selectedSensor, onDateSelected, updateSelectedDateHighlight, true);
-                }, 50);
+                });
             }
             return;
         }

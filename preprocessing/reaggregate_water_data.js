@@ -121,6 +121,8 @@ function processWaterLevelData() {
     const yearlyData = {};
     // Data structure for boxplot aggregation: { sensorId: { month: [values] } }
     const monthlyDataByStation = {};
+    // Data structure for overall statistics: { sensorId: [all values] }
+    const overallDataByStation = {};
     
     // Process each file
     matchingFiles.forEach((filename, index) => {
@@ -138,6 +140,14 @@ function processWaterLevelData() {
             monthlyDataByStation[sensorId] = {
                 metadata: fileData.metadata,
                 monthlyValues: Array.from({ length: 12 }, () => []) // 12 months, 0-indexed
+            };
+        }
+        
+        // Add metadata for overall stats if not present
+        if (!overallDataByStation[sensorId]) {
+            overallDataByStation[sensorId] = {
+                metadata: fileData.metadata,
+                allValues: []
             };
         }
         
@@ -159,6 +169,8 @@ function processWaterLevelData() {
             const value = parseFloat(measurement.mittelwert);
             if (!isNaN(value)) {
                 monthlyDataByStation[sensorId].monthlyValues[month].push(value);
+                // Also add to overall data structure
+                overallDataByStation[sensorId].allValues.push(value);
             }
         });
         
@@ -222,11 +234,15 @@ function processWaterLevelData() {
 
     Object.keys(monthlyDataByStation).forEach(sensorId => {
         const stationData = monthlyDataByStation[sensorId];
+        const overallData = overallDataByStation[sensorId];
+        
         boxplotStats.stations[sensorId] = {
             metadata: stationData.metadata,
-            monthlyStats: []
+            monthlyStats: [],
+            overallStats: null
         };
 
+        // Calculate monthly statistics
         stationData.monthlyValues.forEach((values, monthIndex) => {
             if (values.length > 0) {
                 values.sort((a, b) => a - b); // Sort numerically
@@ -243,6 +259,22 @@ function processWaterLevelData() {
                 boxplotStats.stations[sensorId].monthlyStats.push(stats);
             }
         });
+
+        // Calculate overall statistics for entire timeframe
+        if (overallData.allValues.length > 0) {
+            const sortedValues = [...overallData.allValues].sort((a, b) => a - b);
+            const sum = overallData.allValues.reduce((acc, val) => acc + val, 0);
+            
+            boxplotStats.stations[sensorId].overallStats = {
+                count: overallData.allValues.length,
+                min: Math.min(...overallData.allValues),
+                max: Math.max(...overallData.allValues),
+                MW: sum / overallData.allValues.length, // Arithmetisches Mittel (mean)
+                q1: quantile(sortedValues, 0.25),
+                median: quantile(sortedValues, 0.5),
+                q3: quantile(sortedValues, 0.75)
+            };
+        }
     });
 
     const boxplotOutputPath = path.join(OUTPUT_DIR, 'water_level_boxplot_stats.json');

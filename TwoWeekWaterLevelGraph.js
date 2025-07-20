@@ -45,12 +45,12 @@ class TwoWeekWaterLevelGraph {
                             <span class="stat-label">Average (cm)</span>
                         </div>
                         <div class="stat-item">
-                            <span class="stat-value" id="two-week-stat-max">--</span>
-                            <span class="stat-label">Maximum (cm)</span>
+                            <span class="stat-value" id="two-week-stat-selected">--</span>
+                            <span class="stat-label">Selected (cm)</span>
                         </div>
                         <div class="stat-item">
-                            <span class="stat-value" id="two-week-stat-measurements">--</span>
-                            <span class="stat-label">Measurements</span>
+                            <span class="stat-value" id="two-week-stat-max">--</span>
+                            <span class="stat-label">Maximum (cm)</span>
                         </div>
                     </div>
                 </div>
@@ -68,7 +68,7 @@ class TwoWeekWaterLevelGraph {
             'two-week-stat-min',
             'two-week-stat-avg',
             'two-week-stat-max',
-            'two-week-stat-measurements'
+            'two-week-stat-selected'
         ];
         
         elementsToCheck.forEach(id => {
@@ -206,16 +206,20 @@ class TwoWeekWaterLevelGraph {
         const max = Math.max(...values);
         const avg = values.reduce((a, b) => a + b, 0) / values.length;
         
+        // Find the selected date value
+        const selectedData = data.find(d => d.isSelectedDate);
+        const selectedValue = selectedData ? selectedData.value : null;
+        
         // Use safe element selection
         const minElement = document.getElementById('two-week-stat-min');
         const avgElement = document.getElementById('two-week-stat-avg');
         const maxElement = document.getElementById('two-week-stat-max');
-        const measurementsElement = document.getElementById('two-week-stat-measurements');
+        const selectedElement = document.getElementById('two-week-stat-selected');
         
         if (minElement) minElement.textContent = min.toFixed(0);
         if (avgElement) avgElement.textContent = avg.toFixed(1);
         if (maxElement) maxElement.textContent = max.toFixed(0);
-        if (measurementsElement) measurementsElement.textContent = data.length;
+        if (selectedElement) selectedElement.textContent = selectedValue !== null ? selectedValue.toFixed(0) : '--';
         
         
     }

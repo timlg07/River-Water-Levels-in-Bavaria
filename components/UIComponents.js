@@ -512,7 +512,7 @@ class UIComponents {
                         callback(newDate);
                         const prevYearBtn = document.getElementById('prev-year-btn');
                         const nextYearBtn = document.getElementById('next-year-btn');
-                        this.updateButtonStates(prevYearBtn, nextYearBtn, newDate);f
+                        this.updateButtonStates(prevYearBtn, nextYearBtn, newDate);
                     }
                 }
             };

@@ -112,17 +112,15 @@ class DateSelector {
         }, this.selectedDate);
 
         // Year navigation buttons
-        this.uiComponents.bindYearNavigation(this.onDateUpdate, () => this.selectedDate);
+        this.uiComponents.bindYearNavigation((newDate) => {
+            this.selectedDate = newDate;
+            this.loadWaterDataForYear(newDate.getFullYear());
+            this.uiComponents.setDateInputValue(newDate);
+            this.onDateSelected(this.dataService.formatDate(newDate));
+        }, () => this.selectedDate);
 
         // Initialize animation controller
         this.animationController.init();
-    }
-
-    onDateUpdate(newDate) {
-        this.selectedDate = newDate;
-        this.loadWaterDataForYear(newDate.getFullYear());
-        this.uiComponents.setDateInputValue(newDate);
-        this.onDateSelected(this.dataService.formatDate(newDate));
     }
 
     /**

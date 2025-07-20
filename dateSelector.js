@@ -109,7 +109,7 @@ class DateSelector {
             }
             
             this.onDateSelected(this.dataService.formatDate(newDate));
-        }, this.selectedDate);
+        }, () => this.selectedDate);
 
         // Year navigation buttons
         this.uiComponents.bindYearNavigation((newDate) => {

@@ -484,7 +484,7 @@ class UIComponents {
     /**
      * Bind date input change event
      */
-    bindDateInputChange(callback, currentDate) {
+    bindDateInputChange(callback, getCurrentDate) {
         const dateInput = document.getElementById('date-input');
         if (dateInput) {
             const handleDateSubmit = (e) => {
@@ -496,7 +496,7 @@ class UIComponents {
                     // Validate year range
                     if (year < DateSelectorConfig.VALIDATION.MIN_YEAR || year > DateSelectorConfig.VALIDATION.MAX_YEAR) {
                         // Reset to previous valid date
-                        e.target.value = this.formatDate(currentDate);
+                        e.target.value = this.formatDate(getCurrentDate());
                         
                         // Show user feedback
                         this.showError(`Date must be between ${DateSelectorConfig.VALIDATION.MIN_YEAR} and ${DateSelectorConfig.VALIDATION.MAX_YEAR}`);
@@ -512,15 +512,13 @@ class UIComponents {
                         callback(newDate);
                         const prevYearBtn = document.getElementById('prev-year-btn');
                         const nextYearBtn = document.getElementById('next-year-btn');
-                        this.updateButtonStates(prevYearBtn, nextYearBtn, newDate);
+                        this.updateButtonStates(prevYearBtn, nextYearBtn, newDate);f
                     }
                 }
             };
 
-            // Submit on focus loss (blur)
             dateInput.addEventListener('blur', handleDateSubmit);
             
-            // Submit on Enter key press
             dateInput.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter') {
                     handleDateSubmit(e);

@@ -30,7 +30,7 @@ class TwoWeekWaterLevelGraph {
         graphContainer.innerHTML = `
             <div class="two-week-water-level-graph-container">
                 <div class="graph-header">
-                    <h2 class="graph-title" id="two-week-graph-title">Two Week Water Level Detail</h2>
+                    <h2 class="graph-title" id="two-week-graph-title">Four Week Water Level Trend</h2>
                     <p class="graph-subtitle" id="two-week-graph-subtitle">±2 weeks around selected date</p>
                 </div>
                 <div class="graph-content" id="two-week-graph-content">
@@ -94,7 +94,7 @@ class TwoWeekWaterLevelGraph {
         // Update graph title
         const graphTitle = document.getElementById('two-week-graph-title');
         const graphSubtitle = document.getElementById('two-week-graph-subtitle');
-        if (graphTitle) graphTitle.textContent = `Two Week Water Level Detail`;
+        if (graphTitle) graphTitle.textContent = `Four Week Water Level Trend`;
         if (graphSubtitle) graphSubtitle.textContent = `${sensorName} - ±2 weeks around ${selectedDate.toLocaleDateString()}`;
         
         // Prepare data for the two week period

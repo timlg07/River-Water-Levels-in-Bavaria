@@ -98,16 +98,6 @@ class DateSelector {
     bindEvents() {
         // Date input change event
         this.uiComponents.bindDateInputChange((newDate) => {
-            const currentYear = this.selectedDate.getFullYear();
-            this.selectedDate = newDate;
-            
-            // If year changed, load new data
-            if (newDate.getFullYear() !== currentYear) {
-                this.loadWaterDataForYear(newDate.getFullYear());
-            } else {
-                this.calendar.setSelectedDate(newDate);
-            }
-            
             this.onDateSelected(this.dataService.formatDate(newDate));
         }, () => this.selectedDate);
 
@@ -231,6 +221,7 @@ class DateSelector {
      */
     onDateSelected(dateString) {
         // Parse date components to avoid timezone issues
+        const oldYear = this.selectedDate.getFullYear();
         const [year, month, day] = dateString.split('-').map(num => parseInt(num, 10));
         this.selectedDate = new Date(year, month - 1, day); // month is 0-based
         
@@ -245,19 +236,24 @@ class DateSelector {
         if (this.waterLevelGraph && this.waterLevelGraph.updateSelectedDateMarker) {
             this.waterLevelGraph.updateSelectedDateMarker(this.selectedDate);
         }
-        
-        // Update map integration
-        window.dispatchEvent(new CustomEvent('dateSelected', {
-            detail: {selectedDate: this.selectedDate}
-        }));
+            
+        // If year changed, load new data
+        if (this.selectedDate.getFullYear() !== oldYear) {
+            this.loadWaterDataForYear(this.selectedDate.getFullYear());
+        } 
 
-        this.loadWaterDataForYear(this.selectedDate.getFullYear());
+        this.calendar.setSelectedDate(this.selectedDate);
         this.uiComponents.setDateInputValue(this.selectedDate);
         
         // Update two-week graph
         if (window.twoWeekWaterLevelGraph) {
             window.twoWeekWaterLevelGraph.initWithDateSelector();
         }
+        
+        // Update map integration
+        window.dispatchEvent(new CustomEvent('dateSelected', {
+            detail: {selectedDate: this.selectedDate}
+        }));
     }
 
     /**

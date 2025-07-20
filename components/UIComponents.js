@@ -510,6 +510,9 @@ class UIComponents {
                     
                     if (!isNaN(newDate)) {
                         callback(newDate);
+                        const prevYearBtn = document.getElementById('prev-year-btn');
+                        const nextYearBtn = document.getElementById('next-year-btn');
+                        this.updateButtonStates(prevYearBtn, nextYearBtn, newDate);
                     }
                 }
             };
@@ -532,17 +535,8 @@ class UIComponents {
     bindYearNavigation(callback, getCurrentDate) {
         const prevYearBtn = document.getElementById('prev-year-btn');
         const nextYearBtn = document.getElementById('next-year-btn');
-        
+
         if (prevYearBtn && nextYearBtn) {
-            const updateButtonStates = () => {
-                const currentDate = getCurrentDate();
-                const currentYear = currentDate.getFullYear();
-                
-                // Disable buttons if at min/max year limits
-                prevYearBtn.disabled = currentYear <= DateSelectorConfig.VALIDATION.MIN_YEAR;
-                nextYearBtn.disabled = currentYear >= DateSelectorConfig.VALIDATION.MAX_YEAR;
-            };
-            
             prevYearBtn.addEventListener('click', () => {
                 const currentDate = getCurrentDate();
                 const currentYear = currentDate.getFullYear();
@@ -551,7 +545,7 @@ class UIComponents {
                     const newDate = new Date(currentDate);
                     newDate.setFullYear(currentYear - 1);
                     callback(newDate);
-                    updateButtonStates();
+                    this.updateButtonStates(prevYearBtn, nextYearBtn, newDate);
                 }
             });
             
@@ -563,13 +557,19 @@ class UIComponents {
                     const newDate = new Date(currentDate);
                     newDate.setFullYear(currentYear + 1);
                     callback(newDate);
-                    updateButtonStates();
+                    this.updateButtonStates(prevYearBtn, nextYearBtn, newDate);
                 }
             });
             
             // Initial button state update
-            updateButtonStates();
+            this.updateButtonStates(prevYearBtn, nextYearBtn, getCurrentDate());
         }
+    }
+
+    updateButtonStates(prevYearBtn, nextYearBtn, currentDate) {
+        const currentYear = currentDate.getFullYear();
+        prevYearBtn.disabled = currentYear <= DateSelectorConfig.VALIDATION.MIN_YEAR;
+        nextYearBtn.disabled = currentYear >= DateSelectorConfig.VALIDATION.MAX_YEAR;
     }
 
     /**

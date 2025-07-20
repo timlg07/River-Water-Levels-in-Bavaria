@@ -141,7 +141,7 @@ class BoxplotGraph {
 
         const xScale = d3.scaleBand()
             .range([0, this.width])
-            .domain(d3.range(1, 13).map(m => new Date(2000, m - 1, 1).toLocaleString('default', { month: 'short' })))
+            .domain(d3.range(1, 13).map(m => new Date(2000, m - 1, 1).toLocaleString('EN', { month: 'short' })))
             .paddingInner(0.2)
             .paddingOuter(0.1);
 
@@ -201,8 +201,8 @@ class BoxplotGraph {
             .enter()
             .append("line")
             .attr("class", "whisker")
-            .attr("x1", d => xScale(new Date(2000, d.month - 1, 1).toLocaleString('default', { month: 'short' })) + boxWidth / 2)
-            .attr("x2", d => xScale(new Date(2000, d.month - 1, 1).toLocaleString('default', { month: 'short' })) + boxWidth / 2)
+            .attr("x1", d => xScale(new Date(2000, d.month - 1, 1).toLocaleString('EN', { month: 'short' })) + boxWidth / 2)
+            .attr("x2", d => xScale(new Date(2000, d.month - 1, 1).toLocaleString('EN', { month: 'short' })) + boxWidth / 2)
             .attr("y1", d => yScale(d.min))
             .attr("y2", d => yScale(d.max));
 
@@ -212,7 +212,7 @@ class BoxplotGraph {
             .enter()
             .append("rect")
             .attr("class", "box")
-            .attr("x", d => xScale(new Date(2000, d.month - 1, 1).toLocaleString('default', { month: 'short' })))
+            .attr("x", d => xScale(new Date(2000, d.month - 1, 1).toLocaleString('EN', { month: 'short' })))
             .attr("y", d => yScale(d.q3))
             .attr("height", d => yScale(d.q1) - yScale(d.q3))
             .attr("width", boxWidth);
@@ -223,8 +223,8 @@ class BoxplotGraph {
             .enter()
             .append("line")
             .attr("class", "median")
-            .attr("x1", d => xScale(new Date(2000, d.month - 1, 1).toLocaleString('default', { month: 'short' })))
-            .attr("x2", d => xScale(new Date(2000, d.month - 1, 1).toLocaleString('default', { month: 'short' })) + boxWidth)
+            .attr("x1", d => xScale(new Date(2000, d.month - 1, 1).toLocaleString('EN', { month: 'short' })))
+            .attr("x2", d => xScale(new Date(2000, d.month - 1, 1).toLocaleString('EN', { month: 'short' })) + boxWidth)
             .attr("y1", d => yScale(d.median))
             .attr("y2", d => yScale(d.median));
             
@@ -234,7 +234,7 @@ class BoxplotGraph {
             .enter()
             .append("rect")
             .attr("class", "hover-area")
-            .attr("x", d => xScale(new Date(2000, d.month - 1, 1).toLocaleString('default', { month: 'short' })))
+            .attr("x", d => xScale(new Date(2000, d.month - 1, 1).toLocaleString('EN', { month: 'short' })))
             .attr("y", 0)
             .attr("height", this.height)
             .attr("width", boxWidth)
@@ -243,7 +243,7 @@ class BoxplotGraph {
             .on("mouseover", (event, d) => {
                 this.tooltip.transition().duration(200).style("opacity", .9);
                 this.tooltip.html(`
-                    <strong>${new Date(2000, d.month - 1, 1).toLocaleString('default', { month: 'long' })}</strong>
+                    <strong>${new Date(2000, d.month - 1, 1).toLocaleString('EN', { month: 'long' })}</strong>
                     Max: ${d.max.toFixed(0)} cm<br>
                     Q3: ${d.q3.toFixed(0)} cm<br>
                     Median: ${d.median.toFixed(0)} cm<br>

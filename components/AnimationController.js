@@ -35,6 +35,7 @@ class AnimationController {
             animateBtn.addEventListener('click', (e) => {
                 e.preventDefault();
                 this.toggle();
+                animateBtn.classList.toggle('animating');
             });
         }
     }

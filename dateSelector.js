@@ -144,6 +144,8 @@ class DateSelector {
             
             // Load water data for current year
             await this.loadWaterDataForYear(this.selectedDate.getFullYear());
+            this.uiComponents.initializeDropdown();
+        
             
         } catch (error) {
             console.error('Error loading data:', error);

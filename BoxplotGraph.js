@@ -47,7 +47,6 @@ class BoxplotGraph {
             }
             this.statsData = await response.json();
             document.querySelector("#boxplot-loading").style.display = 'none';
-            console.log('Boxplot statistics loaded successfully.');
         } catch (error) {
             console.error("Error loading boxplot statistics:", error);
             document.querySelector("#boxplot-loading").textContent = 'Error loading data.';

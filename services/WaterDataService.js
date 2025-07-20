@@ -15,12 +15,10 @@ class WaterDataService {
      * Load warning levels data from JSON file
      */
     async loadWarningLevels() {
-        console.log('Loading warning levels data...');
         try {
             const response = await fetch('./data/warning_levels_per_station.json');
             if (response.ok) {
                 this.warningLevelsData = await response.json();
-                console.log('Warning levels loaded successfully:', Object.keys(this.warningLevelsData.sensors || {}).length, 'sensors');
             } else {
                 console.error('Failed to load warning levels:', response.status);
                 this.warningLevelsData = { sensors: {} };
@@ -35,12 +33,10 @@ class WaterDataService {
      * Load daily averages data from JSON file
      */
     async loadDailyAverages() {
-        console.log('Loading daily averages data...');
         try {
             const response = await fetch('./data/daily_averages_per_station.json');
             if (response.ok) {
                 this.dailyAveragesData = await response.json();
-                console.log('Daily averages loaded successfully:', Object.keys(this.dailyAveragesData.stations || {}).length, 'stations');
             } else {
                 console.error('Failed to load daily averages:', response.status);
                 this.dailyAveragesData = { stations: {} };

@@ -79,7 +79,6 @@ function getWarningLevelText(warningLevel) {
 // Function to add rivers from GeoJSON
 async function addRiversFromGeoJSON(lod = currentLOD) {
     try {
-        console.log(`Loading rivers data (${lod} resolution)...`);
         
         // Update LOD info
         updateLODInfo('Loading...');
@@ -104,7 +103,6 @@ async function addRiversFromGeoJSON(lod = currentLOD) {
             throw new Error(`Failed to load ${fileName}: ${error.message}`);
         }
 
-        console.log(`Found ${filteredRiversData.features.length} pre-filtered named rivers from ${fileName}`);
         
         // Remove existing rivers and lakes
         hydroGroup.selectAll(".river").remove();
@@ -122,7 +120,6 @@ async function addRiversFromGeoJSON(lod = currentLOD) {
             }
         });
         
-        console.log(`Separated: ${rivers.length} rivers, ${lakes.length} lakes`);
         
         // Render rivers as paths (lines)
         hydroGroup.selectAll(".river")
@@ -269,8 +266,6 @@ async function addRiversFromGeoJSON(lod = currentLOD) {
         }
         
     } catch (error) {
-        console.error("Error loading filtered hydro data:", error);
-        console.log("Run 'node preprocess_hydro_data.js' to generate the named hydro data file first.");
         updateLODInfo('Error loading data');
     }
 }
@@ -289,7 +284,6 @@ async function changeLevelOfDetail() {
     const newLOD = select.value;
     
     if (newLOD !== currentLOD) {
-        console.log(`Changing level of detail from ${currentLOD} to ${newLOD}`);
         
         // Show loading state
         updateLODInfo('Switching...');
@@ -352,7 +346,6 @@ async function addCitiesFromGeoJSON() {
                     .call(zoom.transform, d3.zoomIdentity.translate(translate[0], translate[1]).scale(scale));
             });
         
-        console.log(`Loaded ${bavariaCities.features.length} cities in Bavaria`);
         
     } catch (error) {
         console.error("Error loading cities data:", error);
@@ -398,11 +391,8 @@ function initWaterBodyStationRelationships() {
 // Function to add water level stations to the map
 async function addWaterLevelStations() {
     try {
-        console.log('Adding water level stations to map...');
-        
         // Wait for dateSelector to be available and have sensors loaded
         if (!window.dateSelector || !window.dateSelector.availableSensors || window.dateSelector.availableSensors.length === 0 || currentMeasurementsByStationId.size === 0) {
-            console.log('Waiting for sensor data to be loaded...');
             setTimeout(addWaterLevelStations, 1000);
             return;
         }
@@ -502,7 +492,6 @@ async function addWaterLevelStations() {
                 updateStationSelection(d.id);
             });
         
-        console.log("Water level stations added to map successfully");
         
         // Initialize station sizes based on current zoom level
         const currentTransform = d3.zoomTransform(svg.node()) || d3.zoomIdentity;
@@ -872,7 +861,6 @@ window.updateStationSelection = updateStationSelection;
 // Listen to custom events triggered by the date selector.
 
 window.addEventListener('waterDataLoaded', function() {
-    console.log('Water data loaded, updating current measurements and adding stations...');
     updateCurrentMeasurements();
     updateRiverWarningLevels();
 });
@@ -884,7 +872,6 @@ window.addEventListener('dateSelected', function(e) {
 });
 
 window.addEventListener('sensorChanged', function(e) {
-    console.log(`Sensor changed to: `, e);
     updateStationSelection(e.detail.selectedSensorId);
     updateRiverWarningLevels();
 });

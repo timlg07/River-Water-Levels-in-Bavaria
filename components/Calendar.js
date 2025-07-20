@@ -147,15 +147,10 @@ class Calendar {
     handleDayClick(event) {
         if (event.target.classList.contains('calendar-day') && event.target.dataset.date) {
             const dateString = event.target.dataset.date;
-            console.log('Calendar day clicked:', dateString);
             
             // Parse date components to avoid timezone issues
             const [year, month, day] = dateString.split('-').map(num => parseInt(num, 10));
             const clickedDate = new Date(year, month - 1, day); // month is 0-based
-            
-            console.log('Parsed date components:', { year, month, day });
-            console.log('Created date object:', clickedDate);
-            console.log('Formatted back:', this.formatDate(clickedDate));
             
             this.selectedDate = clickedDate;
             this.updateSelectedDateHighlight();

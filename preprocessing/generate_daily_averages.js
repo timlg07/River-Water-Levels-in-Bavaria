@@ -53,9 +53,6 @@ function generateAllDays() {
  * Main processing function
  */
 function generateDailyAverages() {
-    console.log('Starting daily averages generation...');
-    console.log(`Processing data from ${MIN_YEAR} onwards`);
-    
     // Get all yearly data files
     const files = fs.readdirSync(INPUT_DIR)
         .filter(file => file.match(/^water_levels_\d{4}\.json$/))

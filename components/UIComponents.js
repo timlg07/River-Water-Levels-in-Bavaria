@@ -112,9 +112,7 @@ class UIComponents {
     populateSensorDropdown(sensors, selectedSensorId = null) {
         const select = document.getElementById(this.config.sensorSelectId);
         const dropdownOptions = document.getElementById('dropdown-options');
-        const dropdownSelected = document.getElementById('dropdown-selected');
         const selectedText = document.getElementById('selected-text');
-        const searchInput = document.getElementById(this.config.sensorSearchId);
         
         if (!select || !dropdownOptions) return;
         
@@ -169,9 +167,6 @@ class UIComponents {
         if (!selectedSensorId) {
             selectedText.textContent = 'Select a measuring point...';
         }
-        
-        // Initialize dropdown functionality
-        this.initializeDropdown();
     }
 
     /**
@@ -182,12 +177,13 @@ class UIComponents {
         const dropdownContent = document.getElementById('dropdown-content');
         const searchInput = document.getElementById(this.config.sensorSearchId);
         const dropdownOptions = document.getElementById('dropdown-options');
-        
+
         if (!dropdownSelected || !dropdownContent) return;
         
         // Toggle dropdown on click
         dropdownSelected.addEventListener('click', (e) => {
             e.stopPropagation();
+            console.log('Dropdown selected clicked, toggling dropdown...');
             const isOpen = dropdownContent.classList.contains('open');
             this.closeAllDropdowns();
             

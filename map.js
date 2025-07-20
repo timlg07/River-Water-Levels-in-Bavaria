@@ -862,6 +862,7 @@ window.updateStationSelection = updateStationSelection;
 
 window.addEventListener('waterDataLoaded', function() {
     updateCurrentMeasurements();
+    updateStationColors();
     updateRiverWarningLevels();
 });
 

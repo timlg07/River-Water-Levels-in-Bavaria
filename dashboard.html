@@ -93,7 +93,25 @@
             <div class="map-tooltip" id="map-tooltip"></div>
             
             <div class="map-footer graph-stats">
-                <p>💧 <span class="station-count">water level monitoring stations:</span> click to select</p>
+                <p>💧 <span class="station-count">water level monitoring stations</span> • Colored by warning levels • Click to select</p>
+                <p>Enable river coloring to color each river segment according to its closest monitoring station's warning level</p>
+                <div>Warning levels: 
+                    <div style="display:inline-flex;gap:10px;margin-left:10px;">
+                        <div class="legend-item">
+                            <div class="legend-color level-warning1"></div>
+                            <span>Warning Level 1</span>
+                        </div><div class="legend-item">
+                            <div class="legend-color level-warning2"></div>
+                            <span>Warning Level 2</span>
+                        </div><div class="legend-item">
+                            <div class="legend-color level-warning3"></div>
+                            <span>Warning Level 3</span>
+                        </div><div class="legend-item">
+                            <div class="legend-color level-warning4"></div>
+                            <span>Warning Level 4</span>
+                        </div>
+                    </div>
+                </div>    
                 <p>🔍 Use mouse wheel to zoom • Drag to pan • Click cities to zoom in</p>
                 <span id="lodInfo" class="lod-info"></span>
             </div>

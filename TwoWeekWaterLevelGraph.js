@@ -108,162 +108,9 @@ class TwoWeekWaterLevelGraph {
         // Update statistics with animation
         this.updateGraphStats(twoWeekData);
         
-        // Check if this is an update (graph already exists) or initial creation
-        const svgElement = document.getElementById('two-week-water-level-graph-svg');
-        const existingGraph = svgElement && svgElement.querySelector('svg');
-        
-        if (existingGraph) {
-            // Animate transition to new data
-            this.animateGraphTransition(twoWeekData, sensorName, selectedDate, warningLevelsData, selectedSensor, onDateSelected, updateSelectedDateHighlight);
-        } else {
-            // Create the D3 visualization for the first time
-            this.renderTwoWeekGraph(twoWeekData, sensorName, selectedDate, warningLevelsData, selectedSensor, onDateSelected, updateSelectedDateHighlight, false);
-        }
+        this.renderTwoWeekGraph(twoWeekData, sensorName, selectedDate, warningLevelsData, selectedSensor, onDateSelected, updateSelectedDateHighlight, false);
     }
     
-    /**
-     * Update graph data instantly without animations
-     */
-    animateGraphTransition(data, sensorName, selectedDate, warningLevelsData, selectedSensor, onDateSelected, updateSelectedDateHighlight) {
-        const container = document.getElementById('two-week-water-level-graph-svg');
-        if (!container) return;
-        
-        const svg = d3.select(container).select('svg');
-        if (svg.empty()) {
-            // Fallback to regular render if no existing SVG
-            this.renderTwoWeekGraph(data, sensorName, selectedDate, warningLevelsData, selectedSensor, onDateSelected, updateSelectedDateHighlight, false);
-            return;
-        }
-        
-        // Store current data for comparison
-        this.currentData = data;
-        
-        // Get scales and dimensions (reuse from renderTwoWeekGraph)
-        const margin = { top: 15, right: 80, bottom: 60, left: 60 };
-        const bounds = container.getBoundingClientRect();
-        const width = bounds.width - margin.left - margin.right;
-        const height = bounds.height - margin.top - margin.bottom;
-        
-        const g = svg.select('g');
-        
-        // Get warning level values for domain calculation
-        const warningLevelValues = this.getWarningLevelValues(warningLevelsData, selectedSensor);
-        
-        // Create new scales
-        const xScale = d3.scaleTime()
-            .domain(d3.extent(data, d => d.date))
-            .range([0, width]);
-        
-        const dataExtent = d3.extent(data, d => d.value);
-        const yMin = Math.min(dataExtent[0] || 0, ...warningLevelValues);
-        const yMax = Math.max(dataExtent[1] || 0, ...warningLevelValues);
-        const padding = (yMax - yMin) * 0.1;
-        
-        const yScale = d3.scaleLinear()
-            .domain([yMin - padding, yMax + padding])
-            .nice()
-            .range([height, 0]);
-        
-        // Create line generator
-        const line = d3.line()
-            .x(d => xScale(d.date))
-            .y(d => yScale(d.value))
-            .curve(d3.curveMonotoneX);
-        
-        // Update main line instantly (no animation)
-        const waterLine = g.select('.two-week-water-line');
-        if (!waterLine.empty()) {
-            waterLine.attr('d', line(data));
-        }
-        
-        // Update data points instantly with enter/exit/update pattern
-        const points = g.selectAll('.data-point')
-            .data(data, d => d.dateStr);
-        
-        // Remove old points instantly
-        points.exit().remove();
-        
-        // Add new points instantly
-        const newPoints = points.enter()
-            .append('circle')
-            .attr('class', 'data-point')
-            .attr('cx', d => xScale(d.date))
-            .attr('cy', d => yScale(d.value))
-            .attr('r', d => d.isSelectedDate ? 6 : 3)
-            .style('fill', d => d.color)
-            .style('stroke', 'white')
-            .style('stroke-width', d => d.isSelectedDate ? 3 : 1)
-            .style('cursor', 'pointer')
-            .style('opacity', 1)
-            .on('mouseover', (event, d) => {
-                this.showGraphTooltip(event, d);
-            })
-            .on('mouseout', (event, d) => {
-                this.hideGraphTooltip();
-            });
-        
-        // Update existing points instantly
-        points
-            .attr('cx', d => xScale(d.date))
-            .attr('cy', d => yScale(d.value))
-            .style('fill', d => d.color)
-            .attr('r', d => d.isSelectedDate ? 6 : 3)
-            .style('stroke-width', d => d.isSelectedDate ? 3 : 1);
-        
-        // Update selected date line instantly
-        const selectedData = data.find(d => d.isSelectedDate);
-        const selectedDateLineColor = selectedData ? selectedData.color : '#ff6b6b';
-        const selectedDateX = xScale(selectedDate);
-        
-        const selectedDateLine = g.select('.selected-date-line');
-        if (!selectedDateLine.empty()) {
-            selectedDateLine
-                .attr('x1', selectedDateX)
-                .attr('x2', selectedDateX)
-                .style('stroke', selectedDateLineColor);
-        }
-        
-        // Update axes instantly
-        const xAxis = g.selectAll('.axis').filter(function() {
-            return d3.select(this).attr('transform') === `translate(0,${height})`;
-        });
-        const yAxis = g.selectAll('.axis').filter(function() {
-            return !d3.select(this).attr('transform') || d3.select(this).attr('transform') === 'translate(0,0)';
-        });
-        
-        xAxis.call(d3.axisBottom(xScale).tickFormat(d3.timeFormat('%m/%d')));
-        yAxis.call(d3.axisLeft(yScale));
-        
-        // Update grid lines instantly
-        const verticalGridLines = g.selectAll('.grid-line').filter(function() {
-            return d3.select(this).attr('y1') === '0';
-        });
-        const horizontalGridLines = g.selectAll('.grid-line').filter(function() {
-            return d3.select(this).attr('y1') !== '0';
-        });
-        
-        verticalGridLines
-            .attr('x1', d => xScale(d))
-            .attr('x2', d => xScale(d));
-        
-        horizontalGridLines
-            .attr('y1', d => yScale(d))
-            .attr('y2', d => yScale(d));
-        
-        // Re-render warning level lines and legend instantly
-        const warningLevelElements = g.selectAll('.warning-level-line, .warning-level-label, .warning-level-label-bg');
-        warningLevelElements.remove();
-        
-        // Add new warning level lines
-        this.addWarningLevelLines(g, yScale, width, warningLevelsData, selectedSensor);
-        
-        // Handle legend replacement
-        const existingLegend = g.select('.two-week-graph-legend');
-        existingLegend.remove();
-        
-        // Add new legend
-        //this.addLegend(g, width, height, warningLevelsData, selectedSensor, data);
-    }
     
     /**
      * Prepare data for ±2 weeks around selected date
@@ -600,13 +447,15 @@ class TwoWeekWaterLevelGraph {
                 hoverPoint.style('opacity', 0);
                 this.hideGraphTooltip(graphTooltip);
             });
+
+        const every2ndXTickValue = data.filter((d, i) => i % 2 === 0).map(d => d.date);
         
         // Add axes
         g.append('g')
             .attr('class', 'axis')
             .attr('transform', `translate(0,${height})`)
             .call(d3.axisBottom(xScale)
-                .tickFormat(d3.timeFormat('%m/%d')))
+                .tickFormat(d3.timeFormat('%b %d')).tickValues(every2ndXTickValue))
             .selectAll('text')
             .style('font-size', '12px')
             .attr('transform', 'rotate(-45)')
@@ -637,9 +486,6 @@ class TwoWeekWaterLevelGraph {
             .style('font-size', '14px')
             .style('fill', '#24292f')
             .text('Date');
-        
-        // Add legend
-        //this.addLegend(g, width, height, warningLevelsData, selectedSensor, data);
     }
     
     /**

@@ -11,6 +11,7 @@ class BoxplotGraph {
         this.setupSVG();
         await this.loadData();
         this.waitForSensorSelection();
+        this.setupStatListener();
     }
 
     waitForSensorSelection() {
@@ -37,6 +38,65 @@ class BoxplotGraph {
             .attr("transform", `translate(${this.margin.left},${this.margin.top})`);
 
         this.tooltip = d3.select("#boxplot-tooltip");
+    }
+
+    setupStatListener() {
+        const changeDate = (() => {
+            const dateInput = document.getElementById('date-input');
+            return (date) => {
+                // TODO: FIX
+                if (dateInput) {
+                    dateInput.value = date;
+                    window.dateSelector.onDateSelected(date);
+                }
+            };
+        })();
+        const min = document.getElementById("station-min");
+        if (min) {
+            const parent = min.parentElement;
+            parent.style.cursor = "pointer";
+            parent.addEventListener("mouseenter", e => {
+                const date = min.dataset.date;
+                this.tooltip.transition().duration(200).style("opacity", .9);
+                this.tooltip.html(`Overall minimum value for this station<br>Date: ${date}<br><em>Click to select this date</em>`)
+                    .style("left", (e.pageX + 15) + "px")
+                    .style("top", (e.pageY - 28) + "px");
+            });
+            parent.addEventListener("mouseleave", () => {
+                this.tooltip.transition().duration(500).style("opacity", 0);
+            });
+            parent.addEventListener("click", () => {
+                const date = min.dataset.date;
+                if (date && date !== 'No date available') {
+                    changeDate(date);
+                } else {
+                    console.warn("No date available for minimum value.");
+                }
+            });
+        }
+        const max = document.getElementById("station-max");
+        if (max) {
+            const parent = max.parentElement;
+            parent.style.cursor = "pointer";
+            parent.addEventListener("mouseenter", e => {
+                const date = max.dataset.date;
+                this.tooltip.transition().duration(200).style("opacity", .9);
+                this.tooltip.html(`Overall maximum value for this station<br>Date: ${date}<br><em>Click to select this date</em>`)
+                    .style("left", (e.pageX + 15) + "px")
+                    .style("top", (e.pageY - 28) + "px");
+            });
+            parent.addEventListener("mouseleave", () => {
+                this.tooltip.transition().duration(500).style("opacity", 0);
+            });
+            parent.addEventListener("click", () => {
+                const date = max.dataset.date;
+                if (date && date !== 'No date available') {
+                    changeDate(date);
+                } else {
+                    console.warn("No date available for maximum value.");
+                }
+            });
+        }
     }
 
     async loadData() {
@@ -185,11 +245,11 @@ class BoxplotGraph {
                 this.tooltip.transition().duration(200).style("opacity", .9);
                 this.tooltip.html(`
                     <strong>${new Date(2000, d.month - 1, 1).toLocaleString('default', { month: 'long' })}</strong>
-                    Max: ${d.max.toFixed(1)} cm<br>
-                    Q3: ${d.q3.toFixed(1)} cm<br>
-                    Median: ${d.median.toFixed(1)} cm<br>
-                    Q1: ${d.q1.toFixed(1)} cm<br>
-                    Min: ${d.min.toFixed(1)} cm<br>
+                    Max: ${d.max.toFixed(0)} cm<br>
+                    Q3: ${d.q3.toFixed(0)} cm<br>
+                    Median: ${d.median.toFixed(0)} cm<br>
+                    Q1: ${d.q1.toFixed(0)} cm<br>
+                    Min: ${d.min.toFixed(0)} cm<br>
                     Count: ${d.count} days
                 `)
                 .style("left", (event.pageX + 15) + "px")
@@ -210,10 +270,12 @@ class BoxplotGraph {
         }
 
         document.getElementById("boxplot-graph-stats").style.display = 'flex';
-        document.getElementById("station-min").textContent = stats.overallStats.min.toFixed(1);
-        document.getElementById("station-mean").textContent = stats.overallStats.MW.toFixed(1);
-        document.getElementById("station-median").textContent = stats.overallStats.median.toFixed(1);
-        document.getElementById("station-max").textContent = stats.overallStats.max.toFixed(1);
+        document.getElementById("station-min").textContent = stats.overallStats.min.toFixed(0);
+        document.getElementById("station-min").dataset.date = stats.overallStats.minDate || 'No date available';
+        document.getElementById("station-mean").textContent = stats.overallStats.MW.toFixed(0);
+        document.getElementById("station-median").textContent = stats.overallStats.median.toFixed(0);
+        document.getElementById("station-max").textContent = stats.overallStats.max.toFixed(0);
+        document.getElementById("station-max").dataset.date = stats.overallStats.maxDate || 'No date available';
     }
 }
 

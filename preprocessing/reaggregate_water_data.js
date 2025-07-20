@@ -103,6 +103,24 @@ function quantile(arr, q) {
         return arr[base];
     }
 }
+/**
+ * Helper function to calculate quartiles from a sorted array of numbers.
+ * // Had to create this as well, because mapping the object array to values would exceed the JS heap size limit 💀
+ * @param {Object[]} arr - A sorted array of date/value objects.
+ * @param {number} q - The quantile to calculate (e.g., 0.25 for Q1, 0.5 for median).
+ * @returns {number} The calculated quantile value.
+ */
+function quantileObj(arr, q) {
+    const pos = (arr.length - 1) * q;
+    const base = Math.floor(pos);
+    const rest = pos - base;
+    if (arr[base + 1] !== undefined) {
+        return arr[base].value + rest * (arr[base + 1].value - arr[base].value);
+    } else {
+        return arr[base].value;
+    }
+}
+
 
 /**
  * Main processing function
@@ -170,7 +188,10 @@ function processWaterLevelData() {
             if (!isNaN(value)) {
                 monthlyDataByStation[sensorId].monthlyValues[month].push(value);
                 // Also add to overall data structure
-                overallDataByStation[sensorId].allValues.push(value);
+                overallDataByStation[sensorId].allValues.push({
+                    value: value,
+                    date: measurement.datum
+                });
             }
         });
         
@@ -262,17 +283,24 @@ function processWaterLevelData() {
 
         // Calculate overall statistics for entire timeframe
         if (overallData.allValues.length > 0) {
-            const sortedValues = [...overallData.allValues].sort((a, b) => a - b);
-            const sum = overallData.allValues.reduce((acc, val) => acc + val, 0);
+            // Sort by value for quartile calculations (do not clone original array, or heap limit will be exceeded)
+            const sortedValueObjects = overallData.allValues.sort((a, b) => a.value - b.value);
+            const sum = sortedValueObjects.reduce((acc, obj) => acc + obj.value, 0);
+            
+            // Find min and max with their dates
+            const minObj = sortedValueObjects[0];
+            const maxObj = sortedValueObjects[sortedValueObjects.length - 1];
             
             boxplotStats.stations[sensorId].overallStats = {
-                count: overallData.allValues.length,
-                min: Math.min(...overallData.allValues),
-                max: Math.max(...overallData.allValues),
-                MW: sum / overallData.allValues.length, // Arithmetisches Mittel (mean)
-                q1: quantile(sortedValues, 0.25),
-                median: quantile(sortedValues, 0.5),
-                q3: quantile(sortedValues, 0.75)
+                count: sortedValueObjects.length,
+                min: minObj.value,
+                minDate: minObj.date,
+                max: maxObj.value,
+                maxDate: maxObj.date,
+                MW: sum / sortedValueObjects.length, // Mittelwert / Arithmetisches Mittel (mean)
+                q1: quantileObj(sortedValueObjects, 0.25),
+                median: quantileObj(sortedValueObjects, 0.5),
+                q3: quantileObj(sortedValueObjects, 0.75)
             };
         }
     });
@@ -288,10 +316,5 @@ function processWaterLevelData() {
     console.log(`Filtered out ${Object.keys(yearlyData).length - processedYears.length} years before ${MIN_YEAR}`);
 }
 
-// Run the processing
-try {
-    processWaterLevelData();
-} catch (error) {
-    console.error('❌ Error during processing:', error);
-    process.exit(1);
-}
+
+processWaterLevelData();

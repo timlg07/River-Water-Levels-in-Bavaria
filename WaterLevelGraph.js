@@ -173,9 +173,9 @@ class WaterLevelGraph {
         const max = Math.max(...values);
         const avg = values.reduce((a, b) => a + b, 0) / values.length;
         
-        document.getElementById('stat-min').textContent = min.toFixed(1);
+        document.getElementById('stat-min').textContent = min.toFixed(0);
         document.getElementById('stat-avg').textContent = avg.toFixed(1);
-        document.getElementById('stat-max').textContent = max.toFixed(1);
+        document.getElementById('stat-max').textContent = max.toFixed(0);
     }
     
     renderGraph(currentYearData, yearlyAverageData, sensorName, year, selectedDate, 
@@ -538,7 +538,7 @@ class WaterLevelGraph {
         
         tooltip.innerHTML = `
             <strong>${formattedDate}</strong>${dataTypeInfo}<br>
-            Water Level: ${data.value.toFixed(1)} cm
+            Water Level: ${data.value.toFixed(0)} cm
         `;
         
         tooltip.classList.add('visible');

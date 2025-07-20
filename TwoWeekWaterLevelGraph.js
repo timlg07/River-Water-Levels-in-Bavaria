@@ -365,9 +365,9 @@ class TwoWeekWaterLevelGraph {
         const maxElement = document.getElementById('two-week-stat-max');
         const measurementsElement = document.getElementById('two-week-stat-measurements');
         
-        if (minElement) minElement.textContent = min.toFixed(1);
+        if (minElement) minElement.textContent = min.toFixed(0);
         if (avgElement) avgElement.textContent = avg.toFixed(1);
-        if (maxElement) maxElement.textContent = max.toFixed(1);
+        if (maxElement) maxElement.textContent = max.toFixed(0);
         if (measurementsElement) measurementsElement.textContent = data.length;
         
         
@@ -950,7 +950,7 @@ class TwoWeekWaterLevelGraph {
         const targetTooltip = tooltip || this.tooltip;
         targetTooltip.innerHTML = `
             <strong>${formattedDate}</strong>${selectedIndicator}<br>
-            Water Level: ${data.value.toFixed(1)} cm
+            Water Level: ${data.value.toFixed(0)} cm
         `;
         
         targetTooltip.classList.add('visible');

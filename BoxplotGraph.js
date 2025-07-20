@@ -44,7 +44,6 @@ class BoxplotGraph {
         const changeDate = (() => {
             const dateInput = document.getElementById('date-input');
             return (date) => {
-                // TODO: FIX
                 if (dateInput) {
                     dateInput.value = date;
                     window.dateSelector.onDateSelected(date);

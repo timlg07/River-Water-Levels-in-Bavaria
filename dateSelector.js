@@ -50,7 +50,7 @@ class DateSelector {
             
             // Load all data
             await this.loadAllData();
-            
+
         } catch (error) {
             console.error('Error initializing DateSelector:', error);
         }
@@ -112,21 +112,17 @@ class DateSelector {
         }, this.selectedDate);
 
         // Year navigation buttons
-        this.uiComponents.bindYearNavigation((newDate) => {
-            const currentYear = this.selectedDate.getFullYear();
-            this.selectedDate = newDate;
-            
-            // Load new data for the new year
-            this.loadWaterDataForYear(newDate.getFullYear());
-            
-            // Update date input to reflect the new date
-            this.uiComponents.setDateInputValue(newDate);
-            
-            this.onDateSelected(this.dataService.formatDate(newDate));
-        }, () => this.selectedDate);
+        this.uiComponents.bindYearNavigation(this.onDateUpdate, () => this.selectedDate);
 
         // Initialize animation controller
         this.animationController.init();
+    }
+
+    onDateUpdate(newDate) {
+        this.selectedDate = newDate;
+        this.loadWaterDataForYear(newDate.getFullYear());
+        this.uiComponents.setDateInputValue(newDate);
+        this.onDateSelected(this.dataService.formatDate(newDate));
     }
 
     /**
@@ -236,7 +232,6 @@ class DateSelector {
      * Handle date selection events
      */
     onDateSelected(dateString) {
-        
         // Parse date components to avoid timezone issues
         const [year, month, day] = dateString.split('-').map(num => parseInt(num, 10));
         this.selectedDate = new Date(year, month - 1, day); // month is 0-based
@@ -257,6 +252,9 @@ class DateSelector {
         window.dispatchEvent(new CustomEvent('dateSelected', {
             detail: {selectedDate: this.selectedDate}
         }));
+
+        this.loadWaterDataForYear(this.selectedDate.getFullYear());
+        this.uiComponents.setDateInputValue(this.selectedDate);
         
         // Update two-week graph
         if (window.twoWeekWaterLevelGraph) {

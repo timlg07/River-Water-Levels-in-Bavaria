@@ -47,9 +47,6 @@ class UIComponents {
                                 </div>
                             </div>
                         </div>
-                        <select id="measuring-points" style="display: none;">
-                            <option value="">Loading sensors...</option>
-                        </select>
                     </div>
                 </div>
                 <div class="control-group">

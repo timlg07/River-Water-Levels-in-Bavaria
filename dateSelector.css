@@ -447,12 +447,13 @@
 /* Month labels */
 .month-labels {
     display: grid;
-    grid-template-columns: repeat(53, 12px);
+    grid-template-columns: repeat(48, 14px);
     grid-template-rows: 15px;
     gap: 2px;
     margin-bottom: 5px;
     font-size: 10px;
     color: #586069;
+    margin-left: 10px;
 }
 
 .month-label {

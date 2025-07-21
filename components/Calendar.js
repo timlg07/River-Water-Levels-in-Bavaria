@@ -50,20 +50,35 @@ class Calendar {
      */
     createMonthLabels(year, monthLabelsContainer) {
         let lastMonth = '';
-        for (let i = 0; i < 53; i++) {
-            const weekStart = new Date(year, 0, 1 + i * 7);
-            const monthName = weekStart.toLocaleDateString('en', { month: 'short' });
-            
+        for (let i = 0; i < 12; i++) {
+            const monthStart = new Date(year, i, 1);
+            const monthName = monthStart.toLocaleDateString('en', { month: 'short' });
             const monthLabel = document.createElement('div');
             monthLabel.className = 'month-label';
-            
-            if (monthName !== lastMonth) {
-                monthLabel.textContent = monthName;
-                lastMonth = monthName;
-            }
-            
+
+            monthLabel.textContent = monthName;
             monthLabelsContainer.appendChild(monthLabel);
+            for (let j = 0; j < 3; j++) {
+                const weekLabel = document.createElement('div');
+                weekLabel.className = 'month-label';
+                monthLabelsContainer.appendChild(weekLabel);
+            }
+
         }
+        // for (let i = 0; i < 53; i++) {
+        //     const weekStart = new Date(year, 0, 1 + i * 7);
+        //     const monthName = weekStart.toLocaleDateString('en', { month: 'short' });
+            
+        //     const monthLabel = document.createElement('div');
+        //     monthLabel.className = 'month-label';
+            
+        //     if (monthName !== lastMonth) {
+        //         monthLabel.textContent = monthName;
+        //         lastMonth = monthName;
+        //     }
+            
+        //     monthLabelsContainer.appendChild(monthLabel);
+        // }
     }
 
     /**

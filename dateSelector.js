@@ -367,8 +367,7 @@ document.addEventListener('DOMContentLoaded', function() {
     try {
         window.dateSelector = new DateSelector(DateSelectorConfig.DEFAULTS.CONTAINER_ID);
         
-        // Set initial current year for date input (backward compatibility)
-        const dateInput = document.getElementById(DateSelectorConfig.DOM_IDS.DATE_INPUT);
+        const dateInput = document.getElementById('date-input');
         if (dateInput) {
             dateInput.dataset.currentYear = window.dateSelector.selectedDate.getFullYear();
         }

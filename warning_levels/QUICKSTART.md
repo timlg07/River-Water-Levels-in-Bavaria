@@ -1,35 +1,10 @@
 # Quick Start Guide
 
-## Test the Scraper (3 sensors only)
-```bash
-cd warning_levels
-node test_scraper.js
-```
-
-## Extract All Sensor IDs
-```bash
-cd warning_levels  
-node extract_sensor_ids.js
-```
-
-## Run Full Scraper (All 544 sensors - takes several hours)
+## Run Scraper
 ```bash
 cd warning_levels
 node scraper.js
 ```
-
-## Check Results
-- Test results: `test_warning_levels.json`
-- Full results: `../data/warning_levels_per_station.json`
-- Sensor list: `sensor_ids.json` or `sensor_ids.txt`
-
-## What Gets Scraped
-
-For each sensor, the scraper extracts:
-- ✅ Station name
-- ✅ Meldestufe 1-4 (warning thresholds in cm)
-- ✅ Last measurement value and timestamp  
-- ✅ Hochwassergefahrenfläche HW100 (flood level)
 
 ## Example Output
 ```json

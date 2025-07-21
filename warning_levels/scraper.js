@@ -83,11 +83,11 @@ async function extractWarningLevels(page, sensorId) {
             
             return result;
         }, sensorId);
-        
+        console.log(`Processed sensor ${sensorId}`);
         return sensorData;
         
     } catch (error) {
-        console.log(`Error processing sensor ${sensorId}:`, error.message);
+        console.error(`Error processing sensor ${sensorId}:`, error.message);
         return null;
     }
 }

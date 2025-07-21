@@ -33,7 +33,7 @@ class UIComponents {
         container.innerHTML = `
             <div class="controls-row graph-container w-100">
                 <div class="control-group">
-                    <label for="measuring-points">Measuring Points:</label>
+                    <label for="measuring-points">Measuring Point:</label>
                     <div class="sensor-selection">
                         <div class="dropdown-container">
                             <div class="dropdown-selected" id="dropdown-selected">

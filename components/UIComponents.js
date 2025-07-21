@@ -110,27 +110,17 @@ class UIComponents {
      * Populate the sensor dropdown with available sensors
      */
     populateSensorDropdown(sensors, selectedSensorId = null) {
-        const select = document.getElementById(this.config.sensorSelectId);
         const dropdownOptions = document.getElementById('dropdown-options');
         const selectedText = document.getElementById('selected-text');
         
-        if (!select || !dropdownOptions) return;
+        if (!dropdownOptions) return;
         
         this.availableSensors = sensors;
         this.selectedSensor = selectedSensorId;
         
-        // Clear existing options
-        select.innerHTML = '';
         dropdownOptions.innerHTML = '';
         
         if (sensors.length === 0) {
-            // Update hidden select for compatibility
-            const option = document.createElement('option');
-            option.value = '';
-            option.textContent = 'No sensors available';
-            select.appendChild(option);
-            
-            // Update custom dropdown
             const dropdownOption = document.createElement('div');
             dropdownOption.className = 'dropdown-option no-results';
             dropdownOption.textContent = 'No sensors available';
@@ -142,15 +132,6 @@ class UIComponents {
         
         // Add all sensors to both dropdowns
         sensors.forEach(sensor => {
-            // Hidden select for compatibility
-            const option = document.createElement('option');
-            option.value = sensor.id;
-            option.textContent = sensor.displayName;
-            if (sensor.id === selectedSensorId) {
-                option.selected = true;
-            }
-            select.appendChild(option);
-            
             // Custom dropdown option
             const dropdownOption = document.createElement('div');
             dropdownOption.className = 'dropdown-option';
@@ -266,12 +247,11 @@ class UIComponents {
      */
     selectDropdownOption(value) {
         const selectedText = document.getElementById('selected-text');
-        const select = document.getElementById(this.config.sensorSelectId);
         const dropdownOptions = document.getElementById('dropdown-options');
         
-        // Update hidden select for compatibility
-        if (select) {
-            select.value = value;
+        // Update display text
+        if (selectedText) {
+            selectedText.textContent = text;
         }
         
         // Update selected option styling
@@ -409,33 +389,13 @@ class UIComponents {
         }
     }
 
-    /**
-     * Set callback for sensor selection changes
-     */
     setOnSensorChangeCallback(callback) {
         this.onSensorChangeCallback = callback;
     }
 
-    /**
-     * Get the currently selected sensor ID
-     */
-    getSelectedSensor() {
-        const select = document.getElementById(this.config.sensorSelectId);
-        return select ? select.value : null;
-    }
-
-    /**
-     * Set the selected sensor programmatically
-     */
     setSelectedSensor(sensorId) {
-        const select = document.getElementById(this.config.sensorSelectId);
         const selectedText = document.getElementById('selected-text');
         const dropdownOptions = document.getElementById('dropdown-options');
-        
-        if (select) {
-            select.value = sensorId;
-            this.selectedSensor = sensorId;
-        }
         
         // Update custom dropdown display
         if (selectedText && sensorId) {

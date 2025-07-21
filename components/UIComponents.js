@@ -245,12 +245,7 @@ class UIComponents {
     selectDropdownOption(value) {
         const selectedText = document.getElementById('selected-text');
         const dropdownOptions = document.getElementById('dropdown-options');
-        
-        // Update display text
-        if (selectedText) {
-            selectedText.textContent = text;
-        }
-        
+
         // Update selected option styling
         if (dropdownOptions) {
             dropdownOptions.querySelectorAll('.dropdown-option').forEach(option => {

@@ -1,150 +1,147 @@
 <!DOCTYPE html>
-<!--
-* Data Visualization - Framework
-* Copyright (C) University of Passau
-*   Faculty of Computer Science and Mathematics
-*   Chair of Cognitive sensor systems
-* Maintenance:
-*   2025, Alexander Gall <alexander.gall@uni-passau.de>
-*
-* All rights reserved.
--->
-
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Data Visualization Exercise</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>River Water Levels in Bavaria</title>
+    <meta name="description" content="Interactive dashboard for visualizing river water levels in Bavaria, including maps, graphs, and statistics.">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="dateSelector.css">
+    <link rel="stylesheet" type="text/css" href="map.css">
+    <link rel="stylesheet" type="text/css" href="boxplot.css">
+    <link rel="stylesheet" type="text/css" href="layout.css">
+</head>
+<body>
+    <!-- Dashboard Grid Layout -->
+    <div class="dashboard-container">
 
-    <link rel="stylesheet" href="http://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
-    <link rel="stylesheet" type="text/css" href="style.css">
+        <div class="graph-container w-100">
+            <div class="graph-header">
+                <h1 class="graph-title">River Water Levels in Bavaria</h1>
+                <div class="instructions">
+                    Select a date and monitoring station to view the respective water levels.
+                    Start an animation to see the water levels change over time.
+                </div>
+            </div>
+        </div>
 
+        <div class="graph-container w-100" id="date-selector" style="display: contents;">
+            <!-- This renders 2 elemnts and to fit them in the grid, this container exposes its children directly -->
+        </div>
+
+        <div class="graph-container w-50" id="two-week-graph-container">
+            <!-- Two week graph will be inserted here by TwoWeekWaterLevelGraph.js -->
+        </div>
+        
+        <!-- Boxplot Graph Container -->
+        <div class="graph-container w-50">
+            <div class="graph-header">
+                <h2 class="graph-title">Monthly Water Level Distribution (All Years)</h2>
+                <div id="boxplot-loading" class="loading">Loading statistics...</div>
+                <div class="instructions">
+                    Distribution of daily average water levels for each month, aggregated across all available years.
+                </div>
+            </div>
+            <div class="graph-content">
+                <svg id="boxplot-graph"></svg>
+                <div class="graph-stats" id="boxplot-graph-stats">
+                    <div class="stat-item">
+                        <span class="stat-value" id="station-min">&hellip;</span>
+                        <span class="stat-label">Minimum (cm)</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="station-mean">&hellip;</span>
+                        <span class="stat-label">Average (cm)</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="station-median">&hellip;</span>
+                        <span class="stat-label">Median (cm)</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="station-max">&hellip;</span>
+                        <span class="stat-label">Maximum (cm)</span>
+                    </div>
+                </div>
+            </div>
+            <div class="graph-tooltip" id="boxplot-tooltip"></div>
+        </div>
+
+        <div class="graph-container w-100">
+            <div class="graph-header">
+                <h2 class="graph-title" style="margin:20px;">Map: Rivers, Lakes, Cities and Water Level Monitoring Stations in Bavaria</h2>
+                <div class="controls">
+                    <div class="zoom-buttons">
+                        <button class="control-button" onclick="resetView()" title="Reset View">100%</button>
+                        <button class="control-button" onclick="zoomIn()" title="Zoom In"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--!Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM184 296c0 13.3 10.7 24 24 24s24-10.7 24-24l0-64 64 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-64 0 0-64c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 64-64 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l64 0 0 64z"/></svg></button>
+                        <button class="control-button" onclick="zoomOut()" title="Zoom Out"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--!Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM136 184c-13.3 0-24 10.7-24 24s10.7 24 24 24l144 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-144 0z"/></svg></button>
+                    </div>
+                    <button class="control-button" id="riverColoringToggle">Enable River Coloring</button>
+                    <div class="lod-selector">
+                        <label for="lodSelect">Level of Detail:</label>
+                        <select id="lodSelect" class="lod-select" onchange="changeLevelOfDetail()">
+                            <option value="low">Low (Fastest)</option>
+                            <option value="medium">Medium (Balanced)</option>
+                            <option value="high" selected>High (Detailed)</option>
+                            <option value="ultra">Ultra (Maximum)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="map-container">
+                <svg id="map"></svg>
+            </div>
+            <div class="map-tooltip" id="map-tooltip"></div>
+            
+            <div class="map-footer graph-stats">
+                <p>💧 <span class="station-count">water level monitoring stations</span> • Colored by warning levels • Click to select</p>
+                <p>Enable river coloring to color each river segment according to its closest monitoring station's warning level</p>
+                <div>Warning levels: 
+                    <div style="display:inline-flex;gap:10px;margin-left:10px;">
+                        <div class="legend-item">
+                            <div class="legend-color level-warning1"></div>
+                            <span>Warning Level 1</span>
+                        </div><div class="legend-item">
+                            <div class="legend-color level-warning2"></div>
+                            <span>Warning Level 2</span>
+                        </div><div class="legend-item">
+                            <div class="legend-color level-warning3"></div>
+                            <span>Warning Level 3</span>
+                        </div><div class="legend-item">
+                            <div class="legend-color level-warning4"></div>
+                            <span>Warning Level 4</span>
+                        </div>
+                    </div>
+                </div>    
+                <p>🔍 Use mouse wheel to zoom • Drag to pan • Click cities to zoom in</p>
+                <span id="lodInfo" class="lod-info"></span>
+            </div>
+        </div>
+
+        <div class="graph-container w-100" id="water-level-graph">
+            <!-- Water Level Graph will be inserted here by js -->
+        </div>
+    </div>
+    
     <!-- include d3 -->
     <script src="https://d3js.org/d3.v7.min.js"></script>
-
+    <!-- TopoJSON library for handling geographic data -->
+    <script src="https://unpkg.com/topojson@3"></script>
     <!-- include jQueryUI -->
     <script src="https://code.jquery.com/jquery-3.6.1.js"></script>
     <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
-
-    <script src="dataVis.js"></script>
-
-</head>
-
-<!-- call init function when page has loaded -->
-<body onload="init()">
-
-<h1>Data Visualization Exercise</h1>
-
-<!-- credits -->
-<div id="credits">
-    Created by <span class="instructions">Tim Greller and Jonas Heitz</span>
-    for the Data Visualization Lecture at <a href="https://www.fim.uni-passau.de/digitale-bildverarbeitung"> Faculty of Computer
-    Science and Mathematics - Chair of Cognitive sensor systems - University of Passau</a>.
-</div>
-
-<div id="infoBox"></div>
-
-<!-- create buttons to select tabs -->
-<button class="tablink" onclick="openPage('DataLoading', this, 'blue')" id="defaultOpen" >Data Loading</button>
-<button class="tablink" onclick="openPage('BasicVisualization', this, 'blue')">Basic Visualization</button>
-<button class="tablink" onclick="window.location.href='dashboard.html'">Dashboard</button>
-
-<!-- Tab 1 -->
-<div id="DataLoading" class="tabcontent">
-
-    <!-- data selector -->
-    <p>Select your data here: <input id="upload" type="file"></p>
-
-    <!-- data table -->
-    <div id="dataTable"></div>
-
-</div>
-
-<!-- Tab 2 -->
-<div id="BasicVisualization" class="tabcontent">
-
-    <!-- scatterplot -->
-    <div class="container">
-        <!-- scatterplot menu -->
-        <h2>Scatterplot</h2>
-
-        <p>Select dimensions to be displayed here: </p>
-        <div id="menu">
-            <form action="#">
-                <fieldset>
-                    <label for="scatterX">x axis: </label>
-                    <select name="scatterX" id="scatterX">
-                    </select>
-                    <label for="scatterY">y axis: </label>
-                    <select name="scatterY" id="scatterY">
-                    </select>
-                    <label for="size">size: </label>
-                    <select name="size" id="size">
-                    </select>
-                </fieldset>
-            </form>
-        </div>
-        <!-- scatterplot SVG -->
-        <div id="sp"></div>
-        <div id="tooltip"></div>
-    </div>
-
-    <!-- radar chart -->
-    <div class="container">
-        <h2>Radar Chart</h2>
-        <!-- radar chart SVG -->
-        <div id="radar"></div>
-        <div id="legend">
-            <b>Legend:</b><br/>
-        </div>
-    </div>
-
-</div>
-
-<!-- Tab 3 -->
-<div id="Dashboard" class="tabcontent">
-    <h1>Dashboard Example</h1>
-
-    <!-- TODO: The environment of your dashboard can be freely customized. Here is a general layout to get you started. -->
-
-    <!-- Grid container -->
-    <div class="dashboardGrid">
-
-        <!-- chart 1 -->
-        <div class="container">
-           <h2>Chart 1</h2>
-			<h4>Data representation 1.</h4>
-            <!-- radar chart SVG -->
-            <div id="chart1"></div>
-        </div>
-
-        <!-- chart 2 -->
-        <div class="container">
-           <h2>Chart 2</h2>
-			 <h4>Data representation 2.</h4>
-            <!-- radar chart SVG -->
-            <div id="chart2"></div>
-        </div>
-
-        <!-- chart 3 -->
-        <div class="container">
-            <h2>Chart 3</h2>
-			  <h4>Data representation 3.</h4>
-            <!-- radar chart SVG -->
-            <div id="chart3"></div>
-        </div>
-
-        <!-- chart 4 -->
-        <div class="container">
-            <h2>Chart 4</h2>
-            <h4>Data representation 4.</h4>
-            <!-- radar chart SVG -->
-            <div id="chart4"></div>
-        </div>
-
-    </div>
-
-</div>
-
-
+    <!-- custom JavaScript -->
+    <script src="config/DateSelectorConfig.js"></script>
+    <script src="services/WaterDataService.js"></script>
+    <script src="components/Calendar.js"></script>
+    <script src="components/Tooltip.js"></script>
+    <script src="components/AnimationController.js"></script>
+    <script src="components/UIComponents.js"></script>
+    <script src="WaterLevelGraph.js"></script>
+    <script src="TwoWeekWaterLevelGraph.js"></script>
+    <script src="dashboard.js"></script>
+    <script src="coordinates.js"></script>
+    <script src="map.js"></script>
+    <script src="BoxplotGraph.js"></script>
 </body>
 </html>

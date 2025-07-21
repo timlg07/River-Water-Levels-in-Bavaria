@@ -11,7 +11,7 @@ dataVis_2025_framework/
 ├── dashboard.html              # Main dashboard interface
 ├── *Graph.js                   # classes for rendering the specific graphs
 ├── map.js                      # map visualization logic
-├── dateSelector.js             # Date and station selection component
+├── dashboard.js                # Date and station selection component
 ├── coordinates.js              # UTM coordinate conversion utility
 ├── components/                 # UI component classes
 ├── config/                     # Configuration file

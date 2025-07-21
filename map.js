@@ -849,7 +849,6 @@ window.resetView = resetView;
 window.zoomIn = zoomIn;
 window.zoomOut = zoomOut;
 window.changeLevelOfDetail = changeLevelOfDetail;
-window.updateStationSelection = updateStationSelection;
 
 
 // Listen to custom events triggered by the date selector.

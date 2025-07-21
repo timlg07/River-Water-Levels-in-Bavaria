@@ -1,5 +1,7 @@
 # River Water Levels & Floodings in Bavaria - Dashboard
 
+**Try it out yourself: https://pegelstand-bayern.de/**
+
 A data visualization dashboard for visualizing water levels across Bavaria, Germany.  
 This project displays water level data of the last 70 years from river monitoring stations using different types of graphs, including a 2D map showing the positions of stations and rivers and line charts showing detailed trends.
 

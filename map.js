@@ -477,19 +477,13 @@ async function addWaterLevelStations() {
                     .style("opacity", 0);
             })
             .on("click", function(event, d) {
-                // Select this station in the date selector
+                // Select this station in the date selector (updates all other graphs, including the map via event)
                 if (window.dateSelector) {
-                    const sensorSelect = document.getElementById('measuring-points');
-                    if (sensorSelect) {
-                        sensorSelect.value = d.id;
-                        // Trigger change event
-                        const changeEvent = new Event('change');
-                        sensorSelect.dispatchEvent(changeEvent);
-                    }
+                    window.dateSelector.uiComponents.selectDropdownOption(d.id);
+                } else {
+                    console.warn('DateSelector not available, cannot select station');
+                    updateStationSelection(d.id);
                 }
-
-                // Update station selection
-                updateStationSelection(d.id);
             });
         
         

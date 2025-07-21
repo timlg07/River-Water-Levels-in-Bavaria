@@ -183,7 +183,6 @@ class UIComponents {
         // Toggle dropdown on click
         dropdownSelected.addEventListener('click', (e) => {
             e.stopPropagation();
-            console.log('Dropdown selected clicked, toggling dropdown...');
             const isOpen = dropdownContent.classList.contains('open');
             this.closeAllDropdowns();
             
@@ -224,8 +223,7 @@ class UIComponents {
         dropdownOptions.addEventListener('click', (e) => {
             if (e.target.classList.contains('dropdown-option') && !e.target.classList.contains('no-results')) {
                 const value = e.target.dataset.value;
-                const text = e.target.textContent;
-                this.selectDropdownOption(value, text);
+                this.selectDropdownOption(value);
             }
         });
     }
@@ -266,15 +264,10 @@ class UIComponents {
     /**
      * Select a dropdown option
      */
-    selectDropdownOption(value, text) {
+    selectDropdownOption(value) {
         const selectedText = document.getElementById('selected-text');
         const select = document.getElementById(this.config.sensorSelectId);
         const dropdownOptions = document.getElementById('dropdown-options');
-        
-        // Update display text
-        if (selectedText) {
-            selectedText.textContent = text;
-        }
         
         // Update hidden select for compatibility
         if (select) {
@@ -289,6 +282,11 @@ class UIComponents {
             const selectedOption = dropdownOptions.querySelector(`[data-value="${value}"]`);
             if (selectedOption) {
                 selectedOption.classList.add('selected');
+            }
+        
+            // Update display text
+            if (selectedText) {
+                selectedText.textContent = selectedOption.textContent;
             }
         }
         

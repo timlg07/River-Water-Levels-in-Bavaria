@@ -29,7 +29,9 @@ dataVis_2025_framework/
 ## Prerequisites
 - web browser
 - Node.js (only for preprocessing scripts/ development. All output data is checked into git, because it's a lot smaller than the input data)
-- Local web server (so JS fetch does work. We recommend VSC with the "Live Server" extension. Alternatively `php -S` works fine as well)
+- Local web server (so JS fetch does work. We recommend VSC with the "Live Server" extension. Alternatively `php -S` 
+  or `python -m http.server $port`
+  works fine as well)
 
 ### Data Preprocessing (Optional)
 No `npm install` required, as we didn't use any external libraries.
@@ -39,6 +41,12 @@ cd preprocessing
 node preprocess_hydro_data.js
 node reaggregate_water_data.js
 node generate_daily_averages.js
+```
+
+Additionally to scrape the warning levels; This will take some time:
+```bash
+cd warning_levels
+node scraper.js
 ```
 
 ## Data Sources

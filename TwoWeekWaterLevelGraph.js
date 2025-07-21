@@ -224,9 +224,7 @@ class TwoWeekWaterLevelGraph {
         
     }
     
-    /**
-     * Render the two week graph using D3
-     */
+    //render 2 week +- graph
     renderTwoWeekGraph(data, sensorName, selectedDate, warningLevelsData, selectedSensor, onDateSelected, updateSelectedDateHighlight, isRetry = false) {
         const container = document.getElementById('two-week-water-level-graph-svg');
         if (!container) {
@@ -234,17 +232,16 @@ class TwoWeekWaterLevelGraph {
             return;
         }
         
-        container.innerHTML = ''; // Clear previous graph
+        container.innerHTML = '';
         
         // Set up dimensions
         const margin = { top: 15, right: 80, bottom: 60, left: 60 };
         const containerBounds = container.getBoundingClientRect();
         const width = containerBounds.width - margin.left - margin.right;
-        const height = containerBounds.height - margin.top - margin.bottom; // Fixed height for grid layout
+        const height = containerBounds.height - margin.top - margin.bottom;
         
         if (width <= 0 || height <= 0) {
             if (!isRetry) {
-                // Retry next frame to allow CSS layout to complete
                 requestAnimationFrame(() => {
                     this.renderTwoWeekGraph(data, sensorName, selectedDate, warningLevelsData, selectedSensor, onDateSelected, updateSelectedDateHighlight, true);
                 });

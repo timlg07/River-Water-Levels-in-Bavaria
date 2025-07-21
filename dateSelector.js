@@ -39,16 +39,10 @@ class DateSelector {
                 this.waterLevelGraph = new WaterLevelGraph();
             }
             
-            // Setup component callbacks
+            // setup listeners and tooltips then load data
             this.setupComponentCallbacks();
-            
-            // Bind events
             this.bindEvents();
-            
-            // Setup tooltip for calendar
             this.setupTooltip();
-            
-            // Load all data
             await this.loadAllData();
 
         } catch (error) {
@@ -56,9 +50,6 @@ class DateSelector {
         }
     }
 
-    /**
-     * Setup callbacks between components
-     */
     setupComponentCallbacks() {
         // Calendar date selection callback
         this.calendar.setOnDateClickCallback((dateString) => {
@@ -81,9 +72,6 @@ class DateSelector {
         });
     }
 
-    /**
-     * Setup tooltip functionality
-     */
     setupTooltip() {
         this.tooltip.bindToContainer(
             '#calendar-grid',
@@ -92,9 +80,6 @@ class DateSelector {
         );
     }
 
-    /**
-     * Bind all event listeners
-     */
     bindEvents() {
         // Date input change event
         this.uiComponents.bindDateInputChange((newDate) => {
